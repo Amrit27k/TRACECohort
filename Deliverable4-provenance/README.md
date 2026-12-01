@@ -59,39 +59,8 @@ Evidence labels are those of the adapter: tested, read, inferred.
 |---|---|
 | `provenance_record.schema.json` | The template (JSON Schema). Uses only type, required, properties, items, minItems, minLength, enum, pattern, so the engine checks it without extra packages (`trace_engine_lib/schema_check.py`) |
 | `examples/hf_run1_provenance.json` | Record PR-9e5190471c9b850a for CIS-HF-GEN-001 v1.2-draft on R0B Run 1 (synthetic): 15 mapping decisions, 9 mapping rules, 15 run code assessments (26 out-of-scope rows counted) |
-| `examples/hf_run1_provenance_prov.json` | The same record in PROV-JSON |
 | `provenance_record_template.yaml` | Blank record in YAML, every field commented (what it holds, required, allowed values). Same form as the CIS template |
 | `provenance_record.schema.yaml` | The schema in YAML |
 | `examples/hf_run1_provenance.yaml` | The HF Run 1 record in YAML |
 
-The JSON schema is the source. The YAML files are generated from it by `python make_provenance_yaml.py` (from
-`trace\engine`); rerun it after any change to the schema. A test fails if they differ.
-
-Each engine run writes `provenance.json` and `provenance_prov.json` into its output folder.
-
-## Checking a record yourself
-
-From `trace\engine`:
-
-```powershell
-python -c "import json,sys; sys.path.insert(0,'.'); from trace_engine_lib import schema_check, provenance; r=json.load(open('out/hf_run1/provenance.json')); s=json.load(open('provenance/provenance_record.schema.json')); print(schema_check.check(r,s) + provenance.dangling(r) or 'valid')"
-```
-
-## Not yet in the template
-
-- Mapper run start and end times, and a hash of the snapshot (large; its location is recorded).
-- Signatures. A record is identified by its hash, not signed.
-
-## Version 0.2.0 (1 December 2026)
-
-Mapping decisions follow the v0.4 definition (per rule and code), produced by the adapter (`make_items.py`,
-`items/mapping_decision.csv`); the former per-rule entries move to `mapping_rules`. `coded_id` and `ordinal` in the
-decision key follow the synthetic workbook's Match file (`<dataset>.<role>`; diagnosis and procedure carry an ordinal,
-specialty and treatment function do not).
-
-## Version 0.2.1 (1 December 2026)
-
-The record holds only what is in scope for its CIS. Codes the run wrote that the CIS neither lists nor links to its
-anchor are left out of `code_assessments`, the value set entries and `mapping_decisions`, and counted in
-`assessment.valueset.out_of_scope_rows`. For HF Run 1 this removes 26 rows (lymphoma and other unrelated codes) and the
-26 decisions and 2 rules that only they cited. Paths in `entities` are relative to the engine folder.
+The JSON schema is the source and The YAML files are generated from it
