@@ -1,0 +1,1305 @@
+{
+  "prefix": {
+    "trace": "urn:trace:"
+  },
+  "entity": {
+    "trace:ENT-CIS": {
+      "prov:type": "trace:CIS",
+      "prov:label": "CIS-HF-GEN-001 v1.2",
+      "trace:sha256": "f3e0752db1f2ffd0c809d2a042628b4399a30a366a1927e97c62b3d3a937dc04"
+    },
+    "trace:ENT-BUNDLE": {
+      "prov:type": "trace:TRUST_BUNDLE",
+      "prov:label": "trust bundle R0B",
+      "trace:sha256": "f713b9e59013041a32d94d329a0307639a7dde731409875b23a1502542227dc0"
+    },
+    "trace:ENT-SNAPSHOT": {
+      "prov:type": "trace:RUN_SNAPSHOT",
+      "prov:label": "mapper run run1 snapshot"
+    },
+    "trace:ENT-RUN-EXPORT": {
+      "prov:type": "trace:RUN_EXPORT",
+      "prov:label": "run export run1",
+      "trace:sha256": "159ad1ce5135185b1fea743c6013c69e634fc45b105c043e6c1e03909da79367"
+    },
+    "trace:ENT-CIS-EXPORT": {
+      "prov:type": "trace:CIS_VOCABULARY_EXPORT",
+      "prov:label": "vocabulary facts for CIS-HF-GEN-001, run1",
+      "trace:sha256": "78c23f18307368ca8e056df3fccdb77a6c765ea10c9e1e4a3ce401a06a5a4b67"
+    },
+    "trace:ENT-RELEASE": {
+      "prov:type": "trace:VOCABULARY_RELEASE",
+      "prov:label": "Athena v5.0 29-AUG-26"
+    },
+    "trace:ENT-OUTPUT": {
+      "prov:type": "trace:ASSESSMENT_OUTPUT",
+      "prov:label": "assessment of CIS-HF-GEN-001 for R0B run1"
+    },
+    "trace:ENT-MAPPING-DECISIONS": {
+      "prov:type": "trace:MAPPING_DECISIONS",
+      "prov:label": "v0.4 mapping decisions, run1 (per rule and code)",
+      "trace:sha256": "25d5ca563c18ddf98e9289327ed19e9bf954f2533da5e6903dd09b3a24d64770"
+    },
+    "trace:ENT-RUN-MANIFEST": {
+      "prov:type": "trace:RUN_MANIFEST",
+      "prov:label": "run manifest run1 R0B",
+      "trace:sha256": "4b41f7ae7198d04fd0e6b71bbfff7ea4aafb3bf7a95623496b8ec35d8aa30735"
+    },
+    "trace:MD-028335e71221": {
+      "prov:type": "trace:MAPPING_RULE",
+      "prov:label": "SusAPCSusDiagnosisObservation -> observation.observation_source_value",
+      "trace:evidence": "read"
+    },
+    "trace:MD-1cd6ff486c34": {
+      "prov:type": "trace:MAPPING_RULE",
+      "prov:label": "SusAEDiabeticPatient -> observation.value_as_string",
+      "trace:evidence": "read"
+    },
+    "trace:MD-201b847092b3": {
+      "prov:type": "trace:MAPPING_RULE",
+      "prov:label": "SusOPProcedureOccurrence -> procedure_occurrence.procedure_source_value",
+      "trace:evidence": "read"
+    },
+    "trace:MD-21479862e40c": {
+      "prov:type": "trace:MAPPING_RULE",
+      "prov:label": "SusAPCProcedureOccurrence -> procedure_occurrence.procedure_source_value",
+      "trace:evidence": "read"
+    },
+    "trace:MD-4aba615fa107": {
+      "prov:type": "trace:MAPPING_RULE",
+      "prov:label": "SusAPCConditionOccurrence -> condition_occurrence.condition_source_value",
+      "trace:evidence": "read"
+    },
+    "trace:MD-4d595d2efcc9": {
+      "prov:type": "trace:MAPPING_RULE",
+      "prov:label": "SusAEConditionOccurrence -> condition_occurrence.condition_source_concept_id",
+      "trace:evidence": "read"
+    },
+    "trace:MD-8cb95e5f1270": {
+      "prov:type": "trace:MAPPING_RULE",
+      "prov:label": "SusOPConditionOccurrence -> condition_occurrence.condition_source_concept_id",
+      "trace:evidence": "read"
+    },
+    "trace:MD-ae4b40a7a89f": {
+      "prov:type": "trace:MAPPING_RULE",
+      "prov:label": "SusOPICDDiagnosisObservation -> observation.observation_source_value",
+      "trace:evidence": "read"
+    },
+    "trace:MD-b90e75e88d48": {
+      "prov:type": "trace:MAPPING_RULE",
+      "prov:label": "SusAPCConditionOccurrence -> condition_occurrence.condition_source_concept_id",
+      "trace:evidence": "read"
+    },
+    "trace:MD-b9eea582799e": {
+      "prov:type": "trace:MAPPING_RULE",
+      "prov:label": "SusOPICDDiagnosisObservation -> observation.observation_source_concept_id",
+      "trace:evidence": "read"
+    },
+    "trace:MD-ec542bcd6ccb": {
+      "prov:type": "trace:MAPPING_RULE",
+      "prov:label": "SusAPCSusDiagnosisObservation -> observation.observation_source_concept_id",
+      "trace:evidence": "read"
+    },
+    "trace:MD-edb39f00024d": {
+      "prov:type": "trace:MAPPING_RULE",
+      "prov:label": "SusOPConditionOccurrence -> condition_occurrence.condition_source_value",
+      "trace:evidence": "read"
+    },
+    "trace:MD-f328e33769a5": {
+      "prov:type": "trace:MAPPING_RULE",
+      "prov:label": "SusAEAsthmaticPatient -> observation.value_as_string",
+      "trace:evidence": "read"
+    },
+    "trace:MDC-209c757ca426a697": {
+      "prov:type": "trace:MAPPING_DECISION",
+      "prov:label": "I420 SUS_OP.diagnosis:1 via SusOPConditionOccurrence: DIRECT_MAP"
+    },
+    "trace:MDC-20cd07adfab1c5aa": {
+      "prov:type": "trace:MAPPING_DECISION",
+      "prov:label": "I130 SUS_OP.diagnosis:1 via SusOPConditionOccurrence: DIRECT_MAP"
+    },
+    "trace:MDC-224f6e7da653d9c5": {
+      "prov:type": "trace:MAPPING_DECISION",
+      "prov:label": "I500 SUS_OP.diagnosis:1 via SusOPConditionOccurrence: DIRECT_MAP"
+    },
+    "trace:MDC-30c15685e9e89a1f": {
+      "prov:type": "trace:MAPPING_DECISION",
+      "prov:label": "I130 SUS_APC.diagnosis:1 via SusAPCConditionOccurrence: DIRECT_MAP"
+    },
+    "trace:MDC-595caa797f9ffc33": {
+      "prov:type": "trace:MAPPING_DECISION",
+      "prov:label": "I509 SUS_OP.diagnosis:1 via SusOPConditionOccurrence: DIRECT_MAP"
+    },
+    "trace:MDC-600e8cdcba77884e": {
+      "prov:type": "trace:MAPPING_DECISION",
+      "prov:label": "I500 SUS_APC.diagnosis:1 via SusAPCConditionOccurrence: DIRECT_MAP"
+    },
+    "trace:MDC-620f0d67a3e42784": {
+      "prov:type": "trace:MAPPING_DECISION",
+      "prov:label": "J81X SUS_APC.diagnosis:1 via SusAPCConditionOccurrence: DIRECT_MAP"
+    },
+    "trace:MDC-6887a03d392b10ea": {
+      "prov:type": "trace:MAPPING_DECISION",
+      "prov:label": "I420 SUS_APC.diagnosis:1 via SusAPCConditionOccurrence: DIRECT_MAP"
+    },
+    "trace:MDC-82bb8bca17be103c": {
+      "prov:type": "trace:MAPPING_DECISION",
+      "prov:label": "I132 SUS_APC.diagnosis:2 via SusAPCConditionOccurrence: DIRECT_MAP"
+    },
+    "trace:MDC-ad732b2bcad8fa36": {
+      "prov:type": "trace:MAPPING_DECISION",
+      "prov:label": "I50X SUS_OP.diagnosis:1 via SusOPConditionOccurrence: DIRECT_MAP"
+    },
+    "trace:MDC-b39f9221068fafb6": {
+      "prov:type": "trace:MAPPING_DECISION",
+      "prov:label": "P290 SUS_APC.diagnosis:1 via SusAPCConditionOccurrence: DIRECT_MAP"
+    },
+    "trace:MDC-bcb06b97a2d79e7e": {
+      "prov:type": "trace:MAPPING_DECISION",
+      "prov:label": "I501 SUS_APC.diagnosis:1 via SusAPCConditionOccurrence: DIRECT_MAP"
+    },
+    "trace:MDC-d98edb2b99f2b33f": {
+      "prov:type": "trace:MAPPING_DECISION",
+      "prov:label": "I50X SUS_APC.diagnosis:1 via SusAPCConditionOccurrence: DIRECT_MAP"
+    },
+    "trace:MDC-eb249c2e00532844": {
+      "prov:type": "trace:MAPPING_DECISION",
+      "prov:label": "I110 SUS_APC.diagnosis:2 via SusAPCConditionOccurrence: DIRECT_MAP"
+    },
+    "trace:MDC-fb7a8c12e1d25af2": {
+      "prov:type": "trace:MAPPING_DECISION",
+      "prov:label": "I255 SUS_APC.diagnosis:1 via SusAPCConditionOccurrence: DIRECT_MAP"
+    },
+    "trace:CA-R001": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I110 narrowMatch"
+    },
+    "trace:CA-R002": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I130 narrowMatch"
+    },
+    "trace:CA-R003": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I132 narrowMatch"
+    },
+    "trace:CA-R004": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I255 NOT_CHECKABLE"
+    },
+    "trace:CA-R005": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I420 NOT_CHECKABLE"
+    },
+    "trace:CA-R006": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I500 narrowMatch"
+    },
+    "trace:CA-R007": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I501 narrowMatch"
+    },
+    "trace:CA-R008": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I50X exactMatch"
+    },
+    "trace:CA-R009": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "J81X NOT_CHECKABLE"
+    },
+    "trace:CA-R010": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "P290 narrowMatch"
+    },
+    "trace:CA-R011": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I130 narrowMatch"
+    },
+    "trace:CA-R012": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I420 NOT_CHECKABLE"
+    },
+    "trace:CA-R013": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I500 narrowMatch"
+    },
+    "trace:CA-R014": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I509 exactMatch"
+    },
+    "trace:CA-R015": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I50X exactMatch"
+    },
+    "trace:CA-C001": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I13.9 NOT_CHECKABLE"
+    },
+    "trace:CA-C002": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I25.5 NOT_CHECKABLE"
+    },
+    "trace:CA-C003": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I25.9 NOT_CHECKABLE"
+    },
+    "trace:CA-C004": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I42.x NOT_CHECKABLE"
+    },
+    "trace:CA-C005": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I42.x NOT_CHECKABLE"
+    },
+    "trace:CA-C006": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I42.x NOT_CHECKABLE"
+    },
+    "trace:CA-C007": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I42.x NOT_CHECKABLE"
+    },
+    "trace:CA-C008": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I42.x NOT_CHECKABLE"
+    },
+    "trace:CA-C009": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I42.x NOT_CHECKABLE"
+    },
+    "trace:CA-C010": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I42.x NOT_CHECKABLE"
+    },
+    "trace:CA-C011": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I42.x NOT_CHECKABLE"
+    },
+    "trace:CA-C012": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I42.x NOT_CHECKABLE"
+    },
+    "trace:CA-C013": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I42.x NOT_CHECKABLE"
+    },
+    "trace:CA-C014": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I42.x NOT_CHECKABLE"
+    },
+    "trace:CA-C015": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I51.9 broadMatch"
+    },
+    "trace:CA-C016": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "J81 NOT_CHECKABLE"
+    },
+    "trace:CA-C017": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I11.0 narrowMatch"
+    },
+    "trace:CA-C018": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I13.0 narrowMatch"
+    },
+    "trace:CA-C019": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I13.2 narrowMatch"
+    },
+    "trace:CA-C020": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I50.0 narrowMatch"
+    },
+    "trace:CA-C021": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I50.1 narrowMatch"
+    },
+    "trace:CA-C022": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I50.9 exactMatch"
+    },
+    "trace:CA-C023": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "84114007 exactMatch"
+    },
+    "trace:CA-C024": {
+      "prov:type": "trace:CODE_ASSESSMENT",
+      "prov:label": "I50 exactMatch"
+    },
+    "trace:DECL-RELEASE": {
+      "prov:type": "trace:VOCABULARY_RELEASE",
+      "prov:label": "accept v5.0 29-AUG-26 for stage1, superseding ATHENA_2025Q3_UK",
+      "trace:state": "PROPOSED"
+    },
+    "trace:CC-001": {
+      "prov:type": "trace:CLOSURE_COMPLETE",
+      "prov:label": "SNOMED Condition at v5.0 29-AUG-26",
+      "trace:state": "PROPOSED"
+    },
+    "trace:REQ-01": {
+      "prov:type": "trace:REQUIREMENT_VERDICT",
+      "prov:label": "REQ-01 FAIL"
+    },
+    "trace:REQ-02": {
+      "prov:type": "trace:REQUIREMENT_VERDICT",
+      "prov:label": "REQ-02 PASS"
+    },
+    "trace:REQ-03": {
+      "prov:type": "trace:REQUIREMENT_VERDICT",
+      "prov:label": "REQ-03 NEEDS_REVIEW"
+    },
+    "trace:REQ-04": {
+      "prov:type": "trace:REQUIREMENT_VERDICT",
+      "prov:label": "REQ-04 PASS"
+    },
+    "trace:REQ-05": {
+      "prov:type": "trace:REQUIREMENT_VERDICT",
+      "prov:label": "REQ-05 FAIL"
+    },
+    "trace:REQ-06": {
+      "prov:type": "trace:REQUIREMENT_VERDICT",
+      "prov:label": "REQ-06 PASS"
+    },
+    "trace:REQ-07": {
+      "prov:type": "trace:REQUIREMENT_VERDICT",
+      "prov:label": "REQ-07 PASS"
+    }
+  },
+  "activity": {
+    "trace:ACT-MAPPER-RUN": {
+      "prov:type": "trace:MAPPER_RUN"
+    },
+    "trace:ACT-ADAPTER-BUILD": {
+      "prov:type": "trace:ADAPTER_BUILD",
+      "prov:endTime": "2026-11-24"
+    },
+    "trace:ACT-RUN-EXPORT": {
+      "prov:type": "trace:RUN_EXPORT"
+    },
+    "trace:ACT-CIS-EXPORT": {
+      "prov:type": "trace:CIS_VOCABULARY_EXPORT"
+    },
+    "trace:ACT-MAPPING-DECISIONS": {
+      "prov:type": "trace:MAPPING_DECISIONS"
+    },
+    "trace:ACT-ASSESSMENT": {
+      "prov:type": "trace:ASSESSMENT",
+      "prov:endTime": "2026-12-01"
+    }
+  },
+  "agent": {
+    "trace:AGT-MAPPER": {
+      "prov:type": "prov:SoftwareAgent",
+      "prov:label": "Oxford OMOP Data Mapper"
+    },
+    "trace:AGT-ADAPTER": {
+      "prov:type": "prov:SoftwareAgent",
+      "prov:label": "TRACE adapter"
+    },
+    "trace:AGT-ENGINE": {
+      "prov:type": "prov:SoftwareAgent",
+      "prov:label": "TRACE engine"
+    },
+    "trace:AGT-DUCKDB": {
+      "prov:type": "prov:SoftwareAgent",
+      "prov:label": "DuckDB command line"
+    }
+  },
+  "used": {
+    "_:r5": {
+      "prov:activity": "trace:ACT-RUN-EXPORT",
+      "prov:entity": "trace:ENT-BUNDLE"
+    },
+    "_:r6": {
+      "prov:activity": "trace:ACT-RUN-EXPORT",
+      "prov:entity": "trace:ENT-SNAPSHOT"
+    },
+    "_:r11": {
+      "prov:activity": "trace:ACT-CIS-EXPORT",
+      "prov:entity": "trace:ENT-CIS"
+    },
+    "_:r12": {
+      "prov:activity": "trace:ACT-CIS-EXPORT",
+      "prov:entity": "trace:ENT-SNAPSHOT"
+    },
+    "_:r16": {
+      "prov:activity": "trace:ACT-MAPPING-DECISIONS",
+      "prov:entity": "trace:ENT-BUNDLE"
+    },
+    "_:r17": {
+      "prov:activity": "trace:ACT-MAPPING-DECISIONS",
+      "prov:entity": "trace:ENT-RUN-EXPORT"
+    },
+    "_:r20": {
+      "prov:activity": "trace:ACT-ASSESSMENT",
+      "prov:entity": "trace:ENT-CIS"
+    },
+    "_:r21": {
+      "prov:activity": "trace:ACT-ASSESSMENT",
+      "prov:entity": "trace:ENT-BUNDLE"
+    },
+    "_:r22": {
+      "prov:activity": "trace:ACT-ASSESSMENT",
+      "prov:entity": "trace:ENT-RUN-EXPORT"
+    },
+    "_:r23": {
+      "prov:activity": "trace:ACT-ASSESSMENT",
+      "prov:entity": "trace:ENT-CIS-EXPORT"
+    },
+    "_:r24": {
+      "prov:activity": "trace:ACT-ASSESSMENT",
+      "prov:entity": "trace:ENT-RUN-MANIFEST"
+    },
+    "_:r25": {
+      "prov:activity": "trace:ACT-ASSESSMENT",
+      "prov:entity": "trace:ENT-MAPPING-DECISIONS"
+    }
+  },
+  "wasGeneratedBy": {
+    "_:r1": {
+      "prov:entity": "trace:ENT-SNAPSHOT",
+      "prov:activity": "trace:ACT-MAPPER-RUN"
+    },
+    "_:r3": {
+      "prov:entity": "trace:ENT-BUNDLE",
+      "prov:activity": "trace:ACT-ADAPTER-BUILD"
+    },
+    "_:r7": {
+      "prov:entity": "trace:ENT-RUN-EXPORT",
+      "prov:activity": "trace:ACT-RUN-EXPORT"
+    },
+    "_:r8": {
+      "prov:entity": "trace:ENT-RELEASE",
+      "prov:activity": "trace:ACT-RUN-EXPORT"
+    },
+    "_:r13": {
+      "prov:entity": "trace:ENT-CIS-EXPORT",
+      "prov:activity": "trace:ACT-CIS-EXPORT"
+    },
+    "_:r18": {
+      "prov:entity": "trace:ENT-MAPPING-DECISIONS",
+      "prov:activity": "trace:ACT-MAPPING-DECISIONS"
+    },
+    "_:r26": {
+      "prov:entity": "trace:ENT-OUTPUT",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r71": {
+      "prov:entity": "trace:CA-R001",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r74": {
+      "prov:entity": "trace:CA-R002",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r77": {
+      "prov:entity": "trace:CA-R003",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r80": {
+      "prov:entity": "trace:CA-R004",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r83": {
+      "prov:entity": "trace:CA-R005",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r86": {
+      "prov:entity": "trace:CA-R006",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r89": {
+      "prov:entity": "trace:CA-R007",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r92": {
+      "prov:entity": "trace:CA-R008",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r95": {
+      "prov:entity": "trace:CA-R009",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r98": {
+      "prov:entity": "trace:CA-R010",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r101": {
+      "prov:entity": "trace:CA-R011",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r104": {
+      "prov:entity": "trace:CA-R012",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r107": {
+      "prov:entity": "trace:CA-R013",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r110": {
+      "prov:entity": "trace:CA-R014",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r113": {
+      "prov:entity": "trace:CA-R015",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r116": {
+      "prov:entity": "trace:CA-C001",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r117": {
+      "prov:entity": "trace:CA-C002",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r118": {
+      "prov:entity": "trace:CA-C003",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r119": {
+      "prov:entity": "trace:CA-C004",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r120": {
+      "prov:entity": "trace:CA-C005",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r121": {
+      "prov:entity": "trace:CA-C006",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r122": {
+      "prov:entity": "trace:CA-C007",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r123": {
+      "prov:entity": "trace:CA-C008",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r124": {
+      "prov:entity": "trace:CA-C009",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r125": {
+      "prov:entity": "trace:CA-C010",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r126": {
+      "prov:entity": "trace:CA-C011",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r127": {
+      "prov:entity": "trace:CA-C012",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r128": {
+      "prov:entity": "trace:CA-C013",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r129": {
+      "prov:entity": "trace:CA-C014",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r130": {
+      "prov:entity": "trace:CA-C015",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r131": {
+      "prov:entity": "trace:CA-C016",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r132": {
+      "prov:entity": "trace:CA-C017",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r133": {
+      "prov:entity": "trace:CA-C018",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r134": {
+      "prov:entity": "trace:CA-C019",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r135": {
+      "prov:entity": "trace:CA-C020",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r136": {
+      "prov:entity": "trace:CA-C021",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r137": {
+      "prov:entity": "trace:CA-C022",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r138": {
+      "prov:entity": "trace:CA-C023",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r139": {
+      "prov:entity": "trace:CA-C024",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r140": {
+      "prov:entity": "trace:REQ-01",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r142": {
+      "prov:entity": "trace:REQ-02",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r158": {
+      "prov:entity": "trace:REQ-03",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r179": {
+      "prov:entity": "trace:REQ-04",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r196": {
+      "prov:entity": "trace:REQ-05",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r198": {
+      "prov:entity": "trace:REQ-06",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    },
+    "_:r203": {
+      "prov:entity": "trace:REQ-07",
+      "prov:activity": "trace:ACT-ASSESSMENT"
+    }
+  },
+  "wasAssociatedWith": {
+    "_:r2": {
+      "prov:activity": "trace:ACT-MAPPER-RUN",
+      "prov:agent": "trace:AGT-MAPPER"
+    },
+    "_:r4": {
+      "prov:activity": "trace:ACT-ADAPTER-BUILD",
+      "prov:agent": "trace:AGT-ADAPTER"
+    },
+    "_:r9": {
+      "prov:activity": "trace:ACT-RUN-EXPORT",
+      "prov:agent": "trace:AGT-ADAPTER"
+    },
+    "_:r10": {
+      "prov:activity": "trace:ACT-RUN-EXPORT",
+      "prov:agent": "trace:AGT-DUCKDB"
+    },
+    "_:r14": {
+      "prov:activity": "trace:ACT-CIS-EXPORT",
+      "prov:agent": "trace:AGT-ENGINE"
+    },
+    "_:r15": {
+      "prov:activity": "trace:ACT-CIS-EXPORT",
+      "prov:agent": "trace:AGT-DUCKDB"
+    },
+    "_:r19": {
+      "prov:activity": "trace:ACT-MAPPING-DECISIONS",
+      "prov:agent": "trace:AGT-ADAPTER"
+    },
+    "_:r27": {
+      "prov:activity": "trace:ACT-ASSESSMENT",
+      "prov:agent": "trace:AGT-ENGINE"
+    }
+  },
+  "wasDerivedFrom": {
+    "_:r28": {
+      "prov:generatedEntity": "trace:MD-028335e71221",
+      "prov:usedEntity": "trace:ENT-BUNDLE"
+    },
+    "_:r29": {
+      "prov:generatedEntity": "trace:MD-1cd6ff486c34",
+      "prov:usedEntity": "trace:ENT-BUNDLE"
+    },
+    "_:r30": {
+      "prov:generatedEntity": "trace:MD-201b847092b3",
+      "prov:usedEntity": "trace:ENT-BUNDLE"
+    },
+    "_:r31": {
+      "prov:generatedEntity": "trace:MD-21479862e40c",
+      "prov:usedEntity": "trace:ENT-BUNDLE"
+    },
+    "_:r32": {
+      "prov:generatedEntity": "trace:MD-4aba615fa107",
+      "prov:usedEntity": "trace:ENT-BUNDLE"
+    },
+    "_:r33": {
+      "prov:generatedEntity": "trace:MD-4d595d2efcc9",
+      "prov:usedEntity": "trace:ENT-BUNDLE"
+    },
+    "_:r34": {
+      "prov:generatedEntity": "trace:MD-8cb95e5f1270",
+      "prov:usedEntity": "trace:ENT-BUNDLE"
+    },
+    "_:r35": {
+      "prov:generatedEntity": "trace:MD-ae4b40a7a89f",
+      "prov:usedEntity": "trace:ENT-BUNDLE"
+    },
+    "_:r36": {
+      "prov:generatedEntity": "trace:MD-b90e75e88d48",
+      "prov:usedEntity": "trace:ENT-BUNDLE"
+    },
+    "_:r37": {
+      "prov:generatedEntity": "trace:MD-b9eea582799e",
+      "prov:usedEntity": "trace:ENT-BUNDLE"
+    },
+    "_:r38": {
+      "prov:generatedEntity": "trace:MD-ec542bcd6ccb",
+      "prov:usedEntity": "trace:ENT-BUNDLE"
+    },
+    "_:r39": {
+      "prov:generatedEntity": "trace:MD-edb39f00024d",
+      "prov:usedEntity": "trace:ENT-BUNDLE"
+    },
+    "_:r40": {
+      "prov:generatedEntity": "trace:MD-f328e33769a5",
+      "prov:usedEntity": "trace:ENT-BUNDLE"
+    },
+    "_:r41": {
+      "prov:generatedEntity": "trace:MDC-209c757ca426a697",
+      "prov:usedEntity": "trace:MD-8cb95e5f1270"
+    },
+    "_:r42": {
+      "prov:generatedEntity": "trace:MDC-209c757ca426a697",
+      "prov:usedEntity": "trace:ENT-MAPPING-DECISIONS"
+    },
+    "_:r43": {
+      "prov:generatedEntity": "trace:MDC-20cd07adfab1c5aa",
+      "prov:usedEntity": "trace:MD-8cb95e5f1270"
+    },
+    "_:r44": {
+      "prov:generatedEntity": "trace:MDC-20cd07adfab1c5aa",
+      "prov:usedEntity": "trace:ENT-MAPPING-DECISIONS"
+    },
+    "_:r45": {
+      "prov:generatedEntity": "trace:MDC-224f6e7da653d9c5",
+      "prov:usedEntity": "trace:MD-8cb95e5f1270"
+    },
+    "_:r46": {
+      "prov:generatedEntity": "trace:MDC-224f6e7da653d9c5",
+      "prov:usedEntity": "trace:ENT-MAPPING-DECISIONS"
+    },
+    "_:r47": {
+      "prov:generatedEntity": "trace:MDC-30c15685e9e89a1f",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r48": {
+      "prov:generatedEntity": "trace:MDC-30c15685e9e89a1f",
+      "prov:usedEntity": "trace:ENT-MAPPING-DECISIONS"
+    },
+    "_:r49": {
+      "prov:generatedEntity": "trace:MDC-595caa797f9ffc33",
+      "prov:usedEntity": "trace:MD-8cb95e5f1270"
+    },
+    "_:r50": {
+      "prov:generatedEntity": "trace:MDC-595caa797f9ffc33",
+      "prov:usedEntity": "trace:ENT-MAPPING-DECISIONS"
+    },
+    "_:r51": {
+      "prov:generatedEntity": "trace:MDC-600e8cdcba77884e",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r52": {
+      "prov:generatedEntity": "trace:MDC-600e8cdcba77884e",
+      "prov:usedEntity": "trace:ENT-MAPPING-DECISIONS"
+    },
+    "_:r53": {
+      "prov:generatedEntity": "trace:MDC-620f0d67a3e42784",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r54": {
+      "prov:generatedEntity": "trace:MDC-620f0d67a3e42784",
+      "prov:usedEntity": "trace:ENT-MAPPING-DECISIONS"
+    },
+    "_:r55": {
+      "prov:generatedEntity": "trace:MDC-6887a03d392b10ea",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r56": {
+      "prov:generatedEntity": "trace:MDC-6887a03d392b10ea",
+      "prov:usedEntity": "trace:ENT-MAPPING-DECISIONS"
+    },
+    "_:r57": {
+      "prov:generatedEntity": "trace:MDC-82bb8bca17be103c",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r58": {
+      "prov:generatedEntity": "trace:MDC-82bb8bca17be103c",
+      "prov:usedEntity": "trace:ENT-MAPPING-DECISIONS"
+    },
+    "_:r59": {
+      "prov:generatedEntity": "trace:MDC-ad732b2bcad8fa36",
+      "prov:usedEntity": "trace:MD-8cb95e5f1270"
+    },
+    "_:r60": {
+      "prov:generatedEntity": "trace:MDC-ad732b2bcad8fa36",
+      "prov:usedEntity": "trace:ENT-MAPPING-DECISIONS"
+    },
+    "_:r61": {
+      "prov:generatedEntity": "trace:MDC-b39f9221068fafb6",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r62": {
+      "prov:generatedEntity": "trace:MDC-b39f9221068fafb6",
+      "prov:usedEntity": "trace:ENT-MAPPING-DECISIONS"
+    },
+    "_:r63": {
+      "prov:generatedEntity": "trace:MDC-bcb06b97a2d79e7e",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r64": {
+      "prov:generatedEntity": "trace:MDC-bcb06b97a2d79e7e",
+      "prov:usedEntity": "trace:ENT-MAPPING-DECISIONS"
+    },
+    "_:r65": {
+      "prov:generatedEntity": "trace:MDC-d98edb2b99f2b33f",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r66": {
+      "prov:generatedEntity": "trace:MDC-d98edb2b99f2b33f",
+      "prov:usedEntity": "trace:ENT-MAPPING-DECISIONS"
+    },
+    "_:r67": {
+      "prov:generatedEntity": "trace:MDC-eb249c2e00532844",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r68": {
+      "prov:generatedEntity": "trace:MDC-eb249c2e00532844",
+      "prov:usedEntity": "trace:ENT-MAPPING-DECISIONS"
+    },
+    "_:r69": {
+      "prov:generatedEntity": "trace:MDC-fb7a8c12e1d25af2",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r70": {
+      "prov:generatedEntity": "trace:MDC-fb7a8c12e1d25af2",
+      "prov:usedEntity": "trace:ENT-MAPPING-DECISIONS"
+    },
+    "_:r72": {
+      "prov:generatedEntity": "trace:CA-R001",
+      "prov:usedEntity": "trace:MDC-eb249c2e00532844"
+    },
+    "_:r73": {
+      "prov:generatedEntity": "trace:CA-R001",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r75": {
+      "prov:generatedEntity": "trace:CA-R002",
+      "prov:usedEntity": "trace:MDC-30c15685e9e89a1f"
+    },
+    "_:r76": {
+      "prov:generatedEntity": "trace:CA-R002",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r78": {
+      "prov:generatedEntity": "trace:CA-R003",
+      "prov:usedEntity": "trace:MDC-82bb8bca17be103c"
+    },
+    "_:r79": {
+      "prov:generatedEntity": "trace:CA-R003",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r81": {
+      "prov:generatedEntity": "trace:CA-R004",
+      "prov:usedEntity": "trace:MDC-fb7a8c12e1d25af2"
+    },
+    "_:r82": {
+      "prov:generatedEntity": "trace:CA-R004",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r84": {
+      "prov:generatedEntity": "trace:CA-R005",
+      "prov:usedEntity": "trace:MDC-6887a03d392b10ea"
+    },
+    "_:r85": {
+      "prov:generatedEntity": "trace:CA-R005",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r87": {
+      "prov:generatedEntity": "trace:CA-R006",
+      "prov:usedEntity": "trace:MDC-600e8cdcba77884e"
+    },
+    "_:r88": {
+      "prov:generatedEntity": "trace:CA-R006",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r90": {
+      "prov:generatedEntity": "trace:CA-R007",
+      "prov:usedEntity": "trace:MDC-bcb06b97a2d79e7e"
+    },
+    "_:r91": {
+      "prov:generatedEntity": "trace:CA-R007",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r93": {
+      "prov:generatedEntity": "trace:CA-R008",
+      "prov:usedEntity": "trace:MDC-d98edb2b99f2b33f"
+    },
+    "_:r94": {
+      "prov:generatedEntity": "trace:CA-R008",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r96": {
+      "prov:generatedEntity": "trace:CA-R009",
+      "prov:usedEntity": "trace:MDC-620f0d67a3e42784"
+    },
+    "_:r97": {
+      "prov:generatedEntity": "trace:CA-R009",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r99": {
+      "prov:generatedEntity": "trace:CA-R010",
+      "prov:usedEntity": "trace:MDC-b39f9221068fafb6"
+    },
+    "_:r100": {
+      "prov:generatedEntity": "trace:CA-R010",
+      "prov:usedEntity": "trace:MD-b90e75e88d48"
+    },
+    "_:r102": {
+      "prov:generatedEntity": "trace:CA-R011",
+      "prov:usedEntity": "trace:MDC-20cd07adfab1c5aa"
+    },
+    "_:r103": {
+      "prov:generatedEntity": "trace:CA-R011",
+      "prov:usedEntity": "trace:MD-8cb95e5f1270"
+    },
+    "_:r105": {
+      "prov:generatedEntity": "trace:CA-R012",
+      "prov:usedEntity": "trace:MDC-209c757ca426a697"
+    },
+    "_:r106": {
+      "prov:generatedEntity": "trace:CA-R012",
+      "prov:usedEntity": "trace:MD-8cb95e5f1270"
+    },
+    "_:r108": {
+      "prov:generatedEntity": "trace:CA-R013",
+      "prov:usedEntity": "trace:MDC-224f6e7da653d9c5"
+    },
+    "_:r109": {
+      "prov:generatedEntity": "trace:CA-R013",
+      "prov:usedEntity": "trace:MD-8cb95e5f1270"
+    },
+    "_:r111": {
+      "prov:generatedEntity": "trace:CA-R014",
+      "prov:usedEntity": "trace:MDC-595caa797f9ffc33"
+    },
+    "_:r112": {
+      "prov:generatedEntity": "trace:CA-R014",
+      "prov:usedEntity": "trace:MD-8cb95e5f1270"
+    },
+    "_:r114": {
+      "prov:generatedEntity": "trace:CA-R015",
+      "prov:usedEntity": "trace:MDC-ad732b2bcad8fa36"
+    },
+    "_:r115": {
+      "prov:generatedEntity": "trace:CA-R015",
+      "prov:usedEntity": "trace:MD-8cb95e5f1270"
+    },
+    "_:r141": {
+      "prov:generatedEntity": "trace:REQ-01",
+      "prov:usedEntity": "trace:ENT-CIS"
+    },
+    "_:r143": {
+      "prov:generatedEntity": "trace:REQ-02",
+      "prov:usedEntity": "trace:CA-C017"
+    },
+    "_:r144": {
+      "prov:generatedEntity": "trace:REQ-02",
+      "prov:usedEntity": "trace:CA-C018"
+    },
+    "_:r145": {
+      "prov:generatedEntity": "trace:REQ-02",
+      "prov:usedEntity": "trace:CA-C019"
+    },
+    "_:r146": {
+      "prov:generatedEntity": "trace:REQ-02",
+      "prov:usedEntity": "trace:CA-C020"
+    },
+    "_:r147": {
+      "prov:generatedEntity": "trace:REQ-02",
+      "prov:usedEntity": "trace:CA-C021"
+    },
+    "_:r148": {
+      "prov:generatedEntity": "trace:REQ-02",
+      "prov:usedEntity": "trace:CA-C022"
+    },
+    "_:r149": {
+      "prov:generatedEntity": "trace:REQ-02",
+      "prov:usedEntity": "trace:CA-C023"
+    },
+    "_:r150": {
+      "prov:generatedEntity": "trace:REQ-02",
+      "prov:usedEntity": "trace:CA-R001"
+    },
+    "_:r151": {
+      "prov:generatedEntity": "trace:REQ-02",
+      "prov:usedEntity": "trace:CA-R002"
+    },
+    "_:r152": {
+      "prov:generatedEntity": "trace:REQ-02",
+      "prov:usedEntity": "trace:CA-R003"
+    },
+    "_:r153": {
+      "prov:generatedEntity": "trace:REQ-02",
+      "prov:usedEntity": "trace:CA-R006"
+    },
+    "_:r154": {
+      "prov:generatedEntity": "trace:REQ-02",
+      "prov:usedEntity": "trace:CA-R007"
+    },
+    "_:r155": {
+      "prov:generatedEntity": "trace:REQ-02",
+      "prov:usedEntity": "trace:CA-R011"
+    },
+    "_:r156": {
+      "prov:generatedEntity": "trace:REQ-02",
+      "prov:usedEntity": "trace:CA-R013"
+    },
+    "_:r157": {
+      "prov:generatedEntity": "trace:REQ-02",
+      "prov:usedEntity": "trace:CA-R014"
+    },
+    "_:r159": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-C001"
+    },
+    "_:r160": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-C002"
+    },
+    "_:r161": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-C003"
+    },
+    "_:r162": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-C004"
+    },
+    "_:r163": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-C005"
+    },
+    "_:r164": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-C006"
+    },
+    "_:r165": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-C007"
+    },
+    "_:r166": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-C008"
+    },
+    "_:r167": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-C009"
+    },
+    "_:r168": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-C010"
+    },
+    "_:r169": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-C011"
+    },
+    "_:r170": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-C012"
+    },
+    "_:r171": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-C013"
+    },
+    "_:r172": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-C014"
+    },
+    "_:r173": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-C015"
+    },
+    "_:r174": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-C016"
+    },
+    "_:r175": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-R004"
+    },
+    "_:r176": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-R005"
+    },
+    "_:r177": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-R009"
+    },
+    "_:r178": {
+      "prov:generatedEntity": "trace:REQ-03",
+      "prov:usedEntity": "trace:CA-R012"
+    },
+    "_:r180": {
+      "prov:generatedEntity": "trace:REQ-04",
+      "prov:usedEntity": "trace:CA-C017"
+    },
+    "_:r181": {
+      "prov:generatedEntity": "trace:REQ-04",
+      "prov:usedEntity": "trace:CA-C018"
+    },
+    "_:r182": {
+      "prov:generatedEntity": "trace:REQ-04",
+      "prov:usedEntity": "trace:CA-C019"
+    },
+    "_:r183": {
+      "prov:generatedEntity": "trace:REQ-04",
+      "prov:usedEntity": "trace:CA-C020"
+    },
+    "_:r184": {
+      "prov:generatedEntity": "trace:REQ-04",
+      "prov:usedEntity": "trace:CA-C021"
+    },
+    "_:r185": {
+      "prov:generatedEntity": "trace:REQ-04",
+      "prov:usedEntity": "trace:CA-C022"
+    },
+    "_:r186": {
+      "prov:generatedEntity": "trace:REQ-04",
+      "prov:usedEntity": "trace:CA-C023"
+    },
+    "_:r187": {
+      "prov:generatedEntity": "trace:REQ-04",
+      "prov:usedEntity": "trace:CA-R001"
+    },
+    "_:r188": {
+      "prov:generatedEntity": "trace:REQ-04",
+      "prov:usedEntity": "trace:CA-R002"
+    },
+    "_:r189": {
+      "prov:generatedEntity": "trace:REQ-04",
+      "prov:usedEntity": "trace:CA-R003"
+    },
+    "_:r190": {
+      "prov:generatedEntity": "trace:REQ-04",
+      "prov:usedEntity": "trace:CA-R006"
+    },
+    "_:r191": {
+      "prov:generatedEntity": "trace:REQ-04",
+      "prov:usedEntity": "trace:CA-R007"
+    },
+    "_:r192": {
+      "prov:generatedEntity": "trace:REQ-04",
+      "prov:usedEntity": "trace:CA-R010"
+    },
+    "_:r193": {
+      "prov:generatedEntity": "trace:REQ-04",
+      "prov:usedEntity": "trace:CA-R011"
+    },
+    "_:r194": {
+      "prov:generatedEntity": "trace:REQ-04",
+      "prov:usedEntity": "trace:CA-R013"
+    },
+    "_:r195": {
+      "prov:generatedEntity": "trace:REQ-04",
+      "prov:usedEntity": "trace:CA-R014"
+    },
+    "_:r197": {
+      "prov:generatedEntity": "trace:REQ-05",
+      "prov:usedEntity": "trace:EG-005"
+    },
+    "_:r199": {
+      "prov:generatedEntity": "trace:REQ-06",
+      "prov:usedEntity": "trace:DECL-RELEASE"
+    },
+    "_:r200": {
+      "prov:generatedEntity": "trace:REQ-06",
+      "prov:usedEntity": "trace:ENT-BUNDLE"
+    },
+    "_:r201": {
+      "prov:generatedEntity": "trace:REQ-06",
+      "prov:usedEntity": "trace:ENT-RELEASE"
+    },
+    "_:r202": {
+      "prov:generatedEntity": "trace:REQ-06",
+      "prov:usedEntity": "trace:ENT-RUN-EXPORT"
+    },
+    "_:r204": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:DECL-RELEASE"
+    },
+    "_:r205": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:ENT-BUNDLE"
+    },
+    "_:r206": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:ENT-RELEASE"
+    },
+    "_:r207": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:ENT-RUN-EXPORT"
+    },
+    "_:r208": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:MDC-209c757ca426a697"
+    },
+    "_:r209": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:MDC-20cd07adfab1c5aa"
+    },
+    "_:r210": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:MDC-224f6e7da653d9c5"
+    },
+    "_:r211": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:MDC-30c15685e9e89a1f"
+    },
+    "_:r212": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:MDC-595caa797f9ffc33"
+    },
+    "_:r213": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:MDC-600e8cdcba77884e"
+    },
+    "_:r214": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:MDC-620f0d67a3e42784"
+    },
+    "_:r215": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:MDC-6887a03d392b10ea"
+    },
+    "_:r216": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:MDC-82bb8bca17be103c"
+    },
+    "_:r217": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:MDC-ad732b2bcad8fa36"
+    },
+    "_:r218": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:MDC-b39f9221068fafb6"
+    },
+    "_:r219": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:MDC-bcb06b97a2d79e7e"
+    },
+    "_:r220": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:MDC-d98edb2b99f2b33f"
+    },
+    "_:r221": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:MDC-eb249c2e00532844"
+    },
+    "_:r222": {
+      "prov:generatedEntity": "trace:REQ-07",
+      "prov:usedEntity": "trace:MDC-fb7a8c12e1d25af2"
+    }
+  },
+  "wasAttributedTo": {}
+}

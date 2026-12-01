@@ -1,0 +1,770 @@
+# TRACE adapter engine template schema 1.0.0, YAML form.
+# Generated from adapter_engine.schema.json; edit the JSON.
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: trace_adapter_engine_template
+title: TRACE adapter engine template
+x-version: "1.0.0"
+x-date: "2026-12-01"
+description: "One file per trust, ETL and run. It describes how the trust's source data reaches the ETL, where the ETL's output, rule documentation and run evidence are, and which run is assessed. The adapter reads it to build the trust bundle, export a run and account for every coded source value. Checked before every build."
+type: object
+required:
+  - template
+  - template_version
+  - site
+  - etl_binding
+  - source
+  - run_config
+properties:
+  template:
+    type: string
+    description: "Fixed: adapter_engine."
+    enum:
+      - adapter_engine
+  template_version:
+    type: string
+    description: Version of this template the file follows.
+    pattern: "^\\d+\\.\\d+\\.\\d+$"
+  site:
+    type: object
+    description: Who this file describes.
+    x-used-by: manifest.json of every bundle
+    required:
+      - site_id
+      - organisation
+      - stage
+      - maintainer
+      - updated_on
+    properties:
+      site_id:
+        type: string
+        minLength: 1
+        description: "Organisation code of the trust, for example R0B."
+        x-evidence: read
+      organisation:
+        type: string
+        minLength: 1
+        description: Name of the trust.
+        x-evidence: read
+      stage:
+        type: string
+        enum:
+          - stage1
+          - stage2
+          - stage3
+        description: "Project stage this file is for. Stage 1 is the pseudonymised metadata and synthetic run; Stage 2 and 3 run on real data in the closed workspace."
+        x-stage2: "Make a new copy of the file: column names lose the dmic prefix."
+      maintainer:
+        type:
+          - string
+          - "null"
+        description: Person who keeps this file up to date.
+      updated_on:
+        type: string
+        pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+        description: "Date of the last change, YYYY-MM-DD."
+  etl_binding:
+    type: object
+    description: "Where the ETL's output, rule documentation and run evidence are. Once per ETL and site."
+    required:
+      - binding_id
+      - etl_name
+      - etl_reference
+      - metadata_connector
+      - mapper
+      - output
+      - person_key_column
+      - data_source_aliases
+    properties:
+      binding_id:
+        type: string
+        description: "Name for this site, ETL and build, for example R0B-oxford-1.0.0."
+        minLength: 1
+      etl_name:
+        type: string
+        description: The ETL as it calls itself.
+        minLength: 1
+      etl_reference:
+        type: string
+        description: Build or commit of the ETL that produced the output.
+        minLength: 1
+      metadata_connector:
+        type: string
+        description: "How the ETL's rule documentation is read, for example oxford_generated_docs."
+        minLength: 1
+      metadata_location:
+        type: string
+        description: Folder or file of the rule documentation the connector read.
+      bundle:
+        type: string
+        description: Folder of the trust bundle built from that documentation.
+      mapper:
+        type: object
+        description: Which mapper produced the documentation and the run.
+        x-used-by: "oxford_mapper.py (loads transforms), manifest.json"
+        required:
+          - name
+          - build
+          - origin_keep
+          - feed_regex
+        properties:
+          name:
+            type: string
+            minLength: 1
+            description: Mapper name.
+            x-evidence: read
+          build:
+            type: string
+            minLength: 1
+            description: "Exact mapper build, so a bundle can be tied to the code that ran."
+            x-evidence: read
+          origin_keep:
+            type: string
+            minLength: 1
+            description: "Keep only transforms with this origin (SUS), or ALL."
+          feed_regex:
+            type: string
+            x-regex: true
+            description: "Regular expression on the transform name; its first group is the feed (APC, OP, AE, CCMDS)."
+      output:
+        type: object
+        description: The ETL output assessed.
+        required:
+          - kind
+          - location
+        properties:
+          kind:
+            type: string
+            description: Storage of the output.
+            enum:
+              - DUCKDB
+              - SQL_SERVER
+              - POSTGRES
+              - CSV_DIR
+          location:
+            type: string
+            description: "The output after the ETL's finalise step: the build assessed."
+            minLength: 1
+          pre_finalise_location:
+            type: string
+            description: "The output before finalise, if kept. Without it, rows removed by finalise cannot be seen."
+          cdm_version:
+            type: string
+            description: "OMOP CDM version, as the output's cdm_source says."
+          schema:
+            type: string
+            description: Schema holding the CDM tables.
+          staging_schema:
+            type: string
+            description: "Schema holding the ETL's staging tables. Without it, a value lost before staging cannot be told from one with no rule."
+      person_key_column:
+        type: string
+        description: "Output column holding the source person key, for example person.person_source_value."
+        minLength: 1
+      record_key_columns:
+        type: array
+        description: "Per target table, the column carrying the source record key. Empty if the ETL writes none; attribution then falls to weaker tiers."
+        items:
+          type: object
+          description: ""
+          required:
+            - table
+            - column
+          properties:
+            table:
+              type: string
+              description: Target table.
+            column:
+              type: string
+              description: Column.
+            carries:
+              type: string
+              description: Which source record key it holds.
+      visit_key_columns:
+        type: array
+        description: "Per visit table, a column linking a visit to its source record, if any."
+        items:
+          type: object
+          description: ""
+          required:
+            - table
+            - column
+          properties:
+            table:
+              type: string
+              description: Visit table.
+            column:
+              type: string
+              description: Column.
+            carries:
+              type: string
+              description: What it holds.
+      data_source_aliases:
+        type: object
+        description: "Values of the ETL's data_source output column that do not normalise to a transform id, mapped to the transform that wrote the rows. Checked by the run: a wrong alias shows as a mismatch."
+        x-used-by: "run_export.py (scopes each check to its transform's rows)"
+        x-evidence: inferred
+        additionalProperties:
+          type: string
+          pattern: "^[A-Za-z][A-Za-z0-9]*$"
+      run_evidence:
+        type: object
+        description: Evidence the ETL leaves about its run.
+        required: []
+        properties:
+          transform_logs:
+            type: array
+            items:
+              type: string
+            description: ETL logs with valid and invalid rows per transformation.
+          pre_finalise_person_count:
+            type:
+              - integer
+              - string
+            description: Persons before the finalise step. Write UNSET when not known.
+          post_finalise_person_count:
+            type:
+              - integer
+              - string
+            description: Persons in the build assessed. Write UNSET when not known.
+          staging_observable:
+            type: boolean
+            description: True when the staging tables can be read.
+  source:
+    type: object
+    description: "The source data as the ETL reads it: tables, how they reach the ETL's staging tables, and the coded fields followed item by item."
+    required:
+      - system
+      - dictionary_table_names
+      - housekeeping_columns
+      - replacement_prefixes
+      - pseudo_prefix
+      - feed_source_tables
+      - staging_tables
+      - sde_replacements
+    properties:
+      system:
+        type: string
+        minLength: 1
+        description: "Name of the source extract, for example R0B_SUS_SEM."
+      dictionary_table_names:
+        type: object
+        additionalProperties:
+          type: string
+          minLength: 1
+        description: "Table name as written in the data dictionary, mapped to the table name in the DDL."
+        x-evidence: read
+      housekeeping_columns:
+        type: array
+        items:
+          type: string
+        description: "Columns added at load that are not part of SUS and not in the mapper input (SDE reply, 24 Nov 2026)."
+        x-evidence: read
+        x-stage2: Same columns without the dmic prefix.
+      replacement_prefixes:
+        type: array
+        items:
+          type: string
+        description: "Prefixes of columns the SDE supplies in place of an original column, such as dmicDOB for date of birth."
+        x-evidence: read
+        x-stage2: Expected to be empty or renamed in real data.
+      pseudo_prefix:
+        type: string
+        description: "Prefix the pseudonymisation adds to identifier columns ('Pseudo '). Removed before names are compared."
+        x-stage2: Empty string for real data.
+      feed_source_tables:
+        type: object
+        description: Source tables of each feed. Used when a staging table is not configured below.
+        x-used-by: "linker.py (fallback)"
+        x-evidence: read
+        additionalProperties:
+          type: array
+          items:
+            type: string
+          minItems: 1
+      staging_tables:
+        type: object
+        description: "For each mapper staging table: the source tables it is loaded from, and for child tables the repeated source columns each child column is built from. The mapper's loader is compiled code, so every entry is inferred and is tested by value where the run allows."
+        x-used-by: "linker.py (lineage_source table)"
+        x-evidence: inferred
+        additionalProperties:
+          type: object
+          required:
+            - source_tables
+          properties:
+            source_tables:
+              type: array
+              items:
+                type: string
+              minItems: 1
+            series:
+              type: object
+              additionalProperties:
+                type: string
+                x-regex: true
+      sde_replacements:
+        type: object
+        description: "Staging columns whose source column is absent because the SDE substitutes another. Key: staging column name in lower case. Value: regular expression on the source column name."
+        x-used-by: linker.py
+        x-evidence: inferred
+        x-stage2: "Revisit: real tables may hold the original columns."
+        additionalProperties:
+          type: string
+          x-regex: true
+      item_view:
+        type: object
+        description: "Optional. Which source fields the patient view follows item by item, and the keys that link a source record to staging and OMOP. Needed only for make_export_sql.py --items and make_items.py."
+        x-used-by: "item_export.py, items.py (patient view)"
+        x-evidence: read
+        required:
+          - record_key
+          - person_key
+          - date_columns
+          - datasets
+          - main_staging
+          - coded_elements
+        properties:
+          record_key:
+            type: string
+            minLength: 1
+            description: "Source column holding the record key the mapper carries to staging (GeneratedRecordIdentifier) and to OMOP (RecordConnectionIdentifier)."
+          person_key:
+            type: string
+            minLength: 1
+            description: Source column holding the person key the mapper writes to person_source_value.
+          date_columns:
+            type: array
+            items:
+              type: string
+            minItems: 1
+            description: "Source columns for the record date, first filled one wins."
+          scheme_columns:
+            type: object
+            additionalProperties:
+              type: string
+            description: "Field kind -> source column naming the code scheme of that kind (A&E: 01 A&E codes, 02 ICD-10)."
+          datasets:
+            type: object
+            additionalProperties:
+              type: string
+            description: "Feed -> dataset label shown in the view."
+          main_staging:
+            type: object
+            additionalProperties:
+              type: string
+            description: "Feed -> the mapper's main staging table for that feed (holds GeneratedRecordIdentifier and MessageId)."
+          provider_key_column:
+            type: string
+            description: "Source column holding the key the mapper builds provider rows from (consultant code), to see whether a record's specialty is the one the provider kept."
+          coded_elements:
+            type: array
+            minItems: 1
+            description: "Coded elements: a group of source fields carrying one kind of code for a record, as the synthetic workbook's Match file defines them (signal and source field). coded_id = <dataset>.<role>. With positions, a field's ordinal is its position among the group's columns in file order; without (positions false), the element has one field and no ordinal."
+            items:
+              type: object
+              required:
+                - role
+                - feeds
+                - fields
+              properties:
+                role:
+                  type: string
+                  minLength: 1
+                feeds:
+                  type: array
+                  items:
+                    type: string
+                  minItems: 1
+                fields:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: object
+                    required:
+                      - pattern
+                      - kind
+                    properties:
+                      pattern:
+                        type: string
+                        x-regex: true
+                      kind:
+                        type: string
+                        minLength: 1
+                positions:
+                  type: boolean
+                  description: "Whether the element's fields are positions (diagnosis 1, 2, ...). False: one field, no ordinal. Default true."
+          coded_id_rule:
+            type: string
+            description: "How coded_id is formed, stated so outputs can cite it."
+  run_config:
+    type: object
+    description: The run assessed.
+    required:
+      - run_id
+      - cdm_build_id
+      - build_type
+      - vocabulary_bundle
+      - selection
+    properties:
+      run_id:
+        type: string
+        description: "Adapter run name; the run's files go to export/<run_id>/."
+        minLength: 1
+      etl_run_id:
+        type: string
+        description: "The ETL's own run id. Write UNSET when not known."
+      cdm_build_id:
+        type: string
+        description: "One id per build assessed, for example <site>-<run>-<build_type>-<cdm release date>."
+        minLength: 1
+      build_type:
+        type: string
+        description: "as_is: the ETL unchanged. enriched or remediated: a separately versioned build."
+        enum:
+          - as_is
+          - enriched
+          - remediated
+      vocabulary_bundle:
+        type: string
+        description: "Vocabulary release the run used. Write UNSET when not known. Without it, decision rules cannot be checked."
+      etl_input:
+        type: array
+        description: "The files the ETL staged, one per feed, with their SHA-256."
+        items:
+          type: object
+          description: ""
+          required:
+            - feed
+            - path
+          properties:
+            feed:
+              type: string
+              description: Feed.
+            path:
+              type: string
+              description: File.
+            sha256:
+              type: string
+              description: SHA-256 of the file.
+              pattern: "^([0-9a-f]{64}|UNSET)$"
+      selection:
+        type: object
+        description: Which source items are accounted for.
+        required:
+          - mode
+        properties:
+          mode:
+            type: string
+            description: "ALL_CODED: every coded field in item_view. CIS_SEEDS: the codes of the listed CIS. EXPLICIT: a list."
+            enum:
+              - ALL_CODED
+              - CIS_SEEDS
+              - EXPLICIT
+          cis_set:
+            type: array
+            items:
+              type: string
+            description: "CIS ids, with CIS_SEEDS."
+          explicit_list:
+            type: string
+            description: "File of item ids, with EXPLICIT."
+      etl_error_register:
+        type: string
+        description: "ETL error register for this ETL version. Empty: no errors listed, which proves nothing."
+x-records:
+  source_item:
+    file: items/item_disposition.csv
+    description: "One per coded value in its context, read from the ETL input."
+    fields:
+      - name: source_item_id
+        description: "SI- hash of input file name, record key, coded_id, ordinal and raw value."
+      - name: trust_id
+        description: Site id.
+      - name: dataset_id
+        description: "Dataset, from source.item_view.datasets."
+      - name: feed
+        description: Feed.
+      - name: record_key
+        description: Source record key.
+      - name: person_key
+        description: Source person key.
+      - name: coded_id
+        description: "Coded element: <dataset>.<role>, for example SUS_APC.diagnosis."
+      - name: role
+        description: "Element role: diagnosis, procedure, specialty and so on."
+      - name: field
+        description: Source column as read.
+      - name: ordinal
+        description: "Position within the element; empty when the element has none."
+      - name: value
+        description: Raw value as read.
+      - name: vocabulary
+        description: Code system.
+      - name: scheme
+        description: "Value of the scheme column, if any."
+      - name: disposition
+        description: "What happened to the item (classification)."
+      - name: reason
+        description: Why.
+      - name: stage
+        description: Where it happened.
+      - name: gap_class
+        description: "REPRESENTED, DEGRADED or LOST."
+      - name: attribution
+        description: "EXACT, AMBIGUOUS or UNAVAILABLE."
+      - name: method
+        description: Matching tier used.
+      - name: mapping_decision_ids
+        description: The mapping decisions that apply to the item.
+      - name: omop_rows
+        description: Output rows the item reached.
+      - name: covered_elsewhere
+        description: Whether the same person has the same code elsewhere.
+  target_contribution:
+    file: "items/omop_row.csv, items/visit_row.csv"
+    description: One per output row and field accounted for.
+    fields:
+      - name: snapshot
+        description: "post or pre (finalise)."
+      - name: table_name
+        description: Target table.
+      - name: row_id
+        description: Target row id.
+      - name: person_id
+        description: Output person.
+      - name: record_key
+        description: "Value of the record-key column, if written."
+      - name: source_value
+        description: Source value kept in the output.
+      - name: source_concept_id
+        description: Source concept.
+      - name: concept_id
+        description: Standard concept.
+      - name: event_date
+        description: Date of the row.
+  matching_tiers:
+    - tier: M1
+      keys: "record key + route + normalised value"
+      when: the output row keeps the source value
+      ceiling: EXACT
+    - tier: M2
+      keys: "record key + route"
+      when: the output row keeps no source value
+      ceiling: AMBIGUOUS
+    - tier: M3
+      keys: provider or care-site key
+      when: the value is held at provider or care-site level
+      ceiling: AMBIGUOUS
+    - tier: M4
+      keys: visit key column
+      when: "the value is held on the visit, linked by a visit key"
+      ceiling: EXACT
+    - tier: NONE
+      keys: ""
+      when: no key reaches the item
+      ceiling: UNAVAILABLE
+  attribution_downgrades:
+    - "EXACT becomes AMBIGUOUS when the target row has more than one matched contributor (merge)."
+  classification:
+    - order: 1
+      when: no rule reads the item field
+      disposition: NO_OUTPUT
+      reason: NO_RULE_READS_ELEMENT
+      stage: NO_RULE
+    - order: 2
+      when: a row from the record was in the output before finalise and is gone after
+      disposition: FINALISED_OUT
+      reason: REMOVED_BY_FINALISE
+      stage: FINALISE
+    - order: 3
+      when: the record reached staging but this value did not
+      disposition: NOT_STAGED
+      reason: UNEXPLAINED_IN_ETL
+      stage: FILE_TO_STAGING
+    - order: 4
+      when: the record never reached staging
+      disposition: NOT_STAGED
+      reason: RECORD_NOT_STAGED
+      stage: FILE_TO_STAGING
+    - order: 5
+      when: "staged; every rule reading it has a row filter the record fails"
+      disposition: FILTERED
+      reason: ETL_RULE_FILTER
+      stage: IN_ETL
+    - order: 6
+      when: "staged; the code maps to a domain no rule reading the field keeps"
+      disposition: REJECTED
+      reason: DOMAIN_NOT_ROUTED
+      stage: IN_ETL
+    - order: 7
+      when: "staged; no row and no explanation"
+      disposition: REJECTED
+      reason: STAGED_NO_ROW
+      stage: IN_ETL
+    - order: 8
+      when: matched output row with concept 0
+      disposition: CONCEPT_0
+      reason: NO_STANDARD_CONCEPT
+      stage: IN_ETL
+    - order: 9
+      when: matched output row shared with another item of the same code
+      disposition: MERGED
+      reason: SAME_CODE_ONE_ROW
+      stage: IN_ETL
+    - order: 10
+      when: "value held at provider or care-site level, one value per key"
+      disposition: MERGED
+      reason: "PROVIDER_LEVEL_VALUE_KEPT, PROVIDER_LEVEL_VALUE_DISCARDED, CARE_SITE_LEVEL_VALUE"
+      stage: IN_ETL
+    - order: 11
+      when: matched output row
+      disposition: MAPPED
+      reason: ""
+      stage: IN_ETL
+  gap_class:
+    LOST: "FILTERED, NOT_STAGED, REJECTED, NO_OUTPUT, FINALISED_OUT: not in the output at all."
+    DEGRADED: "CONCEPT_0; MERGED where the value is not kept or not attributable; MAPPED without a retained source value."
+    REPRESENTED: "MAPPED, or MERGED with the value kept and attributable."
+  mapping_decision:
+    key: "MDC- + sha1(etl_rule_id, etl_rule_version, dataset_id, coded_id, ordinal, source_code_raw), first 16 hex characters"
+    columns: "trace_adapter_contract.json, run_tables.mapping_decision"
+    decision_rules:
+      - rule: DIRECT_MAP
+        when: "the source concept is the raw code's own concept"
+      - rule: PARENT_FALLBACK
+        when: "the source concept is a shorter, parent code's concept"
+      - rule: MANUAL_ASSIGNMENT
+        when: the rule is a lookup table or a constant concept
+      - rule: NONE
+        when: concept 0 or no concept
+      - rule: REJECTION
+        when: the code maps to a domain the rule does not keep
+      - rule: UNSET
+        when: "the rule wrote no row for these records, for another reason given in decision_reason"
+  etl_error_entry:
+    description: "One per error in the ETL error register, one register per ETL version. A person reviews the ETL's lookups and routes and writes it; the adapter does not judge meaning."
+    fields:
+      - name: error_id
+        description: Id.
+      - name: severity
+        description: "WRONG_MEANING, QUESTIONABLE, ITEM_LOST or CONTEXT_LOST."
+      - name: error_type
+        description: WRONG_CONCEPT or WRONG_ROW_SELECTION.
+      - name: etl_rule_id
+        description: "The rule (MD-), or the transform when the error is route-wide."
+      - name: dataset_id
+        description: Dataset.
+      - name: coded_id
+        description: Coded element.
+      - name: source_codes
+        description: "Codes as held at the ETL input, or ALL."
+      - name: code_systems
+        description: Optional.
+      - name: applies_to_builds
+        description: "Optional; build types."
+      - name: manifest_when_disposition
+        description: "Optional; dispositions that show the defect."
+      - name: source_meaning
+        description: What the source code means.
+      - name: etl_result
+        description: What the ETL makes of it.
+      - name: proposed_remedy
+        description: Proposed fix.
+      - name: review_status
+        description: "PROPOSED, CONFIRMED or REJECTED."
+      - name: evidence
+        description: Where it was found.
+  etl_error_row:
+    file: items/etl_error_register.csv
+    description: One per affected source item. Never changes a disposition or gap class.
+    columns:
+      - error_id
+      - severity
+      - error_type
+      - person_key
+      - dataset
+      - record_key
+      - coded_id
+      - field
+      - position
+      - source_code
+      - event_date
+      - etl_rule_id
+      - manifested_in_output
+      - disposition
+      - source_meaning
+      - etl_result
+      - review_status
+      - source_item_id
+      - etl_owner_response
+    manifested_in_output: "YES, NO, HIDDEN (the item was lost before the faulty rule) or NOT_CHECKED (the rule is not in the bundle)."
+  outputs:
+    - file: items/mapping_decision.csv
+      what: "Mapping decisions, one per rule, context and source code. No person keys; counts can be small."
+      level: aggregate
+    - file: items/item_disposition.csv
+      what: One disposition per selected item.
+      level: patient
+    - file: items/record_lineage.csv
+      what: "One row per item and output row, with its rule and decision."
+      level: patient
+    - file: items/gap_register.csv
+      what: "Every LOST or DEGRADED item, with an sde_response column for the SDE."
+      level: patient
+    - file: items/etl_error_summary.csv
+      what: "Every listed ETL error, including those with 0 items."
+      level: aggregate
+    - file: items/item_etl_error.csv
+      what: "Items hit by a listed error, seen in the output or hidden."
+      level: patient
+    - file: items/etl_error_register.csv
+      what: "One full row per item hit by a listed ETL error, with an etl_owner_response column for the ETL owner."
+      level: patient
+    - file: items/item_crosscheck.csv
+      what: Per-record rows summed against the per-rule code counts.
+      level: aggregate
+    - file: items/item_summary.json
+      what: "Counts, the accounting identity and the contract check."
+      level: aggregate
+  invariants:
+    - "Every selected source item receives exactly one disposition per build; the adapter refuses a run where they differ."
+    - "Every loss is attributed to the stage where the item disappears; a stage that cannot be observed is reported, not borrowed."
+    - An ETL error register changes no disposition or gap class.
+    - "An empty ETL error register means nobody has listed an error, not that the ETL has none."
+  vocabularies:
+    disposition:
+      - MAPPED
+      - CONCEPT_0
+      - FILTERED
+      - REJECTED
+      - MERGED
+      - NO_OUTPUT
+      - FINALISED_OUT
+      - NOT_STAGED
+    stage:
+      - NO_RULE
+      - FILE_TO_STAGING
+      - IN_ETL
+      - FINALISE
+    attribution:
+      - EXACT
+      - AMBIGUOUS
+      - UNAVAILABLE
+    gap_class:
+      - REPRESENTED
+      - DEGRADED
+      - LOST
+    decision_rule:
+      - DIRECT_MAP
+      - PARENT_FALLBACK
+      - MANUAL_ASSIGNMENT
+      - NONE
+      - REJECTION
+      - UNSET
+    build_type:
+      - as_is
+      - enriched
+      - remediated
+    selection_mode:
+      - ALL_CODED
+      - CIS_SEEDS
+      - EXPLICIT

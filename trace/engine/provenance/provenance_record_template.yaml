@@ -1,0 +1,444 @@
+# TRACE provenance record template 0.2.1 (D2.2), YAML form. Generated from provenance_record.schema.json.
+# The engine fills a record on every run (provenance.json); this blank shows every field and what it holds.
+# Structured on W3C PROV: entities, activities, agents. Every value in a refs list is the id of an object in the same record.
+# Worked example: examples/hf_run1_provenance.yaml. Architecture: README.md.
+
+# Fixed text identifying the document.
+# (required; type string; one of TRACE provenance record)
+record_type: TRACE provenance record
+
+# Version of this template the record follows.
+# (required; type string; pattern ^\d+\.\d+\.\d+$)
+template_version: "0.2.1"
+
+# Deterministic: hash of the SHA-256 of every input entity.
+# (required; type string; pattern ^PR-)
+record_id: ""
+
+# Date the engine wrote the record, YYYY-MM-DD.
+# (required; type string; pattern ^\d{4}-\d{2}-\d{2}$)
+generated_on: ""
+
+# Project stage of the run: stage1 is synthetic data on pseudonymised metadata; stage2 and stage3 run on real
+# data.
+# (required; type string; one of stage1, stage2, stage3)
+stage: ""
+
+# Always states that synthetic figures demonstrate the mechanism, not prevalence (proposal risk mitigation).
+# (required; type string)
+label: ""
+
+# What the record is about: one CIS, one trust, one mapper run.
+# (required; type object)
+subject:
+
+  # CIS identifier, for example CIS-HF-GEN-001.
+  # (required; type string)
+  cis_id: ""
+
+  # CIS version assessed.
+  # (required; type string)
+  cis_version: ""
+
+  # Organisation code of the trust, for example R0B.
+  # (required; type string)
+  site_id: ""
+
+  # Name of the mapper run, for example run1.
+  # (required; type string)
+  run_id: ""
+
+# PROV entities: the inputs and outputs, each with a content hash where it is a file.
+# (required; type array)
+entities:
+  # a list: repeat the block below for each item
+    # Entity id, ENT-...; cited by activities and refs.
+    # (required; type string; pattern ^ENT-)
+  - id: ""
+    # Kind of thing: an input (CIS, bundle, exports, manifest, release, snapshot) or the output.
+    # (required; type string; one of CIS, TRUST_BUNDLE, RUN_EXPORT, CIS_VOCABULARY_EXPORT, RUN_MANIFEST,
+    # REQUIREMENT_MAP, VOCABULARY_RELEASE, RUN_SNAPSHOT, ASSESSMENT_OUTPUT, MAPPING_DECISIONS)
+    type: ""
+    # Readable name.
+    # (required; type string)
+    label: ""
+    # Version of the thing, where it has one.
+    # (optional; type string or null)
+    version: null
+    # Path, or where the value was read from.
+    # (optional; type string or null)
+    location: null
+    # SHA-256 of the file, or of the folder's files in name order. Null when not hashed.
+    # (optional; type string or null)
+    sha256: null
+    # Status recorded by the thing itself, for example the CIS status.
+    # (optional; type string or null)
+    status: null
+
+# PROV activities: what produced what, with the software that did it.
+# (required; type array)
+activities:
+  # a list: repeat the block below for each item
+    # Activity id, ACT-....
+    # (required; type string; pattern ^ACT-)
+  - id: ""
+    # Step of the TRACE pipeline.
+    # (required; type string; one of MAPPER_RUN, ADAPTER_BUILD, RUN_EXPORT, CIS_VOCABULARY_EXPORT, ASSESSMENT,
+    # MAPPING_DECISIONS)
+    type: ""
+    # Entity ids the activity read (PROV used).
+    # (required; type array)
+    used: []
+    # Entity ids the activity produced (PROV wasGeneratedBy).
+    # (required; type array)
+    generated: []
+    # Agent ids responsible (PROV wasAssociatedWith).
+    # (required; type array)
+    associated_with: []
+    # Date the activity finished, where known.
+    # (optional; type string or null)
+    ended_on: null
+
+# PROV agents: software with versions, and people or roles named in declarations.
+# (required; type array)
+agents:
+  # a list: repeat the block below for each item
+    # Agent id, AGT-....
+    # (required; type string; pattern ^AGT-)
+  - id: ""
+    # Software, a person or role, or an organisation.
+    # (required; type string; one of SOFTWARE, PERSON_OR_ROLE, ORGANISATION)
+    type: ""
+    # Name, or role for a person.
+    # (required; type string)
+    label: ""
+    # Software version or build.
+    # (optional; type string or null)
+    version: null
+
+# Human decisions the assessment depends on: accepted release, closure completeness. A PROPOSED declaration
+# has no effect.
+# (required; type array)
+declarations:
+  # a list: repeat the block below for each item
+    # Declaration id: DECL-RELEASE, or the closure entry id (CC-nnn) from the run manifest.
+    # (required; type string)
+  - id: ""
+    # What is declared: the accepted vocabulary release, or that closure is complete for a vocabulary and
+    # domain.
+    # (required; type string; one of VOCABULARY_RELEASE, CLOSURE_COMPLETE)
+    kind: ""
+    # DECLARED when both who and when are filled; otherwise PROPOSED.
+    # (required; type string; one of DECLARED, PROPOSED)
+    state: ""
+    # What the declaration covers, in words.
+    # (required; type string)
+    scope: ""
+    # Person or role who declared it. Null while proposed.
+    # (optional; type string or null)
+    declared_by: null
+    # Date declared, YYYY-MM-DD. Null while proposed.
+    # (optional; type string or null)
+    declared_on: null
+    # Entity the declaration was read from (the run manifest).
+    # (optional; type string or null)
+    source_entity: null
+
+# The verdicts, each citing its evidence by id.
+# (required; type object)
+assessment:
+
+  # One per CIS requirement (REQ-nn).
+  # (required; type array)
+  requirements:
+    # a list: repeat the block below for each item
+      # Requirement id from the CIS.
+      # (required; type string)
+    - id: ""
+      # CIS part tested: clinical_construct, concept_semantics, data_realisation, phenotype_logic.
+      # (required; type string)
+      part: ""
+      # The requirement's test, as the CIS states it.
+      # (optional; type string)
+      test: ""
+      # Verdict. Never PASS without evidence.
+      # (required; type string; one of PASS, FAIL, NEEDS_REVIEW, NOT_CHECKABLE)
+      status: ""
+      # Why, in words.
+      # (required; type array)
+      reasons: []
+      # Ids of the evidence: CAP-, CA-, MDC-, MD-, EG-, PS-, ENT-, DECL-.
+      # (required; type array)
+      refs: []
+
+  # One per CIS capability (CAP-*): can this trust's data and mapping represent it.
+  # (required; type array)
+  capabilities:
+    # a list: repeat the block below for each item
+      # Capability id from the CIS.
+      # (required; type string)
+    - id: ""
+      # MET or UNMET; PRESENT for a hazard found; NOT_CHECKABLE when the evidence cannot decide.
+      # (required; type string; one of MET, UNMET, PRESENT, NOT_CHECKABLE)
+      status: ""
+      # The CIS's consequence when triggered, for example POSITION_NOT_REPRESENTED.
+      # (optional; type string)
+      effect: ""
+      # What was found, in words.
+      # (optional; type string)
+      finding: ""
+      # Ids of the evidence, usually evidence gaps (EG-).
+      # (required; type array)
+      refs: []
+
+  # The value set the CIS defines, resolved for the codes the run wrote.
+  # (required; type object)
+  valueset:
+
+    # Value set id from the CIS.
+    # (required; type string)
+    list_id: ""
+
+    # Value set version.
+    # (optional; type string)
+    version: ""
+
+    # How descendants are treated, from the CIS.
+    # (optional; type string)
+    descendant_policy: ""
+
+    # One per code the run wrote that is in scope for the CIS (listed in it, or linked to its anchor).
+    # (required; type array)
+    entries:
+      # a list: repeat the block below for each item
+        # Id of the code assessment (CA-R...) behind this entry.
+        # (required; type string; pattern ^CA-)
+      - code_assessment: ""
+        # INCLUDE, EXCLUDE, BLOCK (leaks to an exclusion), REVIEW, or OUT_OF_SCOPE (unrelated to the CIS).
+        # (required; type string; one of INCLUDE, EXCLUDE, BLOCK, REVIEW, OUT_OF_SCOPE)
+        status: ""
+        # Why, in words.
+        # (required; type string)
+        reason: ""
+
+    # Code rows the run wrote that are out of scope for the CIS (not listed and not linked to its anchor).
+    # Counted, not recorded, so another condition's codes stay out of the record.
+    # (optional; type integer)
+    out_of_scope_rows: null
+
+# v0.4 mapping decisions cited (toolkit STG-02): one context-specific source-to-target decision, per rule x
+# dataset x coded_id x position x raw code. Id MDC- + hash(etl_rule_id, etl_rule_version, dataset_id,
+# coded_id, ordinal, source_code_raw). coded_id and ordinal use inferred definitions until the A0 profile
+# confirms them.
+# (required; type array)
+mapping_decisions:
+  # a list: repeat the block below for each item
+    # Mapping decision id, stable across runs.
+    # (required; type string; pattern ^MDC-)
+  - id: ""
+    # The rule this decision applies (mapping rule id); cited in refs.
+    # (required; type string; pattern ^MD-)
+    etl_rule_id: ""
+    # Mapper transform (route) the rule belongs to.
+    # (required; type string)
+    etl_route: ""
+    # Rule version: the mapper build (no per-rule version is published).
+    # (optional; type string)
+    etl_rule_version: ""
+    # Organisation code of the trust.
+    # (optional; type string)
+    trust_id: ""
+    # Source system.
+    # (optional; type string)
+    epr_id: ""
+    # Source dataset, for example SUS_APC.
+    # (required; type string)
+    dataset: ""
+    # Source table the field belongs to.
+    # (optional; type string)
+    table: ""
+    # Source field.
+    # (optional; type string)
+    field: ""
+    # Ordinal of the field within its coded element.
+    # (required; type integer or null)
+    position: null
+    # Coded element: <dataset>.<role> (inferred definition).
+    # (required; type string)
+    coded_id: ""
+    # The code exactly as submitted.
+    # (required; type string)
+    source_code_raw: ""
+    # Code system of the raw code.
+    # (optional; type string)
+    source_code_system: ""
+    # Release of the source coding; NOT_RECORDED when unknown.
+    # (optional; type string)
+    source_coding_release: ""
+    # Normalised form used for matching.
+    # (optional; type string)
+    source_code_normalised: ""
+    # Rule that produced the normalised form.
+    # (optional; type string)
+    normalisation_rule: ""
+    # OMOP table the rule writes.
+    # (optional; type string)
+    target_table: ""
+    # OMOP field the rule writes.
+    # (optional; type string)
+    target_field: ""
+    # Concept(s) the rule wrote for this code; null when no row was written.
+    # (optional; type string or null)
+    target_concept_id: null
+    # v0.4 controlled value; UNSET when the decision is not observable in this run.
+    # (required; type string; one of DIRECT_MAP, MANUAL_ASSIGNMENT, PARENT_FALLBACK, VALUE_DECOMPOSITION,
+    # REJECTION, NONE, UNSET)
+    decision_rule: ""
+    # Why this decision_rule, in words.
+    # (optional; type string)
+    decision_reason: ""
+    # Frozen vocabulary release the decision was made against.
+    # (required; type string)
+    vocabulary_release: ""
+    # When the decision came into force; NOT_RECORDED when unknown.
+    # (optional; type string)
+    effective_from: ""
+    # When it ended; NOT_RECORDED when unknown.
+    # (optional; type string)
+    effective_to: ""
+    # Pointer to the artefacts the decision was read from.
+    # (optional; type string)
+    evidence_reference: ""
+    # Source items in this run under the decision.
+    # (optional; type integer or null)
+    items: null
+    # Of those, items the rule wrote a row for.
+    # (optional; type integer or null)
+    items_with_row: null
+    # The mapping rule id.
+    # (required; type array)
+    refs: []
+
+# Each code through the 13-step relation function: from the run (codes written) or from the CIS (codes
+# listed).
+# (required; type array)
+code_assessments:
+  # a list: repeat the block below for each item
+    # CA-R... for a code the run wrote, CA-C... for a code the CIS lists.
+    # (required; type string; pattern ^CA-)
+  - id: ""
+    # RUN or CIS.
+    # (required; type string; one of RUN, CIS)
+    origin: ""
+    # Code as written (run) or listed (CIS).
+    # (required; type string)
+    code: ""
+    # Role in the CIS: include, exclusion, boundary, indeterminate, anchor; or unlisted.
+    # (required; type string)
+    role: ""
+    # How the mapper resolved the code: DIRECT_MAP, PARENT_FALLBACK, NONE, UNSET. Null for CIS codes.
+    # (optional; type string or null)
+    decision_rule: null
+    # Standard concept id and name the code maps to.
+    # (optional; type string or null)
+    target_concept: null
+    # Result of the relation function: exactMatch, broadMatch, narrowMatch, noMatch, NOT_CHECKABLE,
+    # OUT_OF_SCOPE and so on.
+    # (required; type string)
+    relation: ""
+    # Shortest hierarchy distance to the anchor.
+    # (optional; type integer or null)
+    distance_min: null
+    # Longest hierarchy distance to the anchor.
+    # (optional; type integer or null)
+    distance_max: null
+    # True if the concept's hierarchy reaches an excluded concept.
+    # (optional; type boolean)
+    exclusion_leakage: null
+    # Whether the concept is in the CIS's required category.
+    # (optional; type string)
+    category_integrity: ""
+    # Closure declaration (CC-nnn) that allowed a noMatch. Null if none.
+    # (optional; type string or null)
+    closure_basis: null
+    # Rows the run wrote with this code. Null for CIS codes.
+    # (optional; type integer or null)
+    rows: null
+    # The 13 relation steps: step, text, outcome.
+    # (required; type array)
+    steps: []
+    # Findings raised on this code: severity, code, text.
+    # (optional; type array)
+    findings: []
+    # v0.4 mapping decision ids (MDC-), the mapping rule id (MD-) and closure declaration ids.
+    # (required; type array)
+    refs: []
+    # Mapper transform that wrote the row.
+    # (optional; type string)
+    etl_route: ""
+
+# Evidence gaps and preparation steps cited by the assessment.
+# (required; type array)
+evidence_items:
+  # a list: repeat the block below for each item
+    # EG-nnn (evidence gap) or PS-nnn (preparation step), from the bundle.
+    # (required; type string)
+  - id: ""
+    # EVIDENCE_GAP or PREP_STEP.
+    # (required; type string; one of EVIDENCE_GAP, PREP_STEP)
+    kind: ""
+    # What it is about.
+    # (required; type string)
+    subject: ""
+    # Effect on verdicts, for a gap.
+    # (optional; type string or null)
+    effect: null
+    # Gap status, for example open or answered.
+    # (optional; type string or null)
+    status: null
+    # What it means for the results.
+    # (optional; type string or null)
+    consequence: null
+    # How it is known: tested, read or inferred.
+    # (required; type string; one of tested, read, inferred)
+    evidence: ""
+
+# CIS fields still undecided (placeholders).
+# (required; type array)
+open_items: []
+
+# Each mapping rule cited (transform x OMOP column, id MD-...): the rule, staging and source columns with
+# their evidence label, and the check against the run. A rule is not a decision.
+# (required; type array)
+mapping_rules:
+  # a list: repeat the block below for each item
+    # Mapping rule id from the bundle, MD-...; the v0.4 etl_rule_id.
+    # (required; type string; pattern ^MD-)
+  - id: ""
+    # Mapper transform that holds the rule.
+    # (required; type string)
+    etl_rule_id: ""
+    # SUS feed: APC, OP, AE, CCMDS.
+    # (optional; type string)
+    feed: ""
+    # OMOP table and column written.
+    # (required; type string)
+    omop: ""
+    # copy, constant, lookup, concept_resolution and so on.
+    # (required; type string)
+    operation: ""
+    # The rule as the mapper documents it.
+    # (optional; type string)
+    rule_text: ""
+    # How the rule is known: tested, read or inferred.
+    # (required; type string; one of tested, read, inferred)
+    rule_evidence: ""
+    # Staging columns the rule reads, each with its source columns and their evidence label.
+    # (required; type array)
+    staging: []
+    # Result of checking the rule against the run's rows. Null when not checkable.
+    # (required; type object or null)
+    run_check: {}
+    # Evidence gaps and preparation steps that apply.
+    # (optional; type array)
+    refs: []

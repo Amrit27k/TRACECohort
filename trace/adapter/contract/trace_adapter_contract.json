@@ -1,0 +1,1430 @@
+{
+  "contract": "trace_adapter",
+  "version": "0.3.1",
+  "date": "2026-12-01",
+  "purpose": "Standard representation of one site's mapping evidence, so the TRACE engine can compare it with a Cohort Intent Specification. Metadata only. No patient-level data.",
+  "file_format": "One UTF-8 CSV per table (header row, comma separated), plus manifest.json. Empty cell means null. Booleans are true or false. Dates are YYYY-MM-DD. Multi-value cells use | as separator.",
+  "enums": {
+    "operation": [
+      "constant",
+      "copy",
+      "lookup",
+      "concept_resolution",
+      "date_or_time",
+      "other"
+    ],
+    "evidence": [
+      "tested",
+      "read",
+      "inferred"
+    ],
+    "source_origin": [
+      "ddl_and_dictionary",
+      "ddl_only",
+      "select_and_dictionary",
+      "select_only",
+      "dictionary_only"
+    ],
+    "sde_role": [
+      "source",
+      "sde_housekeeping",
+      "sde_replacement"
+    ],
+    "match_method": [
+      "normalised_name",
+      "series_pattern",
+      "sde_replacement",
+      "none"
+    ],
+    "gap_layer": [
+      "mapper",
+      "source",
+      "omop_output",
+      "vocabulary",
+      "adapter"
+    ],
+    "verdict_effect": [
+      "cannot_be_evaluated",
+      "needs_review",
+      "none"
+    ],
+    "gap_status": [
+      "open",
+      "partly_answered",
+      "answered"
+    ],
+    "resolution": [
+      "query_output",
+      "query_literal",
+      "name_only"
+    ],
+    "check_result": [
+      "confirmed",
+      "partly_matched",
+      "not_matched",
+      "no_output_rows",
+      "not_checkable",
+      "export_missing"
+    ],
+    "check_scope": [
+      "data_source",
+      "row",
+      "table"
+    ],
+    "decision_rule": [
+      "DIRECT_MAP",
+      "PARENT_FALLBACK",
+      "MANUAL_ASSIGNMENT",
+      "NONE",
+      "REJECTION",
+      "UNSET"
+    ]
+  },
+  "tables": {
+    "transform": {
+      "description": "One row per mapper transform (one source query feeding one OMOP table).",
+      "primary_key": [
+        "transform_id"
+      ],
+      "columns": [
+        {
+          "name": "transform_id",
+          "type": "string",
+          "required": true,
+          "description": "Transform name as the mapper documents it, for example SusAPCConditionOccurrence."
+        },
+        {
+          "name": "mapper",
+          "type": "string",
+          "required": true,
+          "description": "Mapping tool name."
+        },
+        {
+          "name": "mapper_build",
+          "type": "string",
+          "required": false,
+          "description": "Build or version of the mapping tool."
+        },
+        {
+          "name": "origin",
+          "type": "string",
+          "required": true,
+          "description": "Source dataset family as the mapper names it, for example SUS."
+        },
+        {
+          "name": "feed",
+          "type": "string",
+          "required": true,
+          "description": "Feed within the origin, for example APC, OP, AE, CCMDS."
+        },
+        {
+          "name": "omop_table",
+          "type": "string",
+          "required": true,
+          "description": "Target table name as documented, for example ConditionOccurrence."
+        },
+        {
+          "name": "omop_table_cdm",
+          "type": "string",
+          "required": true,
+          "description": "Target table in CDM snake case, for example condition_occurrence."
+        },
+        {
+          "name": "source_tables",
+          "type": "string",
+          "required": false,
+          "description": "Staging tables read by the transform SQL, separated by |."
+        },
+        {
+          "name": "n_columns",
+          "type": "integer",
+          "required": true,
+          "description": "Number of documented target columns."
+        },
+        {
+          "name": "n_queries",
+          "type": "integer",
+          "required": true,
+          "description": "Number of distinct SQL texts in the transform."
+        },
+        {
+          "name": "has_group_by",
+          "type": "boolean",
+          "required": true,
+          "description": "The SQL groups rows."
+        },
+        {
+          "name": "has_distinct",
+          "type": "boolean",
+          "required": true,
+          "description": "The SQL uses select distinct."
+        },
+        {
+          "name": "aggregates",
+          "type": "string",
+          "required": false,
+          "description": "Aggregate functions used, separated by |."
+        },
+        {
+          "name": "definition_file",
+          "type": "string",
+          "required": true,
+          "description": "File the transform was read from."
+        },
+        {
+          "name": "definition_sha256",
+          "type": "string",
+          "required": true,
+          "description": "SHA-256 of that file."
+        }
+      ]
+    },
+    "transform_query": {
+      "description": "The SQL text of each transform, whitespace normalised.",
+      "primary_key": [
+        "transform_id",
+        "query_id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "transform_id"
+          ],
+          "table": "transform",
+          "ref_columns": [
+            "transform_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "transform_id",
+          "type": "string",
+          "required": true,
+          "description": "Transform."
+        },
+        {
+          "name": "query_id",
+          "type": "string",
+          "required": true,
+          "description": "First 8 hex characters of the SHA-1 of the normalised SQL."
+        },
+        {
+          "name": "sql_normalised",
+          "type": "string",
+          "required": true,
+          "description": "SQL with comments removed and whitespace collapsed."
+        }
+      ]
+    },
+    "query_column": {
+      "description": "One row per output column of each scope of a transform query (main query, common table expression, derived table), with the staging columns behind it. This is how an alias such as PersonCurrentGenderCode is traced back to the staging column Sex.",
+      "primary_key": [
+        "transform_id",
+        "query_id",
+        "scope",
+        "output_column"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "transform_id",
+            "query_id"
+          ],
+          "table": "transform_query",
+          "ref_columns": [
+            "transform_id",
+            "query_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "transform_id",
+          "type": "string",
+          "required": true,
+          "description": "Transform."
+        },
+        {
+          "name": "query_id",
+          "type": "string",
+          "required": true,
+          "description": "SQL the column is in."
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": true,
+          "description": "main, cte:<name>, or derived:<scope>:<alias>."
+        },
+        {
+          "name": "output_column",
+          "type": "string",
+          "required": true,
+          "description": "Name the scope gives the column."
+        },
+        {
+          "name": "expression",
+          "type": "string",
+          "required": true,
+          "description": "Expression that produces it."
+        },
+        {
+          "name": "is_direct",
+          "type": "boolean",
+          "required": true,
+          "description": "The expression is a plain column reference, with no function or calculation."
+        },
+        {
+          "name": "staging_refs",
+          "type": "string",
+          "required": false,
+          "description": "Physical staging columns behind the output, as table.column separated by |. Empty when none could be resolved."
+        }
+      ]
+    },
+    "column_lineage": {
+      "description": "One row per mapping decision: how one target column of one transform gets its value.",
+      "primary_key": [
+        "decision_id"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "transform_id"
+          ],
+          "table": "transform",
+          "ref_columns": [
+            "transform_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "decision_id",
+          "type": "string",
+          "required": true,
+          "description": "Stable id of the mapping decision. MD- plus 12 hex characters of a hash of the transform, column, operation, rule text, query id and lookup id. Changes only when the rule changes."
+        },
+        {
+          "name": "transform_id",
+          "type": "string",
+          "required": true,
+          "description": "Transform."
+        },
+        {
+          "name": "omop_table_cdm",
+          "type": "string",
+          "required": true,
+          "description": "Target table in CDM snake case."
+        },
+        {
+          "name": "omop_column",
+          "type": "string",
+          "required": true,
+          "description": "Target column as documented."
+        },
+        {
+          "name": "operation",
+          "type": "string",
+          "required": true,
+          "enum": "operation",
+          "description": "Kind of rule."
+        },
+        {
+          "name": "constant_value",
+          "type": "string",
+          "required": false,
+          "description": "Value when the operation is constant."
+        },
+        {
+          "name": "copied_from",
+          "type": "string",
+          "required": false,
+          "description": "Staging column when the operation is copy."
+        },
+        {
+          "name": "source_columns",
+          "type": "string",
+          "required": false,
+          "description": "Staging columns the rule reads, separated by |."
+        },
+        {
+          "name": "domain_filter",
+          "type": "string",
+          "required": false,
+          "description": "Concept domain the rule keeps, when stated."
+        },
+        {
+          "name": "parent_code_fallback",
+          "type": "boolean",
+          "required": true,
+          "description": "The rule says an unmapped code is mapped through its parent code."
+        },
+        {
+          "name": "lookup_id",
+          "type": "string",
+          "required": false,
+          "description": "Lookup table used by the rule."
+        },
+        {
+          "name": "query_id",
+          "type": "string",
+          "required": false,
+          "description": "SQL the rule reads from."
+        },
+        {
+          "name": "rule_text",
+          "type": "string",
+          "required": false,
+          "description": "The rule as the mapper documents it."
+        },
+        {
+          "name": "evidence",
+          "type": "string",
+          "required": true,
+          "enum": "evidence",
+          "description": "How the adapter knows this."
+        }
+      ]
+    },
+    "row_filter": {
+      "description": "One row per WHERE condition in a transform's SQL: which rows the transform keeps.",
+      "primary_key": [
+        "transform_id",
+        "query_id",
+        "filter_no"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "transform_id",
+            "query_id"
+          ],
+          "table": "transform_query",
+          "ref_columns": [
+            "transform_id",
+            "query_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "transform_id",
+          "type": "string",
+          "required": true,
+          "description": "Transform."
+        },
+        {
+          "name": "query_id",
+          "type": "string",
+          "required": true,
+          "description": "SQL the condition is in."
+        },
+        {
+          "name": "filter_no",
+          "type": "integer",
+          "required": true,
+          "description": "Order of the condition within the SQL."
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": true,
+          "description": "main, or cte:<name> when the condition is inside a common table expression."
+        },
+        {
+          "name": "condition",
+          "type": "string",
+          "required": true,
+          "description": "The condition text."
+        }
+      ]
+    },
+    "join_edge": {
+      "description": "One row per join condition in a transform's SQL.",
+      "primary_key": [
+        "transform_id",
+        "query_id",
+        "join_no"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "transform_id",
+            "query_id"
+          ],
+          "table": "transform_query",
+          "ref_columns": [
+            "transform_id",
+            "query_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "transform_id",
+          "type": "string",
+          "required": true,
+          "description": "Transform."
+        },
+        {
+          "name": "query_id",
+          "type": "string",
+          "required": true,
+          "description": "SQL the join is in."
+        },
+        {
+          "name": "join_no",
+          "type": "integer",
+          "required": true,
+          "description": "Order of the condition within the SQL."
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": true,
+          "description": "main or cte:<name>."
+        },
+        {
+          "name": "join_type",
+          "type": "string",
+          "required": true,
+          "description": "inner, left, and so on."
+        },
+        {
+          "name": "left_table",
+          "type": "string",
+          "required": false,
+          "description": "Table of the left key."
+        },
+        {
+          "name": "left_column",
+          "type": "string",
+          "required": false,
+          "description": "Left key column."
+        },
+        {
+          "name": "right_table",
+          "type": "string",
+          "required": false,
+          "description": "Table of the right key."
+        },
+        {
+          "name": "right_column",
+          "type": "string",
+          "required": false,
+          "description": "Right key column."
+        },
+        {
+          "name": "other_condition",
+          "type": "string",
+          "required": false,
+          "description": "Condition text when it is not a simple equality."
+        }
+      ]
+    },
+    "lookup_row": {
+      "description": "Rows of the code lookup tables the mapper documents. A lookup used by several transforms appears once.",
+      "primary_key": [
+        "lookup_id",
+        "row_no"
+      ],
+      "columns": [
+        {
+          "name": "lookup_id",
+          "type": "string",
+          "required": true,
+          "description": "LK- plus 12 hex characters of a hash of the lookup content."
+        },
+        {
+          "name": "row_no",
+          "type": "integer",
+          "required": true,
+          "description": "Row order."
+        },
+        {
+          "name": "source_header",
+          "type": "string",
+          "required": false,
+          "description": "Heading of the source code column."
+        },
+        {
+          "name": "target_header",
+          "type": "string",
+          "required": false,
+          "description": "Heading of the target column."
+        },
+        {
+          "name": "source_code",
+          "type": "string",
+          "required": false,
+          "description": "Source code."
+        },
+        {
+          "name": "target_value",
+          "type": "string",
+          "required": false,
+          "description": "Value it maps to."
+        },
+        {
+          "name": "notes",
+          "type": "string",
+          "required": false,
+          "description": "Any further cells, separated by |."
+        }
+      ]
+    },
+    "source_column": {
+      "description": "One row per column of the source extract, from the table definitions and the data dictionary.",
+      "primary_key": [
+        "source_table",
+        "source_column"
+      ],
+      "columns": [
+        {
+          "name": "source_system",
+          "type": "string",
+          "required": true,
+          "description": "Source schema or system, for example R0B_SUS_SEM."
+        },
+        {
+          "name": "source_table",
+          "type": "string",
+          "required": true,
+          "description": "Table name."
+        },
+        {
+          "name": "source_column",
+          "type": "string",
+          "required": true,
+          "description": "Column name as in the extract, or the dictionary name when the column is not in the extract."
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "required": false,
+          "description": "Column order in the table definition."
+        },
+        {
+          "name": "norm_name",
+          "type": "string",
+          "required": true,
+          "description": "Name in lower case with punctuation, spaces and a leading Pseudo removed. Used for matching."
+        },
+        {
+          "name": "origin",
+          "type": "string",
+          "required": true,
+          "enum": "source_origin",
+          "description": "Which inputs the row was built from."
+        },
+        {
+          "name": "in_extract",
+          "type": "boolean",
+          "required": true,
+          "description": "The column is present in the extract table."
+        },
+        {
+          "name": "sql_type",
+          "type": "string",
+          "required": false,
+          "description": "Datatype in the table definition."
+        },
+        {
+          "name": "sql_length",
+          "type": "string",
+          "required": false,
+          "description": "Length or precision in the table definition."
+        },
+        {
+          "name": "nullable",
+          "type": "boolean",
+          "required": false,
+          "description": "The table definition allows null."
+        },
+        {
+          "name": "pseudonymised",
+          "type": "boolean",
+          "required": true,
+          "description": "The extract column carries the Pseudo prefix."
+        },
+        {
+          "name": "sde_role",
+          "type": "string",
+          "required": true,
+          "enum": "sde_role",
+          "description": "source, or a column the SDE adds (housekeeping) or substitutes (replacement)."
+        },
+        {
+          "name": "dictionary_name",
+          "type": "string",
+          "required": false,
+          "description": "Field name in the data dictionary."
+        },
+        {
+          "name": "dictionary_format",
+          "type": "string",
+          "required": false,
+          "description": "Format in the data dictionary, with its length or pattern."
+        },
+        {
+          "name": "pid_type",
+          "type": "string",
+          "required": false,
+          "description": "Identifier class in the data dictionary."
+        },
+        {
+          "name": "is_primary_key",
+          "type": "boolean",
+          "required": true,
+          "description": "The data dictionary marks the field as primary key."
+        },
+        {
+          "name": "fk_table",
+          "type": "string",
+          "required": false,
+          "description": "Foreign key table in the data dictionary."
+        },
+        {
+          "name": "fk_column",
+          "type": "string",
+          "required": false,
+          "description": "Foreign key column in the data dictionary."
+        }
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "fk_table",
+            "fk_column"
+          ],
+          "table": "source_column",
+          "ref_columns": [
+            "source_table",
+            "source_column"
+          ]
+        }
+      ]
+    },
+    "lineage_source": {
+      "description": "Traces each input a mapping decision reads back to a staging column (through the query) and then to source extract columns. The second step is by name, by a configured pattern for repeated columns, or to a column the SDE substitutes. It is inferred.",
+      "primary_key": [
+        "decision_id",
+        "documented_source",
+        "staging_table",
+        "staging_column",
+        "source_table",
+        "source_column"
+      ],
+      "foreign_keys": [
+        {
+          "columns": [
+            "decision_id"
+          ],
+          "table": "column_lineage",
+          "ref_columns": [
+            "decision_id"
+          ]
+        },
+        {
+          "columns": [
+            "source_table",
+            "source_column"
+          ],
+          "table": "source_column",
+          "ref_columns": [
+            "source_table",
+            "source_column"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "decision_id",
+          "type": "string",
+          "required": true,
+          "description": "Mapping decision."
+        },
+        {
+          "name": "documented_source",
+          "type": "string",
+          "required": true,
+          "description": "Input name as the mapper documents it. This is the query's output name."
+        },
+        {
+          "name": "resolution",
+          "type": "string",
+          "required": true,
+          "enum": "resolution",
+          "description": "query_output: the name was found in the query output and traced to staging. query_literal: it was found, and it is a literal or expression with no staging column behind it. name_only: it is not among the query outputs, so the name itself is used."
+        },
+        {
+          "name": "staging_table",
+          "type": "string",
+          "required": false,
+          "description": "Staging table the value is read from."
+        },
+        {
+          "name": "staging_column",
+          "type": "string",
+          "required": false,
+          "description": "Staging column the value is read from. Empty when the query output is a literal."
+        },
+        {
+          "name": "source_table",
+          "type": "string",
+          "required": false,
+          "description": "Matched source extract table. Empty when nothing matched."
+        },
+        {
+          "name": "source_column",
+          "type": "string",
+          "required": false,
+          "description": "Matched source extract column. Empty when nothing matched."
+        },
+        {
+          "name": "match_method",
+          "type": "string",
+          "required": true,
+          "enum": "match_method",
+          "description": "normalised_name: same name after normalising. series_pattern: the staging column is in a child table built from a series of repeated source columns, matched by a configured pattern. sde_replacement: the source column is absent and the SDE supplies a substitute with a different content. none: no link."
+        },
+        {
+          "name": "evidence",
+          "type": "string",
+          "required": true,
+          "enum": "evidence",
+          "description": "read when the row stops at staging or a literal. inferred when a source column is given, or when the name was not in the query output."
+        }
+      ]
+    },
+    "run_fact": {
+      "description": "Observations from an actual mapper run. RF- rows are transcribed by hand from a dated note; RFG- rows are generated from the run export.",
+      "primary_key": [
+        "fact_id"
+      ],
+      "columns": [
+        {
+          "name": "fact_id",
+          "type": "string",
+          "required": true,
+          "description": "Id, RF-nnn."
+        },
+        {
+          "name": "run_id",
+          "type": "string",
+          "required": true,
+          "description": "Which run and snapshot."
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "required": true,
+          "description": "Table or object the fact is about."
+        },
+        {
+          "name": "metric",
+          "type": "string",
+          "required": true,
+          "description": "What was measured."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "Result."
+        },
+        {
+          "name": "statement",
+          "type": "string",
+          "required": true,
+          "description": "The fact in one sentence."
+        },
+        {
+          "name": "evidence",
+          "type": "string",
+          "required": true,
+          "enum": "evidence",
+          "description": "tested for run facts."
+        },
+        {
+          "name": "source_doc",
+          "type": "string",
+          "required": true,
+          "description": "Note that holds the query and result."
+        },
+        {
+          "name": "observed_on",
+          "type": "date",
+          "required": true,
+          "description": "Date the query was run."
+        }
+      ]
+    },
+    "evidence_gap": {
+      "description": "What the adapter could not see or verify, why, and who can answer. The engine turns these into review or cannot-be-evaluated verdicts, never a pass.",
+      "primary_key": [
+        "gap_id"
+      ],
+      "columns": [
+        {
+          "name": "gap_id",
+          "type": "string",
+          "required": true,
+          "description": "Id, EG-nnn."
+        },
+        {
+          "name": "layer",
+          "type": "string",
+          "required": true,
+          "enum": "gap_layer",
+          "description": "Where the gap sits."
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "required": true,
+          "description": "What it is about."
+        },
+        {
+          "name": "missing",
+          "type": "string",
+          "required": true,
+          "description": "What is not visible or not verified."
+        },
+        {
+          "name": "consequence",
+          "type": "string",
+          "required": true,
+          "description": "What TRACE cannot say because of it."
+        },
+        {
+          "name": "verdict_effect",
+          "type": "string",
+          "required": true,
+          "enum": "verdict_effect",
+          "description": "Verdict the engine should give to requirements that depend on it."
+        },
+        {
+          "name": "owner",
+          "type": "string",
+          "required": false,
+          "description": "Who can answer."
+        },
+        {
+          "name": "request_ref",
+          "type": "string",
+          "required": false,
+          "description": "Id in the request list sent to the SDE team."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": true,
+          "enum": "gap_status",
+          "description": "open, partly_answered or answered."
+        },
+        {
+          "name": "evidence",
+          "type": "string",
+          "required": true,
+          "enum": "evidence",
+          "description": "How we know the gap exists."
+        },
+        {
+          "name": "recorded_on",
+          "type": "date",
+          "required": true,
+          "description": "Date recorded or last changed."
+        }
+      ]
+    },
+    "parse_issue": {
+      "description": "Anything a loader could not parse or classify. Nothing is dropped silently.",
+      "primary_key": [
+        "issue_no"
+      ],
+      "columns": [
+        {
+          "name": "issue_no",
+          "type": "integer",
+          "required": true,
+          "description": "Running number."
+        },
+        {
+          "name": "loader",
+          "type": "string",
+          "required": true,
+          "description": "Loader that raised it."
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "required": true,
+          "description": "Transform, table or file."
+        },
+        {
+          "name": "item",
+          "type": "string",
+          "required": false,
+          "description": "Column or query."
+        },
+        {
+          "name": "issue",
+          "type": "string",
+          "required": true,
+          "description": "Issue code."
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "required": false,
+          "description": "Detail."
+        }
+      ]
+    },
+    "decision_check": {
+      "description": "Each mapping decision checked against the output of a mapper run. Built from the aggregates exported by run_export.py.",
+      "primary_key": [
+        "decision_id",
+        "run_id"
+      ],
+      "columns": [
+        {
+          "name": "decision_id",
+          "type": "string",
+          "required": true,
+          "description": "Mapping decision, MD-..."
+        },
+        {
+          "name": "run_id",
+          "type": "string",
+          "required": true,
+          "description": "Run and snapshot."
+        },
+        {
+          "name": "result",
+          "type": "string",
+          "required": true,
+          "description": "Outcome of the check.",
+          "enum": "check_result"
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "description": "data_source: rows the transform itself wrote (mapper data_source column); row: rows traced to the transform staging records; table: whole table. All narrowed by the transform constants.",
+          "enum": "check_scope"
+        },
+        {
+          "name": "scope_constants",
+          "type": "integer",
+          "required": false,
+          "description": "How many of the transform constants narrowed the rows in scope."
+        },
+        {
+          "name": "rows_in_scope",
+          "type": "integer",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "rows_filled",
+          "type": "integer",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "rows_matched",
+          "type": "integer",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "required": true,
+          "description": "Counts in words, or why the decision was not checked."
+        },
+        {
+          "name": "evidence",
+          "type": "string",
+          "required": true,
+          "description": "tested when counts come from the run.",
+          "enum": "evidence"
+        }
+      ]
+    },
+    "run_column_profile": {
+      "description": "Per output column: filled, distinct and zero counts in a mapper run.",
+      "primary_key": [
+        "run_id",
+        "table_name",
+        "column_name"
+      ],
+      "columns": [
+        {
+          "name": "run_id",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "table_name",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "column_name",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "row_count",
+          "type": "integer",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "filled",
+          "type": "integer",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "distinct_values",
+          "type": "integer",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "zero_values",
+          "type": "integer",
+          "required": true,
+          "description": "Rows where the value is 0, for concept ids an unmapped value."
+        }
+      ]
+    },
+    "gap_scope": {
+      "description": "Which output tables and columns each evidence gap affects. Curated. * means every table or column.",
+      "primary_key": [
+        "gap_id",
+        "omop_table",
+        "omop_column"
+      ],
+      "columns": [
+        {
+          "name": "gap_id",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "omop_table",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "omop_column",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ]
+    },
+    "prep_step": {
+      "description": "Decisions taken when the source tables are prepared for the mapper, before it runs (the SDE export to CSV). Curated.",
+      "primary_key": [
+        "step_id"
+      ],
+      "columns": [
+        {
+          "name": "step_id",
+          "type": "string",
+          "required": true,
+          "description": "PS-nnn."
+        },
+        {
+          "name": "stage",
+          "type": "string",
+          "required": true,
+          "description": "Project stage the step applies to, for example stage1."
+        },
+        {
+          "name": "subject",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "source_columns",
+          "type": "string",
+          "required": false,
+          "description": "Source extract columns, separated by |."
+        },
+        {
+          "name": "staging_columns",
+          "type": "string",
+          "required": false,
+          "description": "Mapper staging columns affected, as table.column, separated by |. * for all."
+        },
+        {
+          "name": "rule",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "consequence",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "evidence",
+          "type": "string",
+          "required": true,
+          "description": "",
+          "enum": "evidence"
+        },
+        {
+          "name": "source_doc",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "recorded_on",
+          "type": "date",
+          "required": true,
+          "description": ""
+        }
+      ]
+    }
+  },
+  "run_tables": {
+    "mapping_decision": {
+      "description": "One row per v0.4 mapping decision (toolkit STG-02): one rule applied to one source code in one context (dataset, coded_id, position). Produced per run by make_items.py from the source files, the bundle and the run's per-record export. It holds no person keys, but counts can be small: treat it as an output of the secure environment and check it for disclosure before release. The engine cites it in the provenance record (entity ENT-MAPPING-DECISIONS, with its SHA-256) and copies the decisions it uses.",
+      "location": "export/<run>/items/mapping_decision.csv",
+      "producer": "make_items.py",
+      "primary_key": [
+        "mapping_decision_id"
+      ],
+      "unique": [
+        [
+          "etl_rule_id",
+          "etl_rule_version",
+          "dataset",
+          "coded_id",
+          "position",
+          "source_code_raw"
+        ]
+      ],
+      "bundle_foreign_keys": [
+        {
+          "columns": [
+            "etl_rule_id"
+          ],
+          "table": "column_lineage",
+          "ref_columns": [
+            "decision_id"
+          ]
+        }
+      ],
+      "columns": [
+        {
+          "name": "mapping_decision_id",
+          "type": "string",
+          "required": true,
+          "description": "MDC- followed by the first 16 hex characters of sha1 over etl_rule_id, etl_rule_version, dataset, coded_id, position and source_code_raw, joined by |. The same rule, version, context and code always give the same id."
+        },
+        {
+          "name": "trust_id",
+          "type": "string",
+          "required": true,
+          "description": "Site id from the site file, for example R0B."
+        },
+        {
+          "name": "epr_id",
+          "type": "string",
+          "required": true,
+          "description": "Source system id from the site file, for example R0B_SUS_SEM."
+        },
+        {
+          "name": "etl_rule_id",
+          "type": "string",
+          "required": true,
+          "description": "The rule applied: a decision_id (MD-) in the bundle's column_lineage table (transform x OMOP column). A rule is not a decision."
+        },
+        {
+          "name": "etl_route",
+          "type": "string",
+          "required": true,
+          "description": "Transform the rule belongs to, for example SusAPCConditionOccurrence."
+        },
+        {
+          "name": "etl_rule_version",
+          "type": "string",
+          "required": true,
+          "description": "Mapper build the rule comes from (bundle manifest mapper.build), or NOT_RECORDED."
+        },
+        {
+          "name": "dataset",
+          "type": "string",
+          "required": true,
+          "description": "Source dataset, for example SUS_APC."
+        },
+        {
+          "name": "table",
+          "type": "string",
+          "required": false,
+          "description": "Source table the field is read from, as the bundle's lineage_source names it."
+        },
+        {
+          "name": "field",
+          "type": "string",
+          "required": true,
+          "description": "Source field, for example Diagnosis Primary (ICD)."
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "required": false,
+          "description": "Ordinal of the field within its coded element (1 = primary). Empty for an element with no positions (site file item_view coded_elements, positions false)."
+        },
+        {
+          "name": "coded_id",
+          "type": "string",
+          "required": true,
+          "description": "Coded element, <dataset>.<role>, for example SUS_APC.diagnosis, as defined by the synthetic workbook's Match file (site file item_view coded_elements)."
+        },
+        {
+          "name": "source_code_raw",
+          "type": "string",
+          "required": true,
+          "description": "Code as delivered in the source file."
+        },
+        {
+          "name": "source_code_system",
+          "type": "string",
+          "required": true,
+          "description": "Code system of the field, for example ICD10, OPCS4, NHS DD."
+        },
+        {
+          "name": "source_coding_release",
+          "type": "string",
+          "required": true,
+          "description": "Release of the source code system, or NOT_RECORDED."
+        },
+        {
+          "name": "source_code_normalised",
+          "type": "string",
+          "required": true,
+          "description": "Code after normalisation_rule."
+        },
+        {
+          "name": "normalisation_rule",
+          "type": "string",
+          "required": true,
+          "description": "Rule used to normalise the code, by name and in words."
+        },
+        {
+          "name": "target_table",
+          "type": "string",
+          "required": true,
+          "description": "OMOP table the rule writes (CDM snake case)."
+        },
+        {
+          "name": "target_field",
+          "type": "string",
+          "required": true,
+          "description": "OMOP column the rule writes."
+        },
+        {
+          "name": "target_concept_id",
+          "type": "string",
+          "required": false,
+          "description": "Concept id(s) the rule wrote for this code in the run, separated by |. Empty when no row was written."
+        },
+        {
+          "name": "source_concept_id",
+          "type": "string",
+          "required": false,
+          "description": "Source concept id(s) recorded on the rows written, separated by |."
+        },
+        {
+          "name": "source_concept_code",
+          "type": "string",
+          "required": false,
+          "description": "Code(s) of those source concepts, separated by |. A code shorter than source_code_raw means a parent was used."
+        },
+        {
+          "name": "decision_rule",
+          "type": "string",
+          "required": true,
+          "description": "DIRECT_MAP (the code's own concept), PARENT_FALLBACK (a parent code's concept), MANUAL_ASSIGNMENT (a lookup table or constant concept), NONE (concept 0 or none), REJECTION (the code's concept is in a domain this rule does not keep), UNSET (the rule wrote no row for these records, for another reason given in decision_reason).",
+          "enum": "decision_rule"
+        },
+        {
+          "name": "decision_reason",
+          "type": "string",
+          "required": true,
+          "description": "Why, in words, with item counts."
+        },
+        {
+          "name": "vocabulary_release",
+          "type": "string",
+          "required": true,
+          "description": "Vocabulary release the run used, or NOT_RECORDED."
+        },
+        {
+          "name": "effective_from",
+          "type": "string",
+          "required": true,
+          "description": "Date from which the decision applies, YYYY-MM-DD, or NOT_RECORDED."
+        },
+        {
+          "name": "effective_to",
+          "type": "string",
+          "required": true,
+          "description": "Date to which the decision applies, YYYY-MM-DD, or NOT_RECORDED."
+        },
+        {
+          "name": "evidence_reference",
+          "type": "string",
+          "required": true,
+          "description": "Where the rule is documented: the bundle row and the mapper documentation file."
+        },
+        {
+          "name": "rule_evidence",
+          "type": "string",
+          "required": true,
+          "description": "Evidence label of the link from the source field to the rule (bundle lineage_source): tested, read or inferred.",
+          "enum": "evidence"
+        },
+        {
+          "name": "items",
+          "type": "integer",
+          "required": true,
+          "description": "Source items (record x field x position) carrying this code in this context."
+        },
+        {
+          "name": "items_with_row",
+          "type": "integer",
+          "required": true,
+          "description": "Of those, items for which the rule wrote an OMOP row."
+        }
+      ]
+    }
+  }
+}

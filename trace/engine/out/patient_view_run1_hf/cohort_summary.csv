@@ -1,0 +1,4 @@
+﻿cis_id,variant,in_cohort,source_members,wrongly_included,indeterminate_as_member,wrongly_missed,agreement_precision,agreement_recall
+CIS-HF-GEN-001,STRICT,5,3,1,1,0,0.6,1.0
+CIS-HF-GEN-001,PERMISSIVE,5,3,1,1,0,0.6,1.0
+CIS-HF-GEN-001,SOURCE_VALUE,3,3,0,0,0,1.0,1.0

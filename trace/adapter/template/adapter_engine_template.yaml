@@ -1,0 +1,322 @@
+# TRACE adapter engine template 1.0.0. One file per trust, ETL and run. Unknown values: UNSET.
+# Every key, with a worked example: adapter_engine_reference.html.
+
+# Fixed: adapter_engine.
+# (required; type string; one of adapter_engine)
+template: adapter_engine
+
+# Version of this template the file follows.
+# (required; type string; pattern ^\d+\.\d+\.\d+$)
+template_version: "1.0.0"
+
+# Who this file describes.
+# (required; type object; used by manifest.json of every bundle)
+site:
+
+  # Organisation code of the trust, for example R0B.
+  # (required; type string; evidence read)
+  site_id: ""
+
+  # Name of the trust.
+  # (required; type string; evidence read)
+  organisation: ""
+
+  # Project stage this file is for. Stage 1 is the pseudonymised metadata and synthetic run; Stage 2 and 3 run
+  # on real data in the closed workspace.
+  # (required; type string; one of stage1, stage2, stage3)
+  # Stage 2: Make a new copy of the file: column names lose the dmic prefix.
+  stage: stage1
+
+  # Person who keeps this file up to date.
+  # (required; type string or null)
+  maintainer: null
+
+  # Date of the last change, YYYY-MM-DD.
+  # (required; type string; pattern ^\d{4}-\d{2}-\d{2}$)
+  updated_on: ""
+
+# Where the ETL's output, rule documentation and run evidence are. Once per ETL and site.
+# (required; type object)
+etl_binding:
+
+  # Name for this site, ETL and build, for example R0B-oxford-1.0.0.
+  # (required; type string)
+  binding_id: ""
+
+  # The ETL as it calls itself.
+  # (required; type string)
+  etl_name: ""
+
+  # Build or commit of the ETL that produced the output.
+  # (required; type string)
+  etl_reference: ""
+
+  # How the ETL's rule documentation is read, for example oxford_generated_docs.
+  # (required; type string)
+  metadata_connector: ""
+
+  # Folder or file of the rule documentation the connector read.
+  # (optional; type string)
+  metadata_location: ""
+
+  # Folder of the trust bundle built from that documentation.
+  # (optional; type string)
+  bundle: ""
+
+  # Which mapper produced the documentation and the run.
+  # (required; type object; used by oxford_mapper.py (loads transforms), manifest.json)
+  mapper:
+
+    # Mapper name.
+    # (required; type string; evidence read)
+    name: ""
+
+    # Exact mapper build, so a bundle can be tied to the code that ran.
+    # (required; type string; evidence read)
+    build: ""
+
+    # Keep only transforms with this origin (SUS), or ALL.
+    # (required; type string)
+    origin_keep: ""
+
+    # Regular expression on the transform name; its first group is the feed (APC, OP, AE, CCMDS).
+    # (required; type string)
+    feed_regex: ""
+
+  # The ETL output assessed.
+  # (required; type object)
+  output:
+
+    # Storage of the output.
+    # (required; type string; one of DUCKDB, SQL_SERVER, POSTGRES, CSV_DIR)
+    kind: DUCKDB
+
+    # The output after the ETL's finalise step: the build assessed.
+    # (required; type string)
+    location: ""
+
+    # The output before finalise, if kept. Without it, rows removed by finalise cannot be seen.
+    # (optional; type string)
+    pre_finalise_location: ""
+
+    # OMOP CDM version, as the output's cdm_source says.
+    # (optional; type string)
+    cdm_version: ""
+
+    # Schema holding the CDM tables.
+    # (optional; type string)
+    schema: ""
+
+    # Schema holding the ETL's staging tables. Without it, a value lost before staging cannot be told from one
+    # with no rule.
+    # (optional; type string)
+    staging_schema: ""
+
+  # Output column holding the source person key, for example person.person_source_value.
+  # (required; type string)
+  person_key_column: ""
+
+  # Per target table, the column carrying the source record key. Empty if the ETL writes none; attribution
+  # then falls to weaker tiers.
+  # (optional; type array)
+  # a list; one entry looks like this:
+  #   - table: ""
+  #     column: ""
+  #     carries: ""
+  record_key_columns: []
+
+  # Per visit table, a column linking a visit to its source record, if any.
+  # (optional; type array)
+  # a list; one entry looks like this:
+  #   - table: ""
+  #     column: ""
+  #     carries: ""
+  visit_key_columns: []
+
+  # Values of the ETL's data_source output column that do not normalise to a transform id, mapped to the
+  # transform that wrote the rows. Checked by the run: a wrong alias shows as a mismatch.
+  # (required; type object; evidence inferred; used by run_export.py (scopes each check to its transform's
+  # rows))
+  # Example:
+  #   "<data_source value written by the mapper>": "<transform id>"
+  data_source_aliases: {}
+
+  # Evidence the ETL leaves about its run.
+  # (optional; type object)
+  run_evidence:
+
+    # ETL logs with valid and invalid rows per transformation.
+    # (optional; type array)
+    transform_logs: []
+
+    # Persons before the finalise step. Write UNSET when not known.
+    # (optional; type integer or string)
+    pre_finalise_person_count: null
+
+    # Persons in the build assessed. Write UNSET when not known.
+    # (optional; type integer or string)
+    post_finalise_person_count: null
+
+    # True when the staging tables can be read.
+    # (optional; type boolean)
+    staging_observable: null
+
+# The source data as the ETL reads it: tables, how they reach the ETL's staging tables, and the coded fields
+# followed item by item.
+# (required; type object)
+source:
+
+  # Name of the source extract, for example R0B_SUS_SEM.
+  # (required; type string)
+  system: ""
+
+  # Table name as written in the data dictionary, mapped to the table name in the DDL.
+  # (required; type object; evidence read)
+  # Example:
+  #   "<table name as in the data dictionary>": "<table name in the DDL>"
+  dictionary_table_names: {}
+
+  # Columns added at load that are not part of SUS and not in the mapper input (SDE reply, 24 Nov 2026).
+  # (required; type array; evidence read)
+  # Stage 2: Same columns without the dmic prefix.
+  housekeeping_columns: []
+
+  # Prefixes of columns the SDE supplies in place of an original column, such as dmicDOB for date of birth.
+  # (required; type array; evidence read)
+  # Stage 2: Expected to be empty or renamed in real data.
+  replacement_prefixes: []
+
+  # Prefix the pseudonymisation adds to identifier columns ('Pseudo '). Removed before names are compared.
+  # (required; type string)
+  # Stage 2: Empty string for real data.
+  pseudo_prefix: ""
+
+  # Source tables of each feed. Used when a staging table is not configured below.
+  # (required; type object; evidence read; used by linker.py (fallback))
+  # Example:
+  #   "<feed, e.g. APC>":
+  #     - "<source table>"
+  feed_source_tables: {}
+
+  # For each mapper staging table: the source tables it is loaded from, and for child tables the repeated
+  # source columns each child column is built from. The mapper's loader is compiled code, so every entry is
+  # inferred and is tested by value where the run allows.
+  # (required; type object; evidence inferred; used by linker.py (lineage_source table))
+  # Example:
+  #   "<staging table, e.g. sus_ICDDiagnosis>":
+  #     source_tables:
+  #       - "<source table>"
+  #     series:
+  #       "<child column>": "<regex on source column names>"
+  staging_tables: {}
+
+  # Staging columns whose source column is absent because the SDE substitutes another. Key: staging column
+  # name in lower case. Value: regular expression on the source column name.
+  # (required; type object; evidence inferred; used by linker.py)
+  # Stage 2: Revisit: real tables may hold the original columns.
+  # Example:
+  #   "<staging column, lower case>": "<regex on the substitute source column>"
+  sde_replacements: {}
+
+  # Optional. Which source fields the patient view follows item by item, and the keys that link a source
+  # record to staging and OMOP. Needed only for make_export_sql.py --items and make_items.py.
+  # (optional; type object; evidence read; used by item_export.py, items.py (patient view))
+  item_view:
+
+    # Source column holding the record key the mapper carries to staging (GeneratedRecordIdentifier) and to
+    # OMOP (RecordConnectionIdentifier).
+    # (required; type string)
+    record_key: ""
+
+    # Source column holding the person key the mapper writes to person_source_value.
+    # (required; type string)
+    person_key: ""
+
+    # Source columns for the record date, first filled one wins.
+    # (required; type array)
+    date_columns: []
+
+    # Field kind -> source column naming the code scheme of that kind (A&E: 01 A&E codes, 02 ICD-10).
+    # (optional; type object)
+    scheme_columns: {}
+
+    # Feed -> dataset label shown in the view.
+    # (required; type object)
+    datasets: {}
+
+    # Feed -> the mapper's main staging table for that feed (holds GeneratedRecordIdentifier and MessageId).
+    # (required; type object)
+    main_staging: {}
+
+    # Source column holding the key the mapper builds provider rows from (consultant code), to see whether a
+    # record's specialty is the one the provider kept.
+    # (optional; type string)
+    provider_key_column: ""
+
+    # Coded elements: a group of source fields carrying one kind of code for a record, as the synthetic
+    # workbook's Match file defines them (signal and source field). coded_id = <dataset>.<role>. With
+    # positions, a field's ordinal is its position among the group's columns in file order; without (positions
+    # false), the element has one field and no ordinal.
+    # (required; type array)
+    # a list; one entry looks like this:
+    #   - role: ""
+    #     feeds: []
+    #     fields: []
+    #     positions: null
+    coded_elements: []
+
+    # How coded_id is formed, stated so outputs can cite it.
+    # (optional; type string)
+    coded_id_rule: ""
+
+# The run assessed.
+# (required; type object)
+run_config:
+
+  # Adapter run name; the run's files go to export/<run_id>/.
+  # (required; type string)
+  run_id: ""
+
+  # The ETL's own run id. Write UNSET when not known.
+  # (optional; type string)
+  etl_run_id: ""
+
+  # One id per build assessed, for example <site>-<run>-<build_type>-<cdm release date>.
+  # (required; type string)
+  cdm_build_id: ""
+
+  # as_is: the ETL unchanged. enriched or remediated: a separately versioned build.
+  # (required; type string; one of as_is, enriched, remediated)
+  build_type: as_is
+
+  # Vocabulary release the run used. Write UNSET when not known. Without it, decision rules cannot be checked.
+  # (required; type string)
+  vocabulary_bundle: ""
+
+  # The files the ETL staged, one per feed, with their SHA-256.
+  # (optional; type array)
+  # a list; one entry looks like this:
+  #   - feed: ""
+  #     path: ""
+  #     sha256: ""
+  etl_input: []
+
+  # Which source items are accounted for.
+  # (required; type object)
+  selection:
+
+    # ALL_CODED: every coded field in item_view. CIS_SEEDS: the codes of the listed CIS. EXPLICIT: a list.
+    # (required; type string; one of ALL_CODED, CIS_SEEDS, EXPLICIT)
+    mode: ALL_CODED
+
+    # CIS ids, with CIS_SEEDS.
+    # (optional; type array)
+    cis_set: []
+
+    # File of item ids, with EXPLICIT.
+    # (optional; type string)
+    explicit_list: ""
+
+  # ETL error register for this ETL version. Empty: no errors listed, which proves nothing.
+  # (optional; type string)
+  etl_error_register: ""

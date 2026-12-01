@@ -1,0 +1,911 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "trace_provenance_record",
+  "title": "TRACE provenance record",
+  "x-version": "0.2.1",
+  "x-date": "2026-12-01",
+  "description": "D2.2 proof-of-concept provenance record: for one CIS, one trust bundle and one mapper run, every verdict with the chain of evidence behind it, down to source columns. Structured on W3C PROV (entities, activities, agents); provenance_prov.json is the same record in PROV-JSON. Every reference (refs) is the id of an object elsewhere in the record.",
+  "type": "object",
+  "required": [
+    "record_type",
+    "template_version",
+    "record_id",
+    "generated_on",
+    "stage",
+    "label",
+    "subject",
+    "entities",
+    "activities",
+    "agents",
+    "declarations",
+    "assessment",
+    "mapping_decisions",
+    "code_assessments",
+    "evidence_items",
+    "open_items",
+    "mapping_rules"
+  ],
+  "properties": {
+    "record_type": {
+      "type": "string",
+      "enum": [
+        "TRACE provenance record"
+      ],
+      "description": "Fixed text identifying the document."
+    },
+    "template_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Version of this template the record follows."
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^PR-",
+      "description": "Deterministic: hash of the SHA-256 of every input entity."
+    },
+    "generated_on": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date the engine wrote the record, YYYY-MM-DD."
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "stage1",
+        "stage2",
+        "stage3"
+      ],
+      "description": "Project stage of the run: stage1 is synthetic data on pseudonymised metadata; stage2 and stage3 run on real data."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Always states that synthetic figures demonstrate the mechanism, not prevalence (proposal risk mitigation)."
+    },
+    "subject": {
+      "type": "object",
+      "required": [
+        "cis_id",
+        "cis_version",
+        "site_id",
+        "run_id"
+      ],
+      "properties": {
+        "cis_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "CIS identifier, for example CIS-HF-GEN-001."
+        },
+        "cis_version": {
+          "type": "string",
+          "description": "CIS version assessed."
+        },
+        "site_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Organisation code of the trust, for example R0B."
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Name of the mapper run, for example run1."
+        }
+      },
+      "description": "What the record is about: one CIS, one trust, one mapper run."
+    },
+    "entities": {
+      "type": "array",
+      "minItems": 1,
+      "description": "PROV entities: the inputs and outputs, each with a content hash where it is a file.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ENT-",
+            "description": "Entity id, ENT-...; cited by activities and refs."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "CIS",
+              "TRUST_BUNDLE",
+              "RUN_EXPORT",
+              "CIS_VOCABULARY_EXPORT",
+              "RUN_MANIFEST",
+              "REQUIREMENT_MAP",
+              "VOCABULARY_RELEASE",
+              "RUN_SNAPSHOT",
+              "ASSESSMENT_OUTPUT",
+              "MAPPING_DECISIONS"
+            ],
+            "description": "Kind of thing: an input (CIS, bundle, exports, manifest, release, snapshot) or the output."
+          },
+          "label": {
+            "type": "string",
+            "description": "Readable name."
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of the thing, where it has one."
+          },
+          "location": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Path, or where the value was read from."
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "SHA-256 of the file, or of the folder's files in name order. Null when not hashed."
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Status recorded by the thing itself, for example the CIS status."
+          }
+        }
+      }
+    },
+    "activities": {
+      "type": "array",
+      "minItems": 1,
+      "description": "PROV activities: what produced what, with the software that did it.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "used",
+          "generated",
+          "associated_with"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ACT-",
+            "description": "Activity id, ACT-...."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "MAPPER_RUN",
+              "ADAPTER_BUILD",
+              "RUN_EXPORT",
+              "CIS_VOCABULARY_EXPORT",
+              "ASSESSMENT",
+              "MAPPING_DECISIONS"
+            ],
+            "description": "Step of the TRACE pipeline."
+          },
+          "used": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Entity ids the activity read (PROV used)."
+          },
+          "generated": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Entity ids the activity produced (PROV wasGeneratedBy)."
+          },
+          "associated_with": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Agent ids responsible (PROV wasAssociatedWith)."
+          },
+          "ended_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Date the activity finished, where known."
+          }
+        }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AGT-",
+            "description": "Agent id, AGT-...."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "SOFTWARE",
+              "PERSON_OR_ROLE",
+              "ORGANISATION"
+            ],
+            "description": "Software, a person or role, or an organisation."
+          },
+          "label": {
+            "type": "string",
+            "description": "Name, or role for a person."
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Software version or build."
+          }
+        }
+      },
+      "description": "PROV agents: software with versions, and people or roles named in declarations."
+    },
+    "declarations": {
+      "type": "array",
+      "description": "Human decisions the assessment depends on: accepted release, closure completeness. A PROPOSED declaration has no effect.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "state",
+          "scope"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Declaration id: DECL-RELEASE, or the closure entry id (CC-nnn) from the run manifest."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "VOCABULARY_RELEASE",
+              "CLOSURE_COMPLETE"
+            ],
+            "description": "What is declared: the accepted vocabulary release, or that closure is complete for a vocabulary and domain."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "DECLARED",
+              "PROPOSED"
+            ],
+            "description": "DECLARED when both who and when are filled; otherwise PROPOSED."
+          },
+          "scope": {
+            "type": "string",
+            "description": "What the declaration covers, in words."
+          },
+          "declared_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Person or role who declared it. Null while proposed."
+          },
+          "declared_on": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Date declared, YYYY-MM-DD. Null while proposed."
+          },
+          "source_entity": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Entity the declaration was read from (the run manifest)."
+          }
+        }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "required": [
+        "requirements",
+        "capabilities",
+        "valueset"
+      ],
+      "properties": {
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "part",
+              "status",
+              "reasons",
+              "refs"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Requirement id from the CIS."
+              },
+              "part": {
+                "type": "string",
+                "description": "CIS part tested: clinical_construct, concept_semantics, data_realisation, phenotype_logic."
+              },
+              "test": {
+                "type": "string",
+                "description": "The requirement's test, as the CIS states it."
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "NEEDS_REVIEW",
+                  "NOT_CHECKABLE"
+                ],
+                "description": "Verdict. Never PASS without evidence."
+              },
+              "reasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Why, in words."
+              },
+              "refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Ids of the evidence: CAP-, CA-, MDC-, MD-, EG-, PS-, ENT-, DECL-."
+              }
+            }
+          },
+          "description": "One per CIS requirement (REQ-nn)."
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "status",
+              "refs"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Capability id from the CIS."
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "MET",
+                  "UNMET",
+                  "PRESENT",
+                  "NOT_CHECKABLE"
+                ],
+                "description": "MET or UNMET; PRESENT for a hazard found; NOT_CHECKABLE when the evidence cannot decide."
+              },
+              "effect": {
+                "type": "string",
+                "description": "The CIS's consequence when triggered, for example POSITION_NOT_REPRESENTED."
+              },
+              "finding": {
+                "type": "string",
+                "description": "What was found, in words."
+              },
+              "refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Ids of the evidence, usually evidence gaps (EG-)."
+              }
+            }
+          },
+          "description": "One per CIS capability (CAP-*): can this trust's data and mapping represent it."
+        },
+        "valueset": {
+          "type": "object",
+          "required": [
+            "list_id",
+            "entries"
+          ],
+          "properties": {
+            "list_id": {
+              "type": "string",
+              "description": "Value set id from the CIS."
+            },
+            "version": {
+              "type": "string",
+              "description": "Value set version."
+            },
+            "descendant_policy": {
+              "type": "string",
+              "description": "How descendants are treated, from the CIS."
+            },
+            "entries": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "code_assessment",
+                  "status",
+                  "reason"
+                ],
+                "properties": {
+                  "code_assessment": {
+                    "type": "string",
+                    "pattern": "^CA-",
+                    "description": "Id of the code assessment (CA-R...) behind this entry."
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "INCLUDE",
+                      "EXCLUDE",
+                      "BLOCK",
+                      "REVIEW",
+                      "OUT_OF_SCOPE"
+                    ],
+                    "description": "INCLUDE, EXCLUDE, BLOCK (leaks to an exclusion), REVIEW, or OUT_OF_SCOPE (unrelated to the CIS)."
+                  },
+                  "reason": {
+                    "type": "string",
+                    "description": "Why, in words."
+                  }
+                }
+              },
+              "description": "One per code the run wrote that is in scope for the CIS (listed in it, or linked to its anchor)."
+            },
+            "out_of_scope_rows": {
+              "type": "integer",
+              "description": "Code rows the run wrote that are out of scope for the CIS (not listed and not linked to its anchor). Counted, not recorded, so another condition's codes stay out of the record."
+            }
+          },
+          "description": "The value set the CIS defines, resolved for the codes the run wrote."
+        }
+      },
+      "description": "The verdicts, each citing its evidence by id."
+    },
+    "mapping_decisions": {
+      "type": "array",
+      "description": "v0.4 mapping decisions cited (toolkit STG-02): one context-specific source-to-target decision, per rule x dataset x coded_id x position x raw code. Id MDC- + hash(etl_rule_id, etl_rule_version, dataset_id, coded_id, ordinal, source_code_raw). coded_id and ordinal use inferred definitions until the A0 profile confirms them.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "etl_rule_id",
+          "etl_route",
+          "dataset",
+          "coded_id",
+          "position",
+          "source_code_raw",
+          "decision_rule",
+          "vocabulary_release",
+          "refs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^MDC-",
+            "description": "Mapping decision id, stable across runs."
+          },
+          "etl_rule_id": {
+            "type": "string",
+            "pattern": "^MD-",
+            "description": "The rule this decision applies (mapping rule id); cited in refs."
+          },
+          "etl_route": {
+            "type": "string",
+            "description": "Mapper transform (route) the rule belongs to."
+          },
+          "etl_rule_version": {
+            "type": "string",
+            "description": "Rule version: the mapper build (no per-rule version is published)."
+          },
+          "trust_id": {
+            "type": "string",
+            "description": "Organisation code of the trust."
+          },
+          "epr_id": {
+            "type": "string",
+            "description": "Source system."
+          },
+          "dataset": {
+            "type": "string",
+            "description": "Source dataset, for example SUS_APC."
+          },
+          "table": {
+            "type": "string",
+            "description": "Source table the field belongs to."
+          },
+          "field": {
+            "type": "string",
+            "description": "Source field."
+          },
+          "position": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Ordinal of the field within its coded element."
+          },
+          "coded_id": {
+            "type": "string",
+            "description": "Coded element: <dataset>.<role> (inferred definition)."
+          },
+          "source_code_raw": {
+            "type": "string",
+            "description": "The code exactly as submitted."
+          },
+          "source_code_system": {
+            "type": "string",
+            "description": "Code system of the raw code."
+          },
+          "source_coding_release": {
+            "type": "string",
+            "description": "Release of the source coding; NOT_RECORDED when unknown."
+          },
+          "source_code_normalised": {
+            "type": "string",
+            "description": "Normalised form used for matching."
+          },
+          "normalisation_rule": {
+            "type": "string",
+            "description": "Rule that produced the normalised form."
+          },
+          "target_table": {
+            "type": "string",
+            "description": "OMOP table the rule writes."
+          },
+          "target_field": {
+            "type": "string",
+            "description": "OMOP field the rule writes."
+          },
+          "target_concept_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Concept(s) the rule wrote for this code; null when no row was written."
+          },
+          "decision_rule": {
+            "type": "string",
+            "enum": [
+              "DIRECT_MAP",
+              "MANUAL_ASSIGNMENT",
+              "PARENT_FALLBACK",
+              "VALUE_DECOMPOSITION",
+              "REJECTION",
+              "NONE",
+              "UNSET"
+            ],
+            "description": "v0.4 controlled value; UNSET when the decision is not observable in this run."
+          },
+          "decision_reason": {
+            "type": "string",
+            "description": "Why this decision_rule, in words."
+          },
+          "vocabulary_release": {
+            "type": "string",
+            "description": "Frozen vocabulary release the decision was made against."
+          },
+          "effective_from": {
+            "type": "string",
+            "description": "When the decision came into force; NOT_RECORDED when unknown."
+          },
+          "effective_to": {
+            "type": "string",
+            "description": "When it ended; NOT_RECORDED when unknown."
+          },
+          "evidence_reference": {
+            "type": "string",
+            "description": "Pointer to the artefacts the decision was read from."
+          },
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Source items in this run under the decision."
+          },
+          "items_with_row": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Of those, items the rule wrote a row for."
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The mapping rule id."
+          }
+        }
+      }
+    },
+    "code_assessments": {
+      "type": "array",
+      "description": "Each code through the 13-step relation function: from the run (codes written) or from the CIS (codes listed).",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "origin",
+          "code",
+          "role",
+          "relation",
+          "steps",
+          "refs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^CA-",
+            "description": "CA-R... for a code the run wrote, CA-C... for a code the CIS lists."
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "RUN",
+              "CIS"
+            ],
+            "description": "RUN or CIS."
+          },
+          "code": {
+            "type": "string",
+            "description": "Code as written (run) or listed (CIS)."
+          },
+          "role": {
+            "type": "string",
+            "description": "Role in the CIS: include, exclusion, boundary, indeterminate, anchor; or unlisted."
+          },
+          "decision_rule": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "How the mapper resolved the code: DIRECT_MAP, PARENT_FALLBACK, NONE, UNSET. Null for CIS codes."
+          },
+          "target_concept": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Standard concept id and name the code maps to."
+          },
+          "relation": {
+            "type": "string",
+            "description": "Result of the relation function: exactMatch, broadMatch, narrowMatch, noMatch, NOT_CHECKABLE, OUT_OF_SCOPE and so on."
+          },
+          "distance_min": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Shortest hierarchy distance to the anchor."
+          },
+          "distance_max": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Longest hierarchy distance to the anchor."
+          },
+          "exclusion_leakage": {
+            "type": "boolean",
+            "description": "True if the concept's hierarchy reaches an excluded concept."
+          },
+          "category_integrity": {
+            "type": "string",
+            "description": "Whether the concept is in the CIS's required category."
+          },
+          "closure_basis": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Closure declaration (CC-nnn) that allowed a noMatch. Null if none."
+          },
+          "rows": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Rows the run wrote with this code. Null for CIS codes."
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "The 13 relation steps: step, text, outcome."
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Findings raised on this code: severity, code, text."
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "v0.4 mapping decision ids (MDC-), the mapping rule id (MD-) and closure declaration ids."
+          },
+          "etl_route": {
+            "type": "string",
+            "description": "Mapper transform that wrote the row."
+          }
+        }
+      }
+    },
+    "evidence_items": {
+      "type": "array",
+      "description": "Evidence gaps and preparation steps cited by the assessment.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "subject",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "EG-nnn (evidence gap) or PS-nnn (preparation step), from the bundle."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "EVIDENCE_GAP",
+              "PREP_STEP"
+            ],
+            "description": "EVIDENCE_GAP or PREP_STEP."
+          },
+          "subject": {
+            "type": "string",
+            "description": "What it is about."
+          },
+          "effect": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Effect on verdicts, for a gap."
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Gap status, for example open or answered."
+          },
+          "consequence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What it means for the results."
+          },
+          "evidence": {
+            "type": "string",
+            "enum": [
+              "tested",
+              "read",
+              "inferred"
+            ],
+            "description": "How it is known: tested, read or inferred."
+          }
+        }
+      }
+    },
+    "open_items": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "CIS fields still undecided (placeholders)."
+    },
+    "mapping_rules": {
+      "type": "array",
+      "description": "Each mapping rule cited (transform x OMOP column, id MD-...): the rule, staging and source columns with their evidence label, and the check against the run. A rule is not a decision.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "etl_rule_id",
+          "omop",
+          "operation",
+          "rule_evidence",
+          "staging",
+          "run_check"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^MD-",
+            "description": "Mapping rule id from the bundle, MD-...; the v0.4 etl_rule_id."
+          },
+          "etl_rule_id": {
+            "type": "string",
+            "description": "Mapper transform that holds the rule."
+          },
+          "feed": {
+            "type": "string",
+            "description": "SUS feed: APC, OP, AE, CCMDS."
+          },
+          "omop": {
+            "type": "string",
+            "description": "OMOP table and column written."
+          },
+          "operation": {
+            "type": "string",
+            "description": "copy, constant, lookup, concept_resolution and so on."
+          },
+          "rule_text": {
+            "type": "string",
+            "description": "The rule as the mapper documents it."
+          },
+          "rule_evidence": {
+            "type": "string",
+            "enum": [
+              "tested",
+              "read",
+              "inferred"
+            ],
+            "description": "How the rule is known: tested, read or inferred."
+          },
+          "staging": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Staging columns the rule reads, each with its source columns and their evidence label."
+          },
+          "run_check": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Result of checking the rule against the run's rows. Null when not checkable."
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Evidence gaps and preparation steps that apply."
+          }
+        }
+      }
+    }
+  }
+}

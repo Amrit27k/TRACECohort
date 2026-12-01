@@ -1,0 +1,204 @@
+# =============================================================================
+# CIS-HF-GEN-001  --  Cohort Intent Specification
+# TRACE / NENC SDE 
+# v1.2 (30 Nov 2026)
+# =============================================================================
+# -----------------------------------------------------------------------------
+# TEMPLATE -- NOT LOADABLE AS IT STANDS.
+# Every <<DECIDE:...>> placeholder must be replaced with the agreed outcome from the
+# matching decision block in the working template before this CIS is loaded into the toolkit. 
+# A CIS with unresolved placeholders must not be used to order an extract.
+# -----------------------------------------------------------------------------
+
+cis_id:       CIS-HF-GEN-001
+cis_version:  "1.2"
+label:        "General coded heart failure"
+status:       DRAFT -- awaiting TRACE clinical sign-off                         
+required_category: Condition                                       # <<DECIDE:D-HF-01>>
+
+intensional_definition: >                                          # <<DECIDE:D-HF-02>>
+  A recorded clinical diagnosis of heart failure in SUS data.
+  This is the SOURCE-OF-RECORD REFERENCE for the coded phenotype: it establishes
+  that heart failure was recorded, not that it was independently verified.
+
+clinical_review:                                             # <<DECIDE:D-HF-05>>
+  reviewed_by: "TRACE cardiology lead"
+  role:           "Consultant cardiologist"
+  date:           <<DECIDE>>
+  review_due:     <<DECIDE>>
+  deputy:         <<DECIDE>>
+
+# ---------- concept-set semantics -------------------------------------------
+anchors:
+  - {vocabulary: SNOMED, code: "84114007", label: "Heart failure (disorder)",
+     resolved_concept_id: <<DECIDE -- resolve against the frozen release>>}
+
+source_include:                  
+  - {vocabulary: ICD10,  code: I50.0, label: "Congestive heart failure"}
+  - {vocabulary: ICD10,  code: I50.1, label: "Left ventricular failure"}
+  - {vocabulary: ICD10,  code: I50.9, label: "Heart failure, unspecified"}
+  - {vocabulary: ICD10,  code: I11.0, label: "Hypertensive heart disease with heart failure"}
+  - {vocabulary: ICD10,  code: I13.0, label: "Hypertensive heart and renal disease with
+                                              heart failure"}
+  - {vocabulary: ICD10,  code: I13.2, label: "Hypertensive heart and renal disease with
+                                              heart and renal failure"}
+  - {vocabulary: SNOMED, concept: "84114007", descendants: INCLUDE}                
+source_include_additions: << >>                             # <<DECIDE:D-HF-07>>
+
+exclusions: []                                                     # <<DECIDE:D-HF-08>>
+exclusions_rationale: >
+  There is no excluded entity beneath the anchor, so the risk here is BOUNDARY,
+  not contamination. That is why tolerance can be 1 for HF.
+
+indeterminate:                   
+  - {vocabulary: ICD10, codes: [I50, I50X],
+     note: "a category-only or X-filled value clearly identifies general heart failure but
+            is not a complete four-character code -- include as a candidate and flag"}
+indeterminate_satisfies_definition: << >>                    # <<DECIDE:D-HF-09>>
+
+boundary_controls:               # not sufficient alone; must remain distinguishable # <<DECIDE:D-HF-10>>
+  - {vocabulary: ICD10, code: I13.9, label: "Hypertensive heart and renal disease, unspecified"}
+  - {vocabulary: ICD10, code: I42.x, label: "Cardiomyopathy"}                       
+  - {vocabulary: ICD10, code: I25.5, label: "Ischaemic cardiomyopathy"}
+  - {vocabulary: ICD10, code: I25.9, label: "Chronic ischaemic heart disease, unspecified"}
+  - {vocabulary: ICD10, code: I51.9, label: "Heart disease, unspecified"}
+  - {vocabulary: ICD10, code: J81,   label: "Pulmonary oedema"}
+  - {vocabulary: OPCS4, group: <<DECIDE -- proposed OPCS-4.11 U20.1-U20.9>>,      
+     role:CONTEXT_ONLY}                                                            
+  - {group: "heart-failure medicines", role: OUT_OF_SCOPE}
+boundary_controls_descendants:                                     # <<DECIDE:D-HF-30>>
+  proposed: {I42: ALL_4TH_CHARACTER_SUBCODES, I25.5: EXACT, I51.9: EXACT, J81: CATEGORY_AND_X_FILL}
+  signed:   << >>
+
+permitted_relations:   <<DECIDE -- default [exactMatch, narrowMatch, broadMatch]>>     # <<DECIDE:D-HF-11>>
+granularity_tolerance: <<DECIDE -- default 1>>                      # <<DECIDE:D-HF-11>>
+tolerance_rationale: >
+  One level. A parent HF concept is acceptable because no excluded
+  entity sits beneath the anchor, but "disorder of cardiac function" is broader
+  than heart failure and is not admitted.
+ancestors_explicitly_not_admitted: << >>                          # <<DECIDE:D-HF-11>>
+
+# ---------- data realisation ------------------------------------------------
+normalisation:                                                     # <<DECIDE:D-HF-12>>
+  declared_variants: ["I500 -> I50.0", "I501 -> I50.1", "I509 -> I50.9",
+                      "I110 -> I11.0", "I130 -> I13.0", "I132 -> I13.2",
+                      "I50X -> I50 (category-only)"]
+  rule_id:      SUS_UNDOTTED_v1
+  preserve_raw: true                                                             
+
+# ---------- phenotype logic -------------------------------------------------
+index_event:
+  definition:  "earliest qualifying HF diagnosis occurrence in the agreed period"
+  date_field:  condition_start_date
+  date_caveat: "CDS Activity Date -- confirm for APC and OP at BOTH Trusts"
+
+diagnosis_position:                                                # <<DECIDE:D-HF-17>>
+  rule:       "primary AND secondary diagnoses both supply evidence of heart failure"
+  constraint: "they must remain DISTINGUISHABLE, not treated as equivalent admission reasons"
+  baseline_caveat: "the public SUS route does not populate condition_status_concept_id --
+                    position survives in source and lineage data only"
+  enrichment_build: <<DECIDE:D-HF-17 -- >>
+
+observation_requirements:
+  age_range:  ALL_AGES                  
+  prior_observation_days: NONE            
+  observation_period_derivation: <<DECIDE -- >>
+
+exclusion_timing: NOT_APPLICABLE          # no excluded entity
+
+repeated_conflicting_results:
+  rule:     "multiple HF occurrences are expected; the earliest qualifying one sets the index"
+  conflict: "none possible -- a boundary code is not a conflicting HF diagnosis, it is
+             simply not HF"
+
+candidate_routes: [SOURCE_CODE, OMOP_CONCEPT, CONTROL,
+                   SERVICE_CONTEXT, PROCEDURE_CONTEXT, PROCEDURE_WITHOUT_CODE]   
+specialist_selection_bound: NOT_USED      # this CIS needs no specialist feed
+
+# ---------- case-finding context ---
+case_finding_context:
+  role:           REVIEW_ONLY     # not qualifying evidence; never excludes
+  episode_match:  SAME_EPISODE    # cross-episode matches are a separate, looser flag
+  route_A_labels: [diagnosis_position, main_specialty, treatment_function, opcs_procedures]
+  route_B_trigger_codes: [I13.9, I42.x, I25.5, I25.9, I51.9, J81, I50, I50X]     # boundary / category-only
+  service_context:                                                 # <<DECIDE:D-HF-28>>
+    layer:      SOURCE            # not reproducible from OMOP (CAP-SERVICECTX)
+    fields:     [care_professional_main_specialty_code, activity_treatment_function_code]
+    match_rule: EITHER_FIELD_OWN_LIST    # no national mapping between the two lists
+    record:     MATCHED_FIELD
+    main_specialty_codes:     <<DECIDE:D-HF-28 -- proposed [320, 170, 321]>>
+    treatment_function_codes: <<DECIDE:D-HF-28 -- proposed [320, 327, 170, 172, 174, 331, 321]>>
+  procedure_context:                                               # <<DECIDE:D-HF-29>>
+    field:   opcs4_procedures_all_positions                       
+    release: OPCS-4.11
+    route_B_codes: <<DECIDE:D-HF-29 -- proposed the route C codes plus K56.2, K01.1, K59.1, K59.2>>
+  procedure_without_code:                                          # <<DECIDE:D-HF-29>>
+    layer:     SOURCE_OR_OMOP     # person level; the procedure source value survives in OMOP
+    codes:     <<DECIDE:D-HF-29 -- proposed [K59.6, K59.7, K60.7, K61.7, K73.3, K74.3, K54.1,
+               K02.1, K02.3]>>
+    condition: "no HF include code for the person in the agreed period"
+  context_only_never_a_trigger: [U20]                              # echo -- D-HF-10
+  review_outcome: "a review candidate is not a cohort member; unresolved after review ->
+                   UNASSESSABLE"
+
+# ---------- reference evidence ----------------------------------------
+reference_evidence:                                                # <<DECIDE:D-HF-16>>
+  qualifying: "a qualifying recorded HF diagnosis code, with its position, date, encounter
+               and Trust, plus the original source value and its OMOP mapping"
+  framing:    "source-of-record reference for the coded phenotype -- NOT absolute clinical truth"
+  does_not_establish: [HFrEF, HFpEF, a_particular_ejection_fraction, severity,
+                       principal_reason_for_admission]
+  clinical_reconfirmation: NOT_REQUIRED
+  reconfirmation_note: "only needed if the study separately sets out to assess DIAGNOSIS
+                        accuracy rather than MAPPING fidelity"
+  missing_or_inconclusive: UNASSESSABLE
+
+# ---------- capabilities ----------------------------------------------------
+capabilities:                                                      # <<DECIDE:D-HF-23>>
+  - {id: CAP-DXROUTE,  if_absent: ROUTE_COVERAGE_DIVERGENCE}
+  - {id: CAP-SRCVALUE, if_unmet:  MAPPED_NOT_KEPT}
+  - {id: CAP-POSITION, if_unmet:  POSITION_NOT_REPRESENTED}
+  - {id: CAP-RELEASE,  if_unmet:  NOT_CHECKABLE}
+  - {id: CAP-SERVICECTX, if_unmet: ROUTE_COVERAGE_DIVERGENCE, affects: case_finding_context}
+  - {id: CAP-PROCCTX,    if_unmet: MAPPED_NOT_KEPT,           affects: case_finding_context}
+
+# ---------- requirements ----------------------------------------------------
+requirements:                                                      # <<DECIDE:D-HF-25>>
+  - {id: REQ-01, layer: 1, part: clinical_construct,
+     test: "intensional definition and dated clinical adjudication are present"}
+  - {id: REQ-02, layer: 1, part: concept_semantics,
+     test: "every admitted concept relates to intent within tolerance 1"}
+  - {id: REQ-03, layer: 1, part: concept_semantics,
+     test: "boundary controls (I42.x, I25.5, I51.9, J81, echo procedures) are NOT admitted"}
+  - {id: REQ-04, layer: 1, part: concept_semantics,
+     test: "admitted concepts satisfy required_category"}
+  - {id: REQ-05, layer: 1, part: data_realisation,
+     test: "condition_source_value, condition_source_concept_id and diagnosis position
+            are produced AND retained"}
+  - {id: REQ-06, layer: 2, part: phenotype_logic,
+     test: "cohort membership is reproducible from frozen inputs"}
+  - {id: REQ-07, layer: 2, part: phenotype_logic,
+     test: "membership change is attributable to a mapping_decision_id, or is reported
+            ATTRIBUTION_UNAVAILABLE"}
+
+valueset:                                                          # <<DECIDE:D-HF-26>>
+  list_id:           VS-HF-GEN
+  version:           "1.2.0"
+  descendant_policy: INCLUDE_DESCENDANTS_WITHIN_TOLERANCE
+  resolved_against:  ATHENA_2025Q3_UK
+  reviewer:          "TRACE cardiology lead"
+  release_change_rule: <<DECIDE:D-HF-26>>
+
+evaluation_layers:                                                 # <<DECIDE:D-HF-27>>
+  - {layer: CONTROLLED,        data: synthetic_or_quasi_real, requires: [],       runs: ALWAYS,
+     claims: [fault_detection, precision, recall, checkability_against_known_truth]}
+  - {layer: REAL_WORLD,        data: NENC_SUS_and_OMOP,       requires: [SUS APC and OP], runs: IF_AVAILABLE,
+     claims: [source_meaning_preserved, coding_variation, mapping_failures, cohort_change]}
+  - {layer: ENHANCED_CLINICAL, data: independent_clinical_review, requires: [],
+     runs: NOT_REQUESTED,
+     note: "diagnosis-accuracy review is a separate question from mapping fidelity and is
+            not part of TRACE"}
+
+conservative_verdict_rule: >
+  Where evidence is insufficient to determine a relation, the toolkit returns
+  NOT_CHECKABLE explicitly, does not bypass or pass.

@@ -1,0 +1,8 @@
+﻿mapping_decision_id,etl_rule_id,etl_route,source_code_raw,severity,code,text
+MDC-fb7a8c12e1d25af2,MD-b90e75e88d48,SusAPCConditionOccurrence,I255,Info,EVIDENCE_GAP,"Evidence unavailable in this configuration (NO_SHARED_HIERARCHY). Counts against checkability, never as a pass."
+MDC-6887a03d392b10ea,MD-b90e75e88d48,SusAPCConditionOccurrence,I420,Info,EVIDENCE_GAP,"Evidence unavailable in this configuration (NO_SHARED_HIERARCHY). Counts against checkability, never as a pass."
+MDC-d98edb2b99f2b33f,MD-b90e75e88d48,SusAPCConditionOccurrence,I50X,Warning,INDETERMINATE_CODE,"I50X is on the CIS's indeterminate list: a candidate to flag, not sufficient on its own."
+MDC-620f0d67a3e42784,MD-b90e75e88d48,SusAPCConditionOccurrence,J81X,Info,EVIDENCE_GAP,"Evidence unavailable in this configuration (NO_SHARED_HIERARCHY). Counts against checkability, never as a pass."
+MDC-b39f9221068fafb6,MD-b90e75e88d48,SusAPCConditionOccurrence,P290,Warning,UNLISTED_CODE_ADMITTED_BY_CONCEPT,"P290 is not in the CIS code lists, but its standard concept is admitted: a concept-based and a source-code cohort would differ here."
+MDC-209c757ca426a697,MD-8cb95e5f1270,SusOPConditionOccurrence,I420,Info,EVIDENCE_GAP,"Evidence unavailable in this configuration (NO_SHARED_HIERARCHY). Counts against checkability, never as a pass."
+MDC-ad732b2bcad8fa36,MD-8cb95e5f1270,SusOPConditionOccurrence,I50X,Warning,INDETERMINATE_CODE,"I50X is on the CIS's indeterminate list: a candidate to flag, not sufficient on its own."
