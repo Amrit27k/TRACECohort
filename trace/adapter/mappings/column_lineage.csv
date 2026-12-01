@@ -1,0 +1,448 @@
+﻿decision_id,transform_id,omop_table_cdm,omop_column,operation,constant_value,copied_from,source_columns,domain_filter,parent_code_fallback,lookup_id,query_id,rule_text,evidence
+MD-974ecc57aa52,SusAEAsthmaticPatient,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,1ba3b59c,Value copied from `NHSNumber`,read
+MD-c9ff238bcfee,SusAEAsthmaticPatient,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,1ba3b59c,Value copied from `GeneratedRecordIdentifier`,read
+MD-a66642ae67b1,SusAEAsthmaticPatient,observation,observation_concept_id,constant,4233784,,,,false,,,Constant value set to `4233784`. Asthmatic bronchitis (disorder),read
+MD-00dd5086cec9,SusAEAsthmaticPatient,observation,observation_date,date_or_time,,,ArrivalDate,,false,,1ba3b59c,Converts text to dates.,read
+MD-9dcfa4929827,SusAEAsthmaticPatient,observation,observation_datetime,date_or_time,,,ArrivalDate|ArrivalTime,,false,,1ba3b59c,Combines a date with a time of day.,read
+MD-845675abb05c,SusAEAsthmaticPatient,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-f328e33769a5,SusAEAsthmaticPatient,observation,value_as_string,copy,,AccidentAndEmergencyDiagnosis,AccidentAndEmergencyDiagnosis,,false,,1ba3b59c,Value copied from `AccidentAndEmergencyDiagnosis`,read
+MD-18ed7ed97244,SusAECareSite,care_site,care_site_name,copy,,SiteCodeOfTreatment,SiteCodeOfTreatment,,false,,258224f9,Value copied from `SiteCodeOfTreatment`,read
+MD-238d25cc5b6c,SusAECareSite,care_site,place_of_service_concept_id,constant,8870,,,,false,,,Constant value set to `8870`. `Emergency Room - Hospital`,read
+MD-acce4853a17a,SusAEConditionOccurrence,condition_occurrence,nhs_number,copy,,NHSNumber,NHSNumber,,false,,8b39d6ae,Value copied from `NHSNumber`,read
+MD-4d595d2efcc9,SusAEConditionOccurrence,condition_occurrence,condition_source_concept_id,lookup,,,AccidentAndEmergencyDiagnosis,,false,LK-c8dc622ccb9a,8b39d6ae,Accident and Emergency Diagnosis to OMOP Condition Concept IDs,read
+MD-90b09bd8e6aa,SusAEConditionOccurrence,condition_occurrence,condition_concept_id,concept_resolution,,,,condition,false,,,Maps concepts to standard valid concepts in the `condition` domain.,read
+MD-b1705ed28247,SusAEConditionOccurrence,condition_occurrence,condition_start_date,date_or_time,,,CDSActivityDate,,false,,8b39d6ae,Converts text to dates.,read
+MD-0b86a35873b3,SusAEConditionOccurrence,condition_occurrence,condition_start_datetime,date_or_time,,,CDSActivityDate,,false,,8b39d6ae,Converts text to dates.,read
+MD-328d0bc9f6b7,SusAEConditionOccurrence,condition_occurrence,condition_end_date,date_or_time,,,CDSActivityDate,,false,,8b39d6ae,Converts text to dates.,read
+MD-5e69c0526460,SusAEConditionOccurrence,condition_occurrence,condition_end_datetime,date_or_time,,,CDSActivityDate,,false,,8b39d6ae,Converts text to dates.,read
+MD-e48be268307d,SusAEConditionOccurrence,condition_occurrence,condition_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-47ddee49a727,SusAEConditionOccurrence,condition_occurrence,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,8b39d6ae,Value copied from `GeneratedRecordIdentifier`,read
+MD-a6460bc9c877,SusAEDeath,death,NhsNumber,copy,,nhs_number,nhs_number,,false,,f864a7f3,Value copied from `nhs_number`,read
+MD-d7e8d79c0134,SusAEDeath,death,death_date,date_or_time,,,death_date,,false,,f864a7f3,Converts text to dates.,read
+MD-a8164c994731,SusAEDiabeticPatient,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,87ef769a,Value copied from `NHSNumber`,read
+MD-f6c4c0759eae,SusAEDiabeticPatient,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,87ef769a,Value copied from `GeneratedRecordIdentifier`,read
+MD-cd3d50d19f0f,SusAEDiabeticPatient,observation,observation_concept_id,constant,201820,,,,false,,,Constant value set to `201820`. Diabetes mellitus (disorder),read
+MD-400b807911b0,SusAEDiabeticPatient,observation,observation_date,date_or_time,,,ArrivalDate,,false,,87ef769a,Converts text to dates.,read
+MD-5f6710168d7a,SusAEDiabeticPatient,observation,observation_datetime,date_or_time,,,ArrivalDate|ArrivalTime,,false,,87ef769a,Combines a date with a time of day.,read
+MD-176e2477bcb9,SusAEDiabeticPatient,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-1cd6ff486c34,SusAEDiabeticPatient,observation,value_as_string,copy,,AccidentAndEmergencyDiagnosis,AccidentAndEmergencyDiagnosis,,false,,87ef769a,Value copied from `AccidentAndEmergencyDiagnosis`,read
+MD-7e89de48ce9f,SusAEInvestigationDevice,device_exposure,nhs_number,copy,,NHSNumber,NHSNumber,,false,,9e1556c8,Value copied from `NHSNumber`,read
+MD-8f474eedc0c1,SusAEInvestigationDevice,device_exposure,device_concept_id,concept_resolution,,,,device,false,,,Maps concepts to standard valid concepts in the `device` domain.,read
+MD-7e65fdae2395,SusAEInvestigationDevice,device_exposure,device_exposure_start_date,date_or_time,,,StartDate,,false,,9e1556c8,Converts text to dates.,read
+MD-9dd6f5854b99,SusAEInvestigationDevice,device_exposure,device_exposure_start_datetime,date_or_time,,,StartDate|StartTime,,false,,9e1556c8,Combines a date with a time of day.,read
+MD-1c0685b98f55,SusAEInvestigationDevice,device_exposure,device_exposure_end_date,date_or_time,,,EndDate,,false,,9e1556c8,Converts text to dates.,read
+MD-44ce49d188c6,SusAEInvestigationDevice,device_exposure,device_exposure_end_datetime,date_or_time,,,EndDate|EndTime,,false,,9e1556c8,Combines a date with a time of day.,read
+MD-731c7191e524,SusAEInvestigationDevice,device_exposure,device_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. `EHR administration record`,read
+MD-14a483767d8d,SusAEInvestigationDevice,device_exposure,device_source_concept_id,lookup,,,AccidentAndEmergencyInvestigation,,false,LK-0560f4dbc79e,9e1556c8,Lookup discharge destination concept.,read
+MD-6e32d93eb80c,SusAEInvestigationDevice,device_exposure,device_source_value,copy,,AccidentAndEmergencyInvestigation,AccidentAndEmergencyInvestigation,,false,,9e1556c8,Value copied from `AccidentAndEmergencyInvestigation`,read
+MD-c0c67c64afc8,SusAEInvestigationDevice,device_exposure,HospitalProviderSpellNumber,copy,,AEAttendanceNumber,AEAttendanceNumber,,false,,9e1556c8,Value copied from `AEAttendanceNumber`,read
+MD-af2d4563b33f,SusAELocation,location,nhs_number,copy,,NHSNumber,NHSNumber,,false,,d9669482,Value copied from `NHSNumber`,read
+MD-4697b903f25c,SusAELocation,location,zip,other,,,Postcode,,false,,d9669482,"Uppercase the postcode then insert the space in the correct location, if needed.",read
+MD-db7bb48b7438,SusAELocation,location,location_source_value,copy,,Postcode,Postcode,,false,,d9669482,Value copied from `Postcode`,read
+MD-94790f512a6c,SusAEPerson,person,person_source_value,copy,,NHSNumber,NHSNumber,,false,,26762979,Value copied from `NHSNumber`,read
+MD-7da58da6bc71,SusAEPerson,person,gender_concept_id,lookup,,,PersonCurrentGenderCode,,false,LK-6fb67742d9be,26762979,Lookup gender concept.,read
+MD-305f796b13b0,SusAEPerson,person,year_of_birth,date_or_time,,,DateOfBirth,,false,,26762979,Selects the year from a date or null of the date is null.,read
+MD-b30a71186bb6,SusAEPerson,person,month_of_birth,date_or_time,,,DateOfBirth,,false,,26762979,Selects the month of the year or null if the date is null.,read
+MD-e2a7260ea85a,SusAEPerson,person,day_of_birth,date_or_time,,,DateOfBirth,,false,,26762979,Selects the day of the month or null if the date is null.,read
+MD-da896279a193,SusAEPerson,person,birth_datetime,date_or_time,,,DateOfBirth,,false,,26762979,Converts text to dates.,read
+MD-02c47ee163a2,SusAEPerson,person,race_concept_id,lookup,,,EthnicCategory,,false,LK-f3e654cfb466,26762979,Lookup race concept.,read
+MD-7919510ce265,SusAEPerson,person,gender_source_value,copy,,PersonCurrentGenderCode,PersonCurrentGenderCode,,false,,26762979,Value copied from `PersonCurrentGenderCode`,read
+MD-28c2655c54b5,SusAEPerson,person,race_source_value,copy,,EthnicCategory,EthnicCategory,,false,,26762979,Value copied from `EthnicCategory`,read
+MD-6e8bc7cfac38,SusAEPerson,person,race_source_concept_id,lookup,,,EthnicCategory,,false,LK-a66cafca25d3,26762979,Lookup race source concept.,read
+MD-25841685fdfb,SusAEPerson,person,ethnicity_concept_id,constant,0,,,,false,,,Constant value set to `0`. Unknown concept,read
+MD-6d8e5b9ff907,SusAEProcedureDevice,device_exposure,nhs_number,copy,,NHSNumber,NHSNumber,,false,,04bbcc57,Value copied from `NHSNumber`,read
+MD-effc89100cfe,SusAEProcedureDevice,device_exposure,device_concept_id,concept_resolution,,,,,false,,,Finds related devices for a concept.,read
+MD-0db458a47bc8,SusAEProcedureDevice,device_exposure,device_exposure_start_date,date_or_time,,,PrimaryProcedureDate,,false,,04bbcc57,Converts text to dates.,read
+MD-ac0d7bd93f50,SusAEProcedureDevice,device_exposure,device_exposure_start_datetime,date_or_time,,,PrimaryProcedureDate,,false,,04bbcc57,Converts text to dates.,read
+MD-a203618b4d26,SusAEProcedureDevice,device_exposure,device_exposure_end_date,date_or_time,,,PrimaryProcedureDate,,false,,04bbcc57,Converts text to dates.,read
+MD-2c805d85e67b,SusAEProcedureDevice,device_exposure,device_exposure_end_datetime,date_or_time,,,PrimaryProcedureDate,,false,,04bbcc57,Converts text to dates.,read
+MD-6b5f3c90c0bc,SusAEProcedureDevice,device_exposure,device_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. `EHR administration record`,read
+MD-3c67e7bd0add,SusAEProcedureDevice,device_exposure,device_source_concept_id,lookup,,,PrimaryProcedure,,false,LK-d9cfe9bee90e,04bbcc57,Accident and Emergency Treatment to OMOP Procedure Concept IDs,read
+MD-802987972538,SusAEProcedureDevice,device_exposure,device_source_value,copy,,PrimaryProcedure,PrimaryProcedure,,false,,04bbcc57,Value copied from `PrimaryProcedure`,read
+MD-48d7a083e1dc,SusAEProcedureDevice,device_exposure,HospitalProviderSpellNumber,copy,,AEAttendanceNumber,AEAttendanceNumber,,false,,04bbcc57,Value copied from `AEAttendanceNumber`,read
+MD-9090b224ed95,SusAEProcedureOccurrence,procedure_occurrence,nhs_number,copy,,NHSNumber,NHSNumber,,false,,71f7241c,Value copied from `NHSNumber`,read
+MD-0485e19e6ec0,SusAEProcedureOccurrence,procedure_occurrence,procedure_concept_id,concept_resolution,,,,procedure,false,,,Maps concepts to standard valid concepts in the `procedure` domain.,read
+MD-744eed9fc8e1,SusAEProcedureOccurrence,procedure_occurrence,procedure_date,date_or_time,,,PrimaryProcedureDate,,false,,71f7241c,Converts text to dates.,read
+MD-8b7e7730bbbb,SusAEProcedureOccurrence,procedure_occurrence,procedure_datetime,date_or_time,,,PrimaryProcedureDate,,false,,71f7241c,Converts text to dates.,read
+MD-f053c9a34831,SusAEProcedureOccurrence,procedure_occurrence,procedure_end_date,date_or_time,,,PrimaryProcedureDate,,false,,71f7241c,Converts text to dates.,read
+MD-f569e7425ca5,SusAEProcedureOccurrence,procedure_occurrence,procedure_end_datetime,date_or_time,,,PrimaryProcedureDate,,false,,71f7241c,Converts text to dates.,read
+MD-f7f6647b39af,SusAEProcedureOccurrence,procedure_occurrence,procedure_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. `EHR Administration record`,read
+MD-f01651b1a818,SusAEProcedureOccurrence,procedure_occurrence,procedure_source_value,copy,,PrimaryProcedure,PrimaryProcedure,,false,,71f7241c,Value copied from `PrimaryProcedure`,read
+MD-57eae73e929b,SusAEProcedureOccurrence,procedure_occurrence,procedure_source_concept_id,lookup,,,PrimaryProcedure,,false,LK-74309eb1c13a,71f7241c,Accident and Emergency Treatment to OMOP Procedure Concept IDs,read
+MD-d2b3e3ddd6ea,SusAEProcedureOccurrence,procedure_occurrence,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,71f7241c,Value copied from `GeneratedRecordIdentifier`,read
+MD-e8b8d9cb13f5,SusAESourceOfReferralForAE,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,4d98941a,Value copied from `NHSNumber`,read
+MD-aa0096c8be39,SusAESourceOfReferralForAE,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,4d98941a,Value copied from `GeneratedRecordIdentifier`,read
+MD-6b7d1a3b3b07,SusAESourceOfReferralForAE,observation,observation_concept_id,constant,4258129,,,,false,,,Constant value set to `4258129`. Referral by,read
+MD-0c487c3ba687,SusAESourceOfReferralForAE,observation,observation_date,date_or_time,,,ArrivalDate,,false,,4d98941a,Converts text to dates.,read
+MD-4816edb2ad04,SusAESourceOfReferralForAE,observation,observation_datetime,date_or_time,,,ArrivalDate|ArrivalTime,,false,,4d98941a,Combines a date with a time of day.,read
+MD-d47e84de00e6,SusAESourceOfReferralForAE,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-3de89877f33d,SusAESourceOfReferralForAE,observation,value_as_string,copy,,SourceofReferralForAE,SourceofReferralForAE,,false,,4d98941a,Value copied from `SourceofReferralForAE`,read
+MD-33bf538792ff,SusAEVisitDetail,visit_detail,nhs_number,copy,,NHSNumber,NHSNumber,,false,,4f0463f5,Value copied from `NHSNumber`,read
+MD-196bd6adcbe0,SusAEVisitDetail,visit_detail,HospitalProviderSpellNumber,copy,,AEAttendanceNumber,AEAttendanceNumber,,false,,4f0463f5,Value copied from `AEAttendanceNumber`,read
+MD-3f4f3d28dc96,SusAEVisitDetail,visit_detail,visit_detail_start_date,date_or_time,,,VisitStartDate,,false,,4f0463f5,Converts text to dates.,read
+MD-2549e4e73bf8,SusAEVisitDetail,visit_detail,visit_detail_start_datetime,date_or_time,,,VisitStartDate|VisitStartTime,,false,,4f0463f5,Combines a date with a time of day.,read
+MD-48f8cfdbd1fc,SusAEVisitDetail,visit_detail,visit_detail_end_date,date_or_time,,,VisitEndDate,,false,,4f0463f5,Converts text to dates.,read
+MD-76a7bb0eba82,SusAEVisitDetail,visit_detail,visit_detail_end_datetime,date_or_time,,,VisitEndDate|VisitEndTime,,false,,4f0463f5,Combines a date with a time of day.,read
+MD-a9955e311faf,SusAEVisitDetail,visit_detail,visit_detail_concept_id,constant,9203,,,,false,,,Constant value set to `9203`. `Emergency Room Visit`,read
+MD-383c5512c70d,SusAEVisitDetail,visit_detail,visit_detail_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. `EHR administration record`,read
+MD-a1af223216bc,SusAEVisitDetail,visit_detail,admitted_from_concept_id,lookup,,,SourceofAdmissionCode,,false,LK-3605cb7cf811,4f0463f5,Lookup admission source concept.,read
+MD-c18ee6edd75c,SusAEVisitDetail,visit_detail,admitted_from_source_value,copy,,SourceofAdmissionCode,SourceofAdmissionCode,,false,,4f0463f5,Value copied from `SourceofAdmissionCode`,read
+MD-cf156e19d737,SusAEVisitDetail,visit_detail,discharged_to_source_value,copy,,DischargeDestinationCode,DischargeDestinationCode,,false,,4f0463f5,Value copied from `DischargeDestinationCode`,read
+MD-b27e320e1a77,SusAEVisitDetail,visit_detail,discharged_to_concept_id,lookup,,,DischargeDestinationCode,,false,LK-bbfc1375a64d,4f0463f5,Lookup discharge destination concept for A&E.,read
+MD-3ef456fba91b,SusAEVisitOccurrenceWithSpell,visit_occurrence,NhsNumber,copy,,NHSNumber,NHSNumber,,false,,b3dbd554,Value copied from `NHSNumber`,read
+MD-dd38e7443fca,SusAEVisitOccurrenceWithSpell,visit_occurrence,HospitalProviderSpellNumber,copy,,AEAttendanceNumber,AEAttendanceNumber,,false,,b3dbd554,Value copied from `AEAttendanceNumber`,read
+MD-8251c9495635,SusAEVisitOccurrenceWithSpell,visit_occurrence,visit_start_date,date_or_time,,,VisitStartDate,,false,,b3dbd554,Converts text to dates.,read
+MD-9f2417e34386,SusAEVisitOccurrenceWithSpell,visit_occurrence,visit_start_datetime,date_or_time,,,VisitStartDate|VisitStartTime,,false,,b3dbd554,Combines a date with a time of day.,read
+MD-8752db1e8b1e,SusAEVisitOccurrenceWithSpell,visit_occurrence,visit_end_date,date_or_time,,,VisitEndDate,,false,,b3dbd554,Converts text to dates.,read
+MD-dc88bfd6528c,SusAEVisitOccurrenceWithSpell,visit_occurrence,visit_end_datetime,date_or_time,,,VisitEndDate|VisitEndTime,,false,,b3dbd554,Combines a date with a time of day.,read
+MD-4e5c8bc2b8e4,SusAEVisitOccurrenceWithSpell,visit_occurrence,visit_concept_id,constant,9203,,,,false,,,Constant value set to `9203`. `Emergency Room Visit`,read
+MD-3e081993de2d,SusAEVisitOccurrenceWithSpell,visit_occurrence,visit_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. `EHR administration record`,read
+MD-4f3b5cef71f8,SusAEVisitOccurrenceWithSpell,visit_occurrence,admitted_from_concept_id,lookup,,,SourceofAdmissionCode,,false,LK-3605cb7cf811,b3dbd554,Lookup admission source concept.,read
+MD-0bc2d53f0195,SusAEVisitOccurrenceWithSpell,visit_occurrence,admitted_from_source_value,copy,,SourceofAdmissionCode,SourceofAdmissionCode,,false,,b3dbd554,Value copied from `SourceofAdmissionCode`,read
+MD-ab56e64d3257,SusAEVisitOccurrenceWithSpell,visit_occurrence,discharged_to_concept_id,lookup,,,DischargeDestinationCode,,false,LK-bbfc1375a64d,b3dbd554,Lookup discharge destination concept for A&E.,read
+MD-3043a8bcfa8d,SusAEVisitOccurrenceWithSpell,visit_occurrence,discharged_to_source_value,copy,,DischargeDestinationCode,DischargeDestinationCode,,false,,b3dbd554,Value copied from `DischargeDestinationCode`,read
+MD-47025adf66d6,SusAPCAnaestheticDuringLabourDelivery,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,235c0d75,Value copied from `NHSNumber`,read
+MD-0b62b497efdc,SusAPCAnaestheticDuringLabourDelivery,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,235c0d75,Value copied from `GeneratedRecordIdentifier`,read
+MD-6951982f1db4,SusAPCAnaestheticDuringLabourDelivery,observation,observation_concept_id,constant,4163264,,,,false,,,Constant value set to `4163264`. Type of anesthetic,read
+MD-a50c16593e5e,SusAPCAnaestheticDuringLabourDelivery,observation,observation_date,date_or_time,,,observation_date,,false,,235c0d75,Converts text to dates.,read
+MD-3c8524248f46,SusAPCAnaestheticDuringLabourDelivery,observation,observation_datetime,date_or_time,,,observation_date,,false,,235c0d75,Converts text to dates.,read
+MD-28f07cc48ab3,SusAPCAnaestheticDuringLabourDelivery,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-4ecc8c30c5ac,SusAPCAnaestheticDuringLabourDelivery,observation,value_as_string,copy,,AnaestheticDuringLabourDelivery,AnaestheticDuringLabourDelivery,,false,,235c0d75,Value copied from `AnaestheticDuringLabourDelivery`,read
+MD-8d056cb8f30b,SusAPCAnaestheticDuringLabourDelivery,observation,HospitalProviderSpellNumber,copy,,HospitalProviderSpellNumber,HospitalProviderSpellNumber,,false,,235c0d75,Value copied from `HospitalProviderSpellNumber`,read
+MD-7be514739a2a,SusAPCAnaestheticDuringLabourDelivery,observation,observation_source_concept_id,constant,2000500001,,,,false,,,Constant value set to `2000500001`. ANAESTHETIC GIVEN DURING LABOUR OR DELIVERY CODE,read
+MD-805410c73c9e,SusAPCAnaestheticGivenPostLabourDelivery,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,78f83a57,Value copied from `NHSNumber`,read
+MD-fb964bd39d2b,SusAPCAnaestheticGivenPostLabourDelivery,observation,RecordConnectionIdentifier,copy,,RecordConnectionIdentifier,RecordConnectionIdentifier,,false,,78f83a57,Value copied from `RecordConnectionIdentifier`,read
+MD-c053bf3a0854,SusAPCAnaestheticGivenPostLabourDelivery,observation,observation_concept_id,constant,4163264,,,,false,,,Constant value set to `4163264`. Type of anesthetic,read
+MD-ad0ff38638ed,SusAPCAnaestheticGivenPostLabourDelivery,observation,observation_date,date_or_time,,,observation_date,,false,,78f83a57,Converts text to dates.,read
+MD-09329d824f10,SusAPCAnaestheticGivenPostLabourDelivery,observation,observation_datetime,date_or_time,,,observation_date,,false,,78f83a57,Converts text to dates.,read
+MD-686174d42ebd,SusAPCAnaestheticGivenPostLabourDelivery,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-b5db2f53055f,SusAPCAnaestheticGivenPostLabourDelivery,observation,value_as_string,copy,,AnaestheticGivenPostLabourDelivery,AnaestheticGivenPostLabourDelivery,,false,,78f83a57,Value copied from `AnaestheticGivenPostLabourDelivery`,read
+MD-605db4c469d8,SusAPCAnaestheticGivenPostLabourDelivery,observation,HospitalProviderSpellNumber,copy,,HospitalProviderSpellNumber,HospitalProviderSpellNumber,,false,,78f83a57,Value copied from `HospitalProviderSpellNumber`,read
+MD-8d5fcc295fef,SusAPCAnaestheticGivenPostLabourDelivery,observation,observation_source_concept_id,constant,2000500002,,,,false,,,Constant value set to `2000500002`. ANAESTHETIC GIVEN POST LABOUR OR DELIVERY CODE,read
+MD-cfadeb03921d,SusAPCBirthWeight,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,d9655ae3,Value copied from `NHSNumber`,read
+MD-0cc9806d473b,SusAPCBirthWeight,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,d9655ae3,Value copied from `GeneratedRecordIdentifier`,read
+MD-dd0d563e0516,SusAPCBirthWeight,observation,observation_concept_id,constant,3662222,,,,false,,,Constant value set to `3662222`. Weight of neonate at birth,read
+MD-8a16ca83d801,SusAPCBirthWeight,observation,observation_date,date_or_time,,,observation_date,,false,,d9655ae3,Converts text to dates.,read
+MD-acb5eb1b5b9a,SusAPCBirthWeight,observation,observation_datetime,date_or_time,,,observation_date,,false,,d9655ae3,Converts text to dates.,read
+MD-ca093158e1f8,SusAPCBirthWeight,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-b93f1ed972a2,SusAPCBirthWeight,observation,value_as_string,copy,,BirthWeight,BirthWeight,,false,,d9655ae3,Value copied from `BirthWeight`,read
+MD-35d4e467f43c,SusAPCBirthWeight,observation,HospitalProviderSpellNumber,copy,,HospitalProviderSpellNumber,HospitalProviderSpellNumber,,false,,d9655ae3,Value copied from `HospitalProviderSpellNumber`,read
+MD-ffdab0730854,SusAPCBirthWeight,observation,unit_concept_id,constant,8504,,,,false,,,Constant value set to `8504`. gram,read
+MD-759b8651bdb9,SusAPCCareSite,care_site,care_site_name,copy,,SiteCodeOfTreatmentAtEpisodeStartDate,SiteCodeOfTreatmentAtEpisodeStartDate,,false,,7474d7b2,Value copied from `SiteCodeOfTreatmentAtEpisodeStartDate`,read
+MD-45a2bbe18bd9,SusAPCCareSite,care_site,place_of_service_source_value,copy,,MainSpecialtyCode,MainSpecialtyCode,,false,,7474d7b2,Value copied from `MainSpecialtyCode`,read
+MD-1d0e16f0b6f1,SusAPCCareSite,care_site,place_of_service_concept_id,constant,38004515,,,,false,,,Constant value set to `38004515`. `Inpatient Hospital`,read
+MD-de24661f1ccd,SusAPCCarerSupportIndicator,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,49a70303,Value copied from `NHSNumber`,read
+MD-72c57f6dcf30,SusAPCCarerSupportIndicator,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,49a70303,Value copied from `GeneratedRecordIdentifier`,read
+MD-9b7f84e0596e,SusAPCCarerSupportIndicator,observation,observation_concept_id,constant,4224770,,,,false,,,Constant value set to `4224770`. Social support status,read
+MD-5500ccc3f4b7,SusAPCCarerSupportIndicator,observation,observation_date,date_or_time,,,CDSActivityDate,,false,,49a70303,Converts text to dates.,read
+MD-934b4b9ed502,SusAPCCarerSupportIndicator,observation,observation_datetime,date_or_time,,,CDSActivityDate,,false,,49a70303,Converts text to dates.,read
+MD-1b22048c879c,SusAPCCarerSupportIndicator,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-509a08343515,SusAPCCarerSupportIndicator,observation,value_as_string,copy,,CarerSupportIndicator,CarerSupportIndicator,,false,,49a70303,Value copied from `CarerSupportIndicator`,read
+MD-e20d05051829,SusAPCCarerSupportIndicator,observation,HospitalProviderSpellNumber,copy,,HospitalProviderSpellNumber,HospitalProviderSpellNumber,,false,,49a70303,Value copied from `HospitalProviderSpellNumber`,read
+MD-c09ca0ed274b,SusAPCConditionOccurrence,condition_occurrence,nhs_number,copy,,NHSNumber,NHSNumber,,false,,18ff7d86,Value copied from `NHSNumber`,read
+MD-b90e75e88d48,SusAPCConditionOccurrence,condition_occurrence,condition_source_concept_id,concept_resolution,,,DiagnosisICD,,true,,18ff7d86,"Resolve ICD10 codes to standard or non standard OMOP concepts. If code cannot be mapped, map using the parent code.",read
+MD-6cda8f7b6504,SusAPCConditionOccurrence,condition_occurrence,condition_concept_id,concept_resolution,,,,condition,false,,,Maps concepts to standard valid concepts in the `condition` domain.,read
+MD-0e8e7aada8f1,SusAPCConditionOccurrence,condition_occurrence,condition_start_date,date_or_time,,,CDSActivityDate,,false,,18ff7d86,Converts text to dates.,read
+MD-7893618fd6c8,SusAPCConditionOccurrence,condition_occurrence,condition_start_datetime,date_or_time,,,CDSActivityDate,,false,,18ff7d86,Converts text to dates.,read
+MD-cd9320de76c4,SusAPCConditionOccurrence,condition_occurrence,condition_end_date,date_or_time,,,CDSActivityDate,,false,,18ff7d86,Converts text to dates.,read
+MD-b12606215cad,SusAPCConditionOccurrence,condition_occurrence,condition_end_datetime,date_or_time,,,CDSActivityDate,,false,,18ff7d86,Converts text to dates.,read
+MD-4aba615fa107,SusAPCConditionOccurrence,condition_occurrence,condition_source_value,copy,,DiagnosisICD,DiagnosisICD,,false,,18ff7d86,Value copied from `DiagnosisICD`,read
+MD-156c38cf1977,SusAPCConditionOccurrence,condition_occurrence,condition_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-b4d7a3234003,SusAPCConditionOccurrence,condition_occurrence,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,18ff7d86,Value copied from `GeneratedRecordIdentifier`,read
+MD-a4f67cba1406,SusAPCDeath,death,NhsNumber,copy,,nhs_number,nhs_number,,false,,5d147335,Value copied from `nhs_number`,read
+MD-793a3ca89568,SusAPCDeath,death,death_date,date_or_time,,,death_date,,false,,5d147335,Converts text to dates.,read
+MD-1eb64852e63d,SusAPCDeath,death,death_datetime,date_or_time,,,death_date|death_time,,false,,5d147335,Combines a date with a time of day.,read
+MD-6962d18d805c,SusAPCDeath,death,cause_concept_id,concept_resolution,,,DiagnosisICD,,true,,5d147335,"Resolve ICD10 codes to standard OMOP concepts. If code cannot be mapped, map using the parent code.",read
+MD-b123a08fc35d,SusAPCDeath,death,cause_source_value,copy,,DiagnosisICD,DiagnosisICD,,false,,5d147335,Value copied from `DiagnosisICD`,read
+MD-d9dca80039e7,SusAPCDeviceExposure,device_exposure,nhs_number,copy,,NHSNumber,NHSNumber,,false,,6afe9516,Value copied from `NHSNumber`,read
+MD-e604742d3d35,SusAPCDeviceExposure,device_exposure,device_concept_id,concept_resolution,,,,,false,,,Finds related devices for a concept.,read
+MD-30a17fe1fc19,SusAPCDeviceExposure,device_exposure,device_exposure_start_date,date_or_time,,,PrimaryProcedureDate,,false,,6afe9516,Converts text to dates.,read
+MD-6b2c6715ab77,SusAPCDeviceExposure,device_exposure,device_exposure_start_datetime,date_or_time,,,PrimaryProcedureDate,,false,,6afe9516,Converts text to dates.,read
+MD-4f07bee3f357,SusAPCDeviceExposure,device_exposure,device_exposure_end_date,date_or_time,,,PrimaryProcedureDate,,false,,6afe9516,Converts text to dates.,read
+MD-7435807a8b16,SusAPCDeviceExposure,device_exposure,device_exposure_end_datetime,date_or_time,,,PrimaryProcedureDate,,false,,6afe9516,Converts text to dates.,read
+MD-e012e552272e,SusAPCDeviceExposure,device_exposure,device_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. `EHR administration record`,read
+MD-ec447f446e97,SusAPCDeviceExposure,device_exposure,device_source_concept_id,concept_resolution,,,PrimaryProcedure,,true,,6afe9516,"Resolve OPCS4 codes to OMOP concepts. If code cannot be mapped, map using the parent code.",read
+MD-5bab55d30763,SusAPCDeviceExposure,device_exposure,device_source_value,copy,,PrimaryProcedure,PrimaryProcedure,,false,,6afe9516,Value copied from `PrimaryProcedure`,read
+MD-168cfdf5d0ef,SusAPCDeviceExposure,device_exposure,HospitalProviderSpellNumber,copy,,HospitalProviderSpellNumber,HospitalProviderSpellNumber,,false,,6afe9516,Value copied from `HospitalProviderSpellNumber`,read
+MD-8f651feeb314,SusAPCGestationLengthLabourOnset,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,9d5085b8,Value copied from `NHSNumber`,read
+MD-0c4a27caac3c,SusAPCGestationLengthLabourOnset,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,9d5085b8,Value copied from `GeneratedRecordIdentifier`,read
+MD-47af1bf8db4e,SusAPCGestationLengthLabourOnset,observation,observation_concept_id,constant,40493181,,,,false,,,Constant value set to `40493181`. Length of gestation at time of procedure,read
+MD-1331431dd313,SusAPCGestationLengthLabourOnset,observation,observation_date,date_or_time,,,observation_date,,false,,9d5085b8,Converts text to dates.,read
+MD-f97245e69119,SusAPCGestationLengthLabourOnset,observation,observation_datetime,date_or_time,,,observation_date,,false,,9d5085b8,Converts text to dates.,read
+MD-e53956600cd4,SusAPCGestationLengthLabourOnset,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-4336339509cb,SusAPCGestationLengthLabourOnset,observation,HospitalProviderSpellNumber,copy,,HospitalProviderSpellNumber,HospitalProviderSpellNumber,,false,,9d5085b8,Value copied from `HospitalProviderSpellNumber`,read
+MD-cfd552db6aad,SusAPCGestationLengthLabourOnset,observation,value_as_number,other,,,GestationLengthLabourOnset,,false,,9d5085b8,Converts text to number.,read
+MD-922f4b59796d,SusAPCGestationLengthLabourOnset,observation,unit_concept_id,constant,8511,,,,false,,,Constant value set to `8511`. week,read
+MD-fc434885b100,SusAPCLocation,location,nhs_number,copy,,NHSNumber,NHSNumber,,false,,82e7348f,Value copied from `NHSNumber`,read
+MD-0334c96ba401,SusAPCLocation,location,zip,other,,,Postcode,,false,,82e7348f,"Uppercase the postcode then insert the space in the correct location, if needed.",read
+MD-56650399c28e,SusAPCLocation,location,location_source_value,copy,,Postcode,Postcode,,false,,82e7348f,Value copied from `Postcode`,read
+MD-960d581cdeb2,SusAPCMeasurement,measurement,nhs_number,copy,,NHSNumber,NHSNumber,,false,,18ff7d86,Value copied from `NHSNumber`,read
+MD-8dcc061df909,SusAPCMeasurement,measurement,measurement_date,date_or_time,,,CDSActivityDate,,false,,18ff7d86,Converts text to dates.,read
+MD-1bc4afae0e16,SusAPCMeasurement,measurement,measurement_datetime,date_or_time,,,CDSActivityDate,,false,,18ff7d86,Converts text to dates.,read
+MD-d98dd3742e86,SusAPCMeasurement,measurement,measurement_type_concept_id,constant,32828,,,,false,,,Constant value set to `32828`. EHR episode record,read
+MD-981bac821877,SusAPCMeasurement,measurement,measurement_source_concept_id,concept_resolution,,,DiagnosisICD,,true,,18ff7d86,"Resolve ICD10 codes to standard or non standard OMOP concepts. If code cannot be mapped, map using the parent code.",read
+MD-4ca5c8ceda90,SusAPCMeasurement,measurement,value_source_value,concept_resolution,,,DiagnosisICD,,false,,18ff7d86,Resolve Measurement domain ICD10 codes to `Maps To Value` concepts.,read
+MD-d3b77f251092,SusAPCMeasurement,measurement,measurement_concept_id,concept_resolution,,,,measurement,false,,,Maps concepts to standard valid concepts in the `measurement` domain.,read
+MD-834ab10ea0c9,SusAPCMeasurement,measurement,measurement_source_value,copy,,DiagnosisICD,DiagnosisICD,,false,,18ff7d86,Value copied from `DiagnosisICD`,read
+MD-bca1632f0897,SusAPCMeasurement,measurement,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,18ff7d86,Value copied from `GeneratedRecordIdentifier`,read
+MD-1030a9a28b2a,SusAPCNumberOfBabies,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,584401b9,Value copied from `NHSNumber`,read
+MD-6be3db14b873,SusAPCNumberOfBabies,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,584401b9,Value copied from `GeneratedRecordIdentifier`,read
+MD-b5ac375abbe8,SusAPCNumberOfBabies,observation,observation_concept_id,constant,4209211,,,,false,,,Constant value set to `4209211`. Number of births at term,read
+MD-3f99f6f16bd9,SusAPCNumberOfBabies,observation,observation_date,date_or_time,,,observation_date,,false,,584401b9,Converts text to dates.,read
+MD-4ebeb3796a75,SusAPCNumberOfBabies,observation,observation_datetime,date_or_time,,,observation_date,,false,,584401b9,Converts text to dates.,read
+MD-6aec3cb13392,SusAPCNumberOfBabies,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-517f3a9571e5,SusAPCNumberOfBabies,observation,HospitalProviderSpellNumber,copy,,HospitalProviderSpellNumber,HospitalProviderSpellNumber,,false,,584401b9,Value copied from `HospitalProviderSpellNumber`,read
+MD-bac22bf8d4db,SusAPCNumberOfBabies,observation,value_as_number,other,,,NumberofBabies,,false,,584401b9,Converts text to number.,read
+MD-10361804f501,SusAPCPerson,person,person_source_value,copy,,NHSNumber,NHSNumber,,false,,da1d404a,Value copied from `NHSNumber`,read
+MD-cf452b6ae8a5,SusAPCPerson,person,gender_concept_id,lookup,,,PersonCurrentGenderCode,,false,LK-6fb67742d9be,da1d404a,Lookup gender concept.,read
+MD-95187072cb28,SusAPCPerson,person,year_of_birth,date_or_time,,,DateOfBirth,,false,,da1d404a,Selects the year from a date or null of the date is null.,read
+MD-7b6f1260d736,SusAPCPerson,person,month_of_birth,date_or_time,,,DateOfBirth,,false,,da1d404a,Selects the month of the year or null if the date is null.,read
+MD-9177d3c9da6f,SusAPCPerson,person,day_of_birth,date_or_time,,,DateOfBirth,,false,,da1d404a,Selects the day of the month or null if the date is null.,read
+MD-127717c5b9ae,SusAPCPerson,person,birth_datetime,date_or_time,,,DateOfBirth,,false,,da1d404a,Converts text to dates.,read
+MD-d7e37f71d75b,SusAPCPerson,person,race_concept_id,lookup,,,EthnicCategory,,false,LK-f3e654cfb466,da1d404a,Lookup race concept.,read
+MD-2db24d8f7d96,SusAPCPerson,person,gender_source_value,copy,,PersonCurrentGenderCode,PersonCurrentGenderCode,,false,,da1d404a,Value copied from `PersonCurrentGenderCode`,read
+MD-b5f3b05a04da,SusAPCPerson,person,race_source_value,copy,,EthnicCategory,EthnicCategory,,false,,da1d404a,Value copied from `EthnicCategory`,read
+MD-e5f8c28c04d4,SusAPCPerson,person,race_source_concept_id,lookup,,,EthnicCategory,,false,LK-a66cafca25d3,da1d404a,Lookup race source concept.,read
+MD-cc21a074d65b,SusAPCPerson,person,ethnicity_concept_id,constant,0,,,,false,,,Constant value set to `0`. Unknown concept,read
+MD-91feef569c50,SusAPCProcedureObservations,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,9b9c09c6,Value copied from `NHSNumber`,read
+MD-0422d875df55,SusAPCProcedureObservations,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,9b9c09c6,Value copied from `GeneratedRecordIdentifier`,read
+MD-374d55dd6306,SusAPCProcedureObservations,observation,observation_concept_id,concept_resolution,,,,Observation,false,,,Maps concepts to standard valid concepts in the `Observation` domain.,read
+MD-f338fea14855,SusAPCProcedureObservations,observation,observation_date,date_or_time,,,PrimaryProcedureDate,,false,,9b9c09c6,Converts text to dates.,read
+MD-12f19f37f421,SusAPCProcedureObservations,observation,observation_datetime,date_or_time,,,PrimaryProcedureDate,,false,,9b9c09c6,Converts text to dates.,read
+MD-7273f2101f7c,SusAPCProcedureObservations,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-ea50e6c97825,SusAPCProcedureObservations,observation,observation_source_value,copy,,PrimaryProcedure,PrimaryProcedure,,false,,9b9c09c6,Value copied from `PrimaryProcedure`,read
+MD-b04ce19f3fa7,SusAPCProcedureObservations,observation,observation_source_concept_id,concept_resolution,,,PrimaryProcedure,,true,,9b9c09c6,"Resolve OPCS4 codes to OMOP concepts. If code cannot be mapped, map using the parent code.",read
+MD-137e97680c71,SusAPCProcedureOccurrence,procedure_occurrence,nhs_number,copy,,NHSNumber,NHSNumber,,false,,9b9c09c6,Value copied from `NHSNumber`,read
+MD-cb922562513b,SusAPCProcedureOccurrence,procedure_occurrence,procedure_concept_id,concept_resolution,,,,procedure,false,,,Maps concepts to standard valid concepts in the `procedure` domain.,read
+MD-b13bc5c64489,SusAPCProcedureOccurrence,procedure_occurrence,procedure_date,date_or_time,,,PrimaryProcedureDate,,false,,9b9c09c6,Converts text to dates.,read
+MD-5c7944d150a6,SusAPCProcedureOccurrence,procedure_occurrence,procedure_datetime,date_or_time,,,PrimaryProcedureDate,,false,,9b9c09c6,Converts text to dates.,read
+MD-fc2273347348,SusAPCProcedureOccurrence,procedure_occurrence,procedure_end_date,date_or_time,,,PrimaryProcedureDate,,false,,9b9c09c6,Converts text to dates.,read
+MD-15327f132708,SusAPCProcedureOccurrence,procedure_occurrence,procedure_end_datetime,date_or_time,,,PrimaryProcedureDate,,false,,9b9c09c6,Converts text to dates.,read
+MD-aafb61fa13ff,SusAPCProcedureOccurrence,procedure_occurrence,procedure_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. `EHR Administration record`,read
+MD-21479862e40c,SusAPCProcedureOccurrence,procedure_occurrence,procedure_source_value,copy,,PrimaryProcedure,PrimaryProcedure,,false,,9b9c09c6,Value copied from `PrimaryProcedure`,read
+MD-bec82e093d8a,SusAPCProcedureOccurrence,procedure_occurrence,procedure_source_concept_id,concept_resolution,,,PrimaryProcedure,,true,,9b9c09c6,"Resolve OPCS4 codes to OMOP concepts. If code cannot be mapped, map using the parent code.",read
+MD-2e977586b852,SusAPCProcedureOccurrence,procedure_occurrence,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,9b9c09c6,Value copied from `GeneratedRecordIdentifier`,read
+MD-a031a429a757,SusAPCProvider,provider,provider_source_value,copy,,ConsultantCode,ConsultantCode,,false,,73c30f64,Value copied from `ConsultantCode`,read
+MD-d41189e20a6d,SusAPCProvider,provider,specialty_source_value,copy,,MainSpecialtyCode,MainSpecialtyCode,,false,,73c30f64,Value copied from `MainSpecialtyCode`,read
+MD-76ea2de7e938,SusAPCProvider,provider,specialty_concept_id,lookup,,,MainSpecialtyCode,,false,LK-38b699c3de51,73c30f64,Lookup provider concept.,read
+MD-8d4a7f5b517c,SusAPCReferralReceivedDateForInpatients,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,855459e4,Value copied from `NHSNumber`,read
+MD-e21e4f05de90,SusAPCReferralReceivedDateForInpatients,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,855459e4,Value copied from `GeneratedRecordIdentifier`,read
+MD-33f2eba27e6b,SusAPCReferralReceivedDateForInpatients,observation,observation_concept_id,constant,40760321,,,,false,,,Constant value set to `40760321`. Date of Referral,read
+MD-bdf45262ebc2,SusAPCReferralReceivedDateForInpatients,observation,observation_date,date_or_time,,,StartDateHospitalProviderSpell,,false,,855459e4,Converts text to dates.,read
+MD-e73e361ea850,SusAPCReferralReceivedDateForInpatients,observation,observation_datetime,date_or_time,,,StartDateHospitalProviderSpell|StartTimeHospitalProviderSpell,,false,,855459e4,Combines a date with a time of day.,read
+MD-3c624a5cfebd,SusAPCReferralReceivedDateForInpatients,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-1bf8e28c33f8,SusAPCReferralReceivedDateForInpatients,observation,value_as_string,copy,,ReferralToTreatmentPeriodStartDate,ReferralToTreatmentPeriodStartDate,,false,,855459e4,Value copied from `ReferralToTreatmentPeriodStartDate`,read
+MD-3395e096ee33,SusAPCSourceOfReferralForInpatients,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,e32e6c4b,Value copied from `NHSNumber`,read
+MD-6dcbe03149f1,SusAPCSourceOfReferralForInpatients,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,e32e6c4b,Value copied from `GeneratedRecordIdentifier`,read
+MD-3665e7451bfc,SusAPCSourceOfReferralForInpatients,observation,observation_concept_id,constant,4258129,,,,false,,,Constant value set to `4258129`. Referral by,read
+MD-7365ea92da7b,SusAPCSourceOfReferralForInpatients,observation,observation_date,date_or_time,,,StartDateHospitalProviderSpell,,false,,e32e6c4b,Converts text to dates.,read
+MD-7edd09c2256a,SusAPCSourceOfReferralForInpatients,observation,observation_datetime,date_or_time,,,StartDateHospitalProviderSpell|StartTimeHospitalProviderSpell,,false,,e32e6c4b,Combines a date with a time of day.,read
+MD-8e4dd5f63947,SusAPCSourceOfReferralForInpatients,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-8831ce05f405,SusAPCSourceOfReferralForInpatients,observation,value_as_string,copy,,ReferrerCode,ReferrerCode,,false,,e32e6c4b,Value copied from `ReferrerCode`,read
+MD-107b6e35c1a8,SusAPCSusDiagnosisObservation,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,18ff7d86,Value copied from `NHSNumber`,read
+MD-5666b5bd7a27,SusAPCSusDiagnosisObservation,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,18ff7d86,Value copied from `GeneratedRecordIdentifier`,read
+MD-124bee38e8a4,SusAPCSusDiagnosisObservation,observation,observation_concept_id,concept_resolution,,,,Observation,false,,,Maps concepts to standard valid concepts in the `Observation` domain.,read
+MD-f578509ce117,SusAPCSusDiagnosisObservation,observation,observation_date,date_or_time,,,CDSActivityDate,,false,,18ff7d86,Converts text to dates.,read
+MD-1484705c8d31,SusAPCSusDiagnosisObservation,observation,observation_datetime,date_or_time,,,CDSActivityDate,,false,,18ff7d86,Converts text to dates.,read
+MD-4b68af31a30f,SusAPCSusDiagnosisObservation,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-028335e71221,SusAPCSusDiagnosisObservation,observation,observation_source_value,copy,,DiagnosisICD,DiagnosisICD,,false,,18ff7d86,Value copied from `DiagnosisICD`,read
+MD-ec542bcd6ccb,SusAPCSusDiagnosisObservation,observation,observation_source_concept_id,concept_resolution,,,DiagnosisICD,,true,,18ff7d86,"Resolve ICD10 codes to standard or non standard OMOP concepts. If code cannot be mapped, map using the parent code.",read
+MD-14eb44d7009b,SusAPCTotalPreviousPregnancies,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,b29bd9e0,Value copied from `NHSNumber`,read
+MD-21881b2fda56,SusAPCTotalPreviousPregnancies,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,b29bd9e0,Value copied from `GeneratedRecordIdentifier`,read
+MD-15ca41aec775,SusAPCTotalPreviousPregnancies,observation,observation_concept_id,constant,4078008,,,,false,,,Constant value set to `4078008`. Number of previous pregnancies,read
+MD-47b521b1f9c3,SusAPCTotalPreviousPregnancies,observation,observation_date,date_or_time,,,observation_date,,false,,b29bd9e0,Converts text to dates.,read
+MD-44ce88871374,SusAPCTotalPreviousPregnancies,observation,observation_datetime,date_or_time,,,observation_date,,false,,b29bd9e0,Converts text to dates.,read
+MD-895de175c272,SusAPCTotalPreviousPregnancies,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-b4476f1cb796,SusAPCTotalPreviousPregnancies,observation,value_as_string,copy,,TotalPreviousPregnancies,TotalPreviousPregnancies,,false,,b29bd9e0,Value copied from `TotalPreviousPregnancies`,read
+MD-fd36a2e9b66a,SusAPCTotalPreviousPregnancies,observation,HospitalProviderSpellNumber,copy,,HospitalProviderSpellNumber,HospitalProviderSpellNumber,,false,,b29bd9e0,Value copied from `HospitalProviderSpellNumber`,read
+MD-64ec5f633c96,SusAPCTotalPreviousPregnancies,observation,value_as_number,other,,,TotalPreviousPregnancies,,false,,b29bd9e0,Converts text to number.,read
+MD-74e397f7a533,SusAPCVisitDetail,visit_detail,nhs_number,copy,,NHSNumber,NHSNumber,,false,,fbf49532,Value copied from `NHSNumber`,read
+MD-0ee4857bf4ea,SusAPCVisitDetail,visit_detail,HospitalProviderSpellNumber,copy,,HospitalProviderSpellNumber,HospitalProviderSpellNumber,,false,,fbf49532,Value copied from `HospitalProviderSpellNumber`,read
+MD-31e6ae08a479,SusAPCVisitDetail,visit_detail,visit_detail_start_date,date_or_time,,,VisitStartDate,,false,,fbf49532,Converts text to dates.,read
+MD-49584595166b,SusAPCVisitDetail,visit_detail,visit_detail_start_datetime,date_or_time,,,VisitStartDate|VisitStartTime,,false,,fbf49532,Combines a date with a time of day.,read
+MD-0b468512b3a8,SusAPCVisitDetail,visit_detail,visit_detail_end_date,date_or_time,,,VisitEndDate,,false,,fbf49532,Converts text to dates.,read
+MD-bf67797bbb19,SusAPCVisitDetail,visit_detail,visit_detail_end_datetime,date_or_time,,,VisitEndDate|VisitEndTime,,false,,fbf49532,Combines a date with a time of day.,read
+MD-57759c19e6e0,SusAPCVisitDetail,visit_detail,visit_detail_concept_id,constant,9201,,,,false,,,Constant value set to `9201`. `Inpatient Visit`,read
+MD-d08816f5fb94,SusAPCVisitDetail,visit_detail,visit_detail_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. `EHR administration record`,read
+MD-046b5a5e948b,SusAPCVisitDetail,visit_detail,admitted_from_concept_id,lookup,,,SourceofAdmissionCode,,false,LK-3605cb7cf811,fbf49532,Lookup admission source concept.,read
+MD-c64972d5ec86,SusAPCVisitDetail,visit_detail,admitted_from_source_value,copy,,SourceofAdmissionCode,SourceofAdmissionCode,,false,,fbf49532,Value copied from `SourceofAdmissionCode`,read
+MD-69262702b2f4,SusAPCVisitDetail,visit_detail,discharged_to_source_value,copy,,DischargeDestinationCode,DischargeDestinationCode,,false,,fbf49532,Value copied from `DischargeDestinationCode`,read
+MD-5858faab741c,SusAPCVisitDetail,visit_detail,discharged_to_concept_id,lookup,,,DischargeDestinationCode,,false,LK-414f50da91ff,fbf49532,Lookup discharge destination concept.,read
+MD-994a27ea0d65,SusAPCVisitOccurrenceWithSpell,visit_occurrence,NhsNumber,copy,,NHSNumber,NHSNumber,,false,,59ead1c1,Value copied from `NHSNumber`,read
+MD-4442b52367b8,SusAPCVisitOccurrenceWithSpell,visit_occurrence,HospitalProviderSpellNumber,copy,,HospitalProviderSpellNumber,HospitalProviderSpellNumber,,false,,59ead1c1,Value copied from `HospitalProviderSpellNumber`,read
+MD-0ef3d540d3e8,SusAPCVisitOccurrenceWithSpell,visit_occurrence,visit_start_date,date_or_time,,,VisitStartDate,,false,,59ead1c1,Converts text to dates.,read
+MD-838a0a3d00e8,SusAPCVisitOccurrenceWithSpell,visit_occurrence,visit_start_datetime,date_or_time,,,VisitStartDate|VisitStartTime,,false,,59ead1c1,Combines a date with a time of day.,read
+MD-39b4ea7350a0,SusAPCVisitOccurrenceWithSpell,visit_occurrence,visit_end_date,date_or_time,,,VisitEndDate,,false,,59ead1c1,Converts text to dates.,read
+MD-8cf5fb30f449,SusAPCVisitOccurrenceWithSpell,visit_occurrence,visit_end_datetime,date_or_time,,,VisitEndDate|VisitEndTime,,false,,59ead1c1,Combines a date with a time of day.,read
+MD-15327aafa5da,SusAPCVisitOccurrenceWithSpell,visit_occurrence,visit_concept_id,constant,9201,,,,false,,,Constant value set to `9201`. `Inpatient Visit`,read
+MD-8d734c663035,SusAPCVisitOccurrenceWithSpell,visit_occurrence,visit_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. `EHR administration record`,read
+MD-c6ee898cd96f,SusAPCVisitOccurrenceWithSpell,visit_occurrence,admitted_from_concept_id,lookup,,,SourceofAdmissionCode,,false,LK-3605cb7cf811,59ead1c1,Lookup admission source concept.,read
+MD-b8300f54e31d,SusAPCVisitOccurrenceWithSpell,visit_occurrence,admitted_from_source_value,copy,,SourceofAdmissionCode,SourceofAdmissionCode,,false,,59ead1c1,Value copied from `SourceofAdmissionCode`,read
+MD-c061c1ba860d,SusAPCVisitOccurrenceWithSpell,visit_occurrence,discharged_to_concept_id,lookup,,,DischargeDestinationCode,,false,LK-414f50da91ff,59ead1c1,Lookup discharge destination concept.,read
+MD-65f597e235bb,SusAPCVisitOccurrenceWithSpell,visit_occurrence,discharged_to_source_value,copy,,DischargeDestinationCode,DischargeDestinationCode,,false,,59ead1c1,Value copied from `DischargeDestinationCode`,read
+MD-c8ad367df43d,SusCCMDSDeviceExposure,device_exposure,nhs_number,copy,,NHSNumber,NHSNumber,,false,,27bc1892,Value copied from `NHSNumber`,read
+MD-0e14a4b532e5,SusCCMDSDeviceExposure,device_exposure,device_concept_id,concept_resolution,,,,device,false,,,Maps concepts to standard valid concepts in the `device` domain.,read
+MD-413ef74ec44b,SusCCMDSDeviceExposure,device_exposure,device_exposure_start_date,date_or_time,,,DeviceExposureStartDate,,false,,27bc1892,Converts text to dates.,read
+MD-2941dd30a6a7,SusCCMDSDeviceExposure,device_exposure,device_exposure_start_datetime,date_or_time,,,DeviceExposureStartDate|DeviceExposureStartTime,,false,,27bc1892,Combines a date with a time of day.,read
+MD-87b977979f98,SusCCMDSDeviceExposure,device_exposure,device_exposure_end_date,date_or_time,,,DeviceExposureEndDate,,false,,27bc1892,Converts text to dates.,read
+MD-9657de8e08bd,SusCCMDSDeviceExposure,device_exposure,device_exposure_end_datetime,date_or_time,,,DeviceExposureEndDate|DeviceExposureEndTime,,false,,27bc1892,Combines a date with a time of day.,read
+MD-98c1747e1879,SusCCMDSDeviceExposure,device_exposure,device_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. `EHR administration record`,read
+MD-47d63365d7c9,SusCCMDSDeviceExposure,device_exposure,device_source_concept_id,lookup,,,CriticalCareActivityCode,,false,LK-0214cd8e3e0c,27bc1892,CCMDS Critical Care Activity Code Device Concept IDs,read
+MD-846e69777e31,SusCCMDSDeviceExposure,device_exposure,device_source_value,copy,,CriticalCareActivityCode,CriticalCareActivityCode,,false,,27bc1892,Value copied from `CriticalCareActivityCode`,read
+MD-4d5778005eff,SusCCMDSDeviceExposure,device_exposure,HospitalProviderSpellNumber,copy,,HospitalProviderSpellNumber,HospitalProviderSpellNumber,,false,,27bc1892,Value copied from `HospitalProviderSpellNumber`,read
+MD-30a11ac91bcc,SusCCMDSHighCostDrugs,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,2ba390e2,Value copied from `NHSNumber`,read
+MD-69e7f5bfe0f3,SusCCMDSHighCostDrugs,observation,observation_concept_id,concept_resolution,,,,,false,,,Converts concepts to standard concepts.,read
+MD-6968e24fc8aa,SusCCMDSHighCostDrugs,observation,observation_date,date_or_time,,,ObservationDate,,false,,2ba390e2,Converts text to dates.,read
+MD-b1ae1cb7b53c,SusCCMDSHighCostDrugs,observation,observation_datetime,date_or_time,,,ObservationDate|ObservationDateTime,,false,,2ba390e2,Combines a date with a time of day.,read
+MD-4e5e2193308d,SusCCMDSHighCostDrugs,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-869b147f2a85,SusCCMDSHighCostDrugs,observation,HospitalProviderSpellNumber,copy,,HospitalProviderSpellNumber,HospitalProviderSpellNumber,,false,,2ba390e2,Value copied from `HospitalProviderSpellNumber`,read
+MD-4f7c68cecd1b,SusCCMDSHighCostDrugs,observation,observation_source_value,copy,,ObservationSourceValue,ObservationSourceValue,,false,,2ba390e2,Value copied from `ObservationSourceValue`,read
+MD-19e6509f9863,SusCCMDSHighCostDrugs,observation,observation_source_concept_id,concept_resolution,,,ObservationSourceValue,,true,,2ba390e2,"Resolve OPCS4 codes to OMOP concepts. If code cannot be mapped, map using the parent code.",read
+MD-06a9c36b2263,SusCCMDSMeasurementGestationLength,measurement,nhs_number,copy,,NHSNumber,NHSNumber,,false,,3f7e9552,Value copied from `NHSNumber`,read
+MD-44ac43f67215,SusCCMDSMeasurementGestationLength,measurement,measurement_date,date_or_time,,,MeasurementDate,,false,,3f7e9552,Converts text to dates.,read
+MD-855b56ae20fd,SusCCMDSMeasurementGestationLength,measurement,measurement_datetime,date_or_time,,,MeasurementDate|MeasurementDateTime,,false,,3f7e9552,Combines a date with a time of day.,read
+MD-d87c016dbd1b,SusCCMDSMeasurementGestationLength,measurement,measurement_type_concept_id,constant,32828,,,,false,,,Constant value set to `32828`. EHR episode record,read
+MD-64c1ea86f408,SusCCMDSMeasurementGestationLength,measurement,measurement_concept_id,constant,4260747,,,,false,,,Constant value set to `4260747`. Length of gestation at birth,read
+MD-882b207bed8c,SusCCMDSMeasurementGestationLength,measurement,value_as_number,other,,,ValueAsNumber,,false,,3f7e9552,Converts text to number.,read
+MD-e32b4edfd0ff,SusCCMDSMeasurementGestationLength,measurement,unit_concept_id,constant,8511,,,,false,,,Constant value set to `8511`. Week,read
+MD-aea574888fc7,SusCCMDSMeasurementGestationLength,measurement,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,3f7e9552,Value copied from `GeneratedRecordIdentifier`,read
+MD-87f3478befe3,SusCCMDSMeasurementPersonWeight,measurement,nhs_number,copy,,NHSNumber,NHSNumber,,false,,1f320d12,Value copied from `NHSNumber`,read
+MD-c58006b56f72,SusCCMDSMeasurementPersonWeight,measurement,measurement_date,date_or_time,,,MeasurementDate,,false,,1f320d12,Converts text to dates.,read
+MD-12d1d8af3204,SusCCMDSMeasurementPersonWeight,measurement,measurement_datetime,date_or_time,,,MeasurementDate|MeasurementDateTime,,false,,1f320d12,Combines a date with a time of day.,read
+MD-e72fcdef9dd9,SusCCMDSMeasurementPersonWeight,measurement,measurement_type_concept_id,constant,32828,,,,false,,,Constant value set to `32828`. EHR episode record,read
+MD-6e07fbeae68b,SusCCMDSMeasurementPersonWeight,measurement,value_source_value,copy,,ValueAsNumber,ValueAsNumber,,false,,1f320d12,Value copied from `ValueAsNumber`,read
+MD-966e166f3188,SusCCMDSMeasurementPersonWeight,measurement,measurement_concept_id,constant,4099154,,,,false,,,Constant value set to `4099154`. Body Weight,read
+MD-216d75c1e33a,SusCCMDSMeasurementPersonWeight,measurement,value_as_number,other,,,ValueAsNumber,,false,,1f320d12,Converts text to number.,read
+MD-395e513ab85a,SusCCMDSMeasurementPersonWeight,measurement,unit_concept_id,constant,9529,,,,false,,,Constant value set to `9529`. Kg,read
+MD-68c8bafe8a3b,SusCCMDSMeasurementPersonWeight,measurement,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,1f320d12,Value copied from `GeneratedRecordIdentifier`,read
+MD-e20307b621dd,SusCCMDSProcedureOccurrence,procedure_occurrence,nhs_number,copy,,NHSNumber,NHSNumber,,false,,46095ac2,Value copied from `NHSNumber`,read
+MD-f2a819ef352d,SusCCMDSProcedureOccurrence,procedure_occurrence,procedure_concept_id,concept_resolution,,,,procedure,false,,,Maps concepts to standard valid concepts in the `procedure` domain.,read
+MD-b13952f0bf16,SusCCMDSProcedureOccurrence,procedure_occurrence,procedure_date,date_or_time,,,ProcedureOccurrenceStartDate,,false,,46095ac2,Converts text to dates.,read
+MD-7a01613fe4c2,SusCCMDSProcedureOccurrence,procedure_occurrence,procedure_datetime,date_or_time,,,ProcedureOccurrenceStartDate|ProcedureOccurrenceStartTime,,false,,46095ac2,Combines a date with a time of day.,read
+MD-6098871b218d,SusCCMDSProcedureOccurrence,procedure_occurrence,procedure_end_date,date_or_time,,,ProcedureOccurrenceEndDate,,false,,46095ac2,Converts text to dates.,read
+MD-6808b594df94,SusCCMDSProcedureOccurrence,procedure_occurrence,procedure_end_datetime,date_or_time,,,ProcedureOccurrenceEndDate|ProcedureOccurrenceEndTime,,false,,46095ac2,Combines a date with a time of day.,read
+MD-18fdc641e8eb,SusCCMDSProcedureOccurrence,procedure_occurrence,procedure_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. `EHR Administration record`,read
+MD-99d66525806f,SusCCMDSProcedureOccurrence,procedure_occurrence,procedure_source_value,copy,,ProcedureSourceValue,ProcedureSourceValue,,false,,46095ac2,Value copied from `ProcedureSourceValue`,read
+MD-63440c31939d,SusCCMDSProcedureOccurrence,procedure_occurrence,procedure_source_concept_id,lookup,,,ProcedureSourceValue,,false,LK-865800b21e40,46095ac2,CCMDS Critical Care Activity Code Concept IDs,read
+MD-52b54f6ccf86,SusCCMDSProcedureOccurrence,procedure_occurrence,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,46095ac2,Value copied from `GeneratedRecordIdentifier`,read
+MD-dc101565ea94,SusCCMDSVisitDetail,visit_detail,nhs_number,copy,,NHSNumber,NHSNumber,,false,,ca5f407c,Value copied from `NHSNumber`,read
+MD-7b2560d791f2,SusCCMDSVisitDetail,visit_detail,HospitalProviderSpellNumber,copy,,HospitalProviderSpellNumber,HospitalProviderSpellNumber,,false,,ca5f407c,Value copied from `HospitalProviderSpellNumber`,read
+MD-bc2d3dd52ed6,SusCCMDSVisitDetail,visit_detail,visit_detail_start_date,date_or_time,,,VisitStartDate,,false,,ca5f407c,Converts text to dates.,read
+MD-68dc717a39a4,SusCCMDSVisitDetail,visit_detail,visit_detail_start_datetime,date_or_time,,,VisitStartDate|VisitStartTime,,false,,ca5f407c,Combines a date with a time of day.,read
+MD-ebbca4b1b21e,SusCCMDSVisitDetail,visit_detail,visit_detail_end_date,date_or_time,,,VisitEndDate,,false,,ca5f407c,Converts text to dates.,read
+MD-d4153dd2e44d,SusCCMDSVisitDetail,visit_detail,visit_detail_end_datetime,date_or_time,,,VisitEndDate|VisitEndTime,,false,,ca5f407c,Combines a date with a time of day.,read
+MD-6a13cde20256,SusCCMDSVisitDetail,visit_detail,visit_detail_concept_id,constant,581379,,,,false,,,Constant value set to `581379`. `Inpatient Critical Care Facility`,read
+MD-d448c17fb348,SusCCMDSVisitDetail,visit_detail,visit_detail_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. `EHR administration record`,read
+MD-dabd4f22abb4,SusOPCareSite,care_site,care_site_name,copy,,SiteCodeofTreatment,SiteCodeofTreatment,,false,,42b29799,Value copied from `SiteCodeofTreatment`,read
+MD-3ecb1496d572,SusOPCareSite,care_site,place_of_service_source_value,copy,,MainSpecialtyCode,MainSpecialtyCode,,false,,42b29799,Value copied from `MainSpecialtyCode`,read
+MD-81920e62194f,SusOPCareSite,care_site,place_of_service_concept_id,constant,38004515,,,,false,,,Constant value set to `38004515`. `Inpatient Hospital`,read
+MD-483f597cc118,SusOPCarerSupportIndicator,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,e13361c0,Value copied from `NHSNumber`,read
+MD-f8cffcf04ef1,SusOPCarerSupportIndicator,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,e13361c0,Value copied from `GeneratedRecordIdentifier`,read
+MD-5c1b88d3ead5,SusOPCarerSupportIndicator,observation,observation_concept_id,constant,4224770,,,,false,,,Constant value set to `4224770`. Social support status,read
+MD-ef23a0c6e006,SusOPCarerSupportIndicator,observation,observation_date,date_or_time,,,CDSActivityDate,,false,,e13361c0,Converts text to dates.,read
+MD-836c83358d36,SusOPCarerSupportIndicator,observation,observation_datetime,date_or_time,,,CDSActivityDate,,false,,e13361c0,Converts text to dates.,read
+MD-8abc03076822,SusOPCarerSupportIndicator,observation,observation_type_concept_id,constant,32834,,,,false,,,Constant value set to `32834`. EHR outpatient note,read
+MD-0dbf6a546853,SusOPCarerSupportIndicator,observation,value_as_string,copy,,CarerSupportIndicator,CarerSupportIndicator,,false,,e13361c0,Value copied from `CarerSupportIndicator`,read
+MD-2156c25f9e64,SusOPConditionOccurrence,condition_occurrence,nhs_number,copy,,NHSNumber,NHSNumber,,false,,4c390549,Value copied from `NHSNumber`,read
+MD-8cb95e5f1270,SusOPConditionOccurrence,condition_occurrence,condition_source_concept_id,concept_resolution,,,DiagnosisICD,,true,,4c390549,"Resolve ICD10 codes to standard or non standard OMOP concepts. If code cannot be mapped, map using the parent code.",read
+MD-b875eddccd5e,SusOPConditionOccurrence,condition_occurrence,condition_concept_id,concept_resolution,,,,condition,false,,,Maps concepts to standard valid concepts in the `condition` domain.,read
+MD-4ba333da559c,SusOPConditionOccurrence,condition_occurrence,condition_start_date,date_or_time,,,CDSActivityDate,,false,,4c390549,Converts text to dates.,read
+MD-167791e5093e,SusOPConditionOccurrence,condition_occurrence,condition_start_datetime,date_or_time,,,CDSActivityDate,,false,,4c390549,Converts text to dates.,read
+MD-057a61473c3e,SusOPConditionOccurrence,condition_occurrence,condition_end_date,date_or_time,,,CDSActivityDate,,false,,4c390549,Converts text to dates.,read
+MD-2ef6ede5a1a4,SusOPConditionOccurrence,condition_occurrence,condition_end_datetime,date_or_time,,,CDSActivityDate,,false,,4c390549,Converts text to dates.,read
+MD-edb39f00024d,SusOPConditionOccurrence,condition_occurrence,condition_source_value,copy,,DiagnosisICD,DiagnosisICD,,false,,4c390549,Value copied from `DiagnosisICD`,read
+MD-c629c85b00a3,SusOPConditionOccurrence,condition_occurrence,condition_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-2ef57cfc3734,SusOPConditionOccurrence,condition_occurrence,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,4c390549,Value copied from `GeneratedRecordIdentifier`,read
+MD-39582c068317,SusOPDeath,death,NhsNumber,copy,,nhs_number,nhs_number,,false,,69382299,Value copied from `nhs_number`,read
+MD-e40a9b6b07f1,SusOPDeath,death,death_date,date_or_time,,,death_date,,false,,69382299,Converts text to dates.,read
+MD-4051618c83d5,SusOPDeviceExposure,device_exposure,nhs_number,copy,,NHSNumber,NHSNumber,,false,,f0eff0bf,Value copied from `NHSNumber`,read
+MD-76218284a6c2,SusOPDeviceExposure,device_exposure,device_concept_id,concept_resolution,,,,,false,,,Finds related devices for a concept.,read
+MD-24f20e648076,SusOPDeviceExposure,device_exposure,device_exposure_start_date,date_or_time,,,AppointmentDate,,false,,f0eff0bf,Converts text to dates.,read
+MD-02469585b97b,SusOPDeviceExposure,device_exposure,device_exposure_start_datetime,date_or_time,,,AppointmentDate|AppointmentTime,,false,,f0eff0bf,Combines a date with a time of day.,read
+MD-7c096230842b,SusOPDeviceExposure,device_exposure,device_exposure_end_date,date_or_time,,,AppointmentDate,,false,,f0eff0bf,Converts text to dates.,read
+MD-9273400ef234,SusOPDeviceExposure,device_exposure,device_exposure_end_datetime,date_or_time,,,AppointmentDate|AppointmentTime,,false,,f0eff0bf,Combines a date with a time of day.,read
+MD-9a7a8d92d356,SusOPDeviceExposure,device_exposure,device_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. `EHR administration record`,read
+MD-cc6bbb1c5cbd,SusOPDeviceExposure,device_exposure,device_source_concept_id,concept_resolution,,,PrimaryProcedure,,true,,f0eff0bf,"Resolve OPCS4 codes to OMOP concepts. If code cannot be mapped, map using the parent code.",read
+MD-2f6c2421a5b0,SusOPDeviceExposure,device_exposure,device_source_value,copy,,PrimaryProcedure,PrimaryProcedure,,false,,f0eff0bf,Value copied from `PrimaryProcedure`,read
+MD-d55a7796693e,SusOPDeviceExposure,device_exposure,HospitalProviderSpellNumber,copy,,SUSgeneratedspellID,SUSgeneratedspellID,,false,,f0eff0bf,Value copied from `SUSgeneratedspellID`,read
+MD-2d19795b63bf,SusOPICDDiagnosisObservation,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,e6cf73c4,Value copied from `NHSNumber`,read
+MD-d331208e49ff,SusOPICDDiagnosisObservation,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,e6cf73c4,Value copied from `GeneratedRecordIdentifier`,read
+MD-58abaae2fbfb,SusOPICDDiagnosisObservation,observation,observation_concept_id,concept_resolution,,,,Observation,false,,,Maps concepts to standard valid concepts in the `Observation` domain.,read
+MD-7ba2f767aec1,SusOPICDDiagnosisObservation,observation,observation_date,date_or_time,,,CDSActivityDate,,false,,e6cf73c4,Converts text to dates.,read
+MD-e0afccb1554b,SusOPICDDiagnosisObservation,observation,observation_datetime,date_or_time,,,CDSActivityDate,,false,,e6cf73c4,Converts text to dates.,read
+MD-e8aca979d694,SusOPICDDiagnosisObservation,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-ae4b40a7a89f,SusOPICDDiagnosisObservation,observation,observation_source_value,copy,,DiagnosisICD,DiagnosisICD,,false,,e6cf73c4,Value copied from `DiagnosisICD`,read
+MD-b9eea582799e,SusOPICDDiagnosisObservation,observation,observation_source_concept_id,concept_resolution,,,DiagnosisICD,,true,,e6cf73c4,"Resolve ICD10 codes to standard or non standard OMOP concepts. If code cannot be mapped, map using the parent code.",read
+MD-a58fae2fbcf0,SusOPLocation,location,nhs_number,copy,,NHSNumber,NHSNumber,,false,,fe018c96,Value copied from `NHSNumber`,read
+MD-e7d8dd3c3d41,SusOPLocation,location,zip,other,,,Postcode,,false,,fe018c96,"Uppercase the postcode then insert the space in the correct location, if needed.",read
+MD-a415fd59b93f,SusOPLocation,location,location_source_value,copy,,Postcode,Postcode,,false,,fe018c96,Value copied from `Postcode`,read
+MD-b5c52e5c3aca,SusOPMeasurement,measurement,nhs_number,copy,,NHSNumber,NHSNumber,,false,,e6cf73c4,Value copied from `NHSNumber`,read
+MD-8e90a2dd33ea,SusOPMeasurement,measurement,measurement_date,date_or_time,,,CDSActivityDate,,false,,e6cf73c4,Converts text to dates.,read
+MD-7dc96e310d04,SusOPMeasurement,measurement,measurement_datetime,date_or_time,,,CDSActivityDate,,false,,e6cf73c4,Converts text to dates.,read
+MD-5d249086b1fa,SusOPMeasurement,measurement,measurement_type_concept_id,constant,32828,,,,false,,,Constant value set to `32828`. EHR episode record,read
+MD-96a9c9d3f93d,SusOPMeasurement,measurement,measurement_source_concept_id,concept_resolution,,,DiagnosisICD,,true,,e6cf73c4,"Resolve ICD10 codes to standard or non standard OMOP concepts. If code cannot be mapped, map using the parent code.",read
+MD-1c52d8f98471,SusOPMeasurement,measurement,value_source_value,concept_resolution,,,DiagnosisICD,,false,,e6cf73c4,Resolve Measurement domain ICD10 codes to `Maps To Value` concepts.,read
+MD-fa4a24c9317a,SusOPMeasurement,measurement,measurement_concept_id,concept_resolution,,,,measurement,false,,,Maps concepts to standard valid concepts in the `measurement` domain.,read
+MD-cc38ea620c31,SusOPMeasurement,measurement,measurement_source_value,copy,,DiagnosisICD,DiagnosisICD,,false,,e6cf73c4,Value copied from `DiagnosisICD`,read
+MD-76042bd135ca,SusOPPerson,person,person_source_value,copy,,NHSNumber,NHSNumber,,false,,2ffd6cfe,Value copied from `NHSNumber`,read
+MD-4217b224af98,SusOPPerson,person,gender_concept_id,lookup,,,PersonCurrentGenderCode,,false,LK-6fb67742d9be,2ffd6cfe,Lookup gender concept.,read
+MD-39b9cd47251a,SusOPPerson,person,year_of_birth,date_or_time,,,DateOfBirth,,false,,2ffd6cfe,Selects the year from a date or null of the date is null.,read
+MD-9a71cedd11e7,SusOPPerson,person,month_of_birth,date_or_time,,,DateOfBirth,,false,,2ffd6cfe,Selects the month of the year or null if the date is null.,read
+MD-b44152c9e446,SusOPPerson,person,day_of_birth,date_or_time,,,DateOfBirth,,false,,2ffd6cfe,Selects the day of the month or null if the date is null.,read
+MD-1f0ebd94f032,SusOPPerson,person,birth_datetime,date_or_time,,,DateOfBirth,,false,,2ffd6cfe,Converts text to dates.,read
+MD-b085395e4c44,SusOPPerson,person,race_concept_id,lookup,,,EthnicCategory,,false,LK-f3e654cfb466,2ffd6cfe,Lookup race concept.,read
+MD-44009a637d74,SusOPPerson,person,gender_source_value,copy,,PersonCurrentGenderCode,PersonCurrentGenderCode,,false,,2ffd6cfe,Value copied from `PersonCurrentGenderCode`,read
+MD-65e8e5b0145f,SusOPPerson,person,race_source_value,copy,,EthnicCategory,EthnicCategory,,false,,2ffd6cfe,Value copied from `EthnicCategory`,read
+MD-361e2fab53e0,SusOPPerson,person,race_source_concept_id,lookup,,,EthnicCategory,,false,LK-a66cafca25d3,2ffd6cfe,Lookup race source concept.,read
+MD-fc75eb55109b,SusOPPerson,person,ethnicity_concept_id,constant,0,,,,false,,,Constant value set to `0`. Unknown concept,read
+MD-17a0b662710b,SusOPProcedureObservation,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,2a8130e3,Value copied from `NHSNumber`,read
+MD-ffd7150b0bbe,SusOPProcedureObservation,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,2a8130e3,Value copied from `GeneratedRecordIdentifier`,read
+MD-395f83aa289b,SusOPProcedureObservation,observation,observation_concept_id,concept_resolution,,,,Observation,false,,,Maps concepts to standard valid concepts in the `Observation` domain.,read
+MD-67cdba44be23,SusOPProcedureObservation,observation,observation_date,date_or_time,,,AppointmentDate,,false,,2a8130e3,Converts text to dates.,read
+MD-f4d0984dd194,SusOPProcedureObservation,observation,observation_datetime,date_or_time,,,AppointmentDate,,false,,2a8130e3,Converts text to dates.,read
+MD-1cfbf8861990,SusOPProcedureObservation,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-bfeaf2b36362,SusOPProcedureObservation,observation,observation_source_value,copy,,PrimaryProcedure,PrimaryProcedure,,false,,2a8130e3,Value copied from `PrimaryProcedure`,read
+MD-ca8c166e5c0d,SusOPProcedureObservation,observation,observation_source_concept_id,concept_resolution,,,PrimaryProcedure,,true,,2a8130e3,"Resolve OPCS4 codes to OMOP concepts. If code cannot be mapped, map using the parent code.",read
+MD-50e38747bcf4,SusOPProcedureOccurrence,procedure_occurrence,nhs_number,copy,,NHSNumber,NHSNumber,,false,,2a8130e3,Value copied from `NHSNumber`,read
+MD-2a45c1737029,SusOPProcedureOccurrence,procedure_occurrence,procedure_concept_id,concept_resolution,,,,procedure,false,,,Maps concepts to standard valid concepts in the `procedure` domain.,read
+MD-838568a2ce35,SusOPProcedureOccurrence,procedure_occurrence,procedure_date,date_or_time,,,AppointmentDate,,false,,2a8130e3,Converts text to dates.,read
+MD-cbbcb9d9913a,SusOPProcedureOccurrence,procedure_occurrence,procedure_datetime,date_or_time,,,AppointmentDate|AppointmentTime,,false,,2a8130e3,Combines a date with a time of day.,read
+MD-ce9c5dc940e7,SusOPProcedureOccurrence,procedure_occurrence,procedure_end_date,date_or_time,,,AppointmentDate,,false,,2a8130e3,Converts text to dates.,read
+MD-bdaa50c17f0d,SusOPProcedureOccurrence,procedure_occurrence,procedure_end_datetime,date_or_time,,,AppointmentDate|AppointmentTime,,false,,2a8130e3,Combines a date with a time of day.,read
+MD-607e8af2e6c1,SusOPProcedureOccurrence,procedure_occurrence,procedure_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. `EHR Administration record`,read
+MD-201b847092b3,SusOPProcedureOccurrence,procedure_occurrence,procedure_source_value,copy,,PrimaryProcedure,PrimaryProcedure,,false,,2a8130e3,Value copied from `PrimaryProcedure`,read
+MD-cbc9fe09c9a8,SusOPProcedureOccurrence,procedure_occurrence,procedure_source_concept_id,concept_resolution,,,PrimaryProcedure,,true,,2a8130e3,"Resolve OPCS4 codes to OMOP concepts. If code cannot be mapped, map using the parent code.",read
+MD-d1a5f85f9f1b,SusOPProcedureOccurrence,procedure_occurrence,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,2a8130e3,Value copied from `GeneratedRecordIdentifier`,read
+MD-28179242c34f,SusOPProvider,provider,provider_source_value,copy,,ConsultantCode,ConsultantCode,,false,,31731a75,Value copied from `ConsultantCode`,read
+MD-5177dd071ed5,SusOPProvider,provider,specialty_source_value,copy,,MainSpecialtyCode,MainSpecialtyCode,,false,,31731a75,Value copied from `MainSpecialtyCode`,read
+MD-013aac4e4ca2,SusOPProvider,provider,specialty_concept_id,lookup,,,MainSpecialtyCode,,false,LK-38b699c3de51,31731a75,Lookup provider concept.,read
+MD-66230b509ea6,SusOPReferralReceivedDateForOutpatients,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,303bbe53,Value copied from `NHSNumber`,read
+MD-26f29883f53f,SusOPReferralReceivedDateForOutpatients,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,303bbe53,Value copied from `GeneratedRecordIdentifier`,read
+MD-78f973edec8a,SusOPReferralReceivedDateForOutpatients,observation,observation_concept_id,constant,40760321,,,,false,,,Constant value set to `40760321`. Date of Referral,read
+MD-f81bbceb670c,SusOPReferralReceivedDateForOutpatients,observation,observation_date,date_or_time,,,AppointmentDate,,false,,303bbe53,Converts text to dates.,read
+MD-3af5edc2017c,SusOPReferralReceivedDateForOutpatients,observation,observation_datetime,date_or_time,,,AppointmentDate|AppointmentTime,,false,,303bbe53,Combines a date with a time of day.,read
+MD-c618fa9b7294,SusOPReferralReceivedDateForOutpatients,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-d3a3aff98d50,SusOPReferralReceivedDateForOutpatients,observation,value_as_string,copy,,ReferralRequestReceivedDate,ReferralRequestReceivedDate,,false,,303bbe53,Value copied from `ReferralRequestReceivedDate`,read
+MD-fd8ad22df52d,SusOPSourceOfReferralForOutpatients,observation,nhs_number,copy,,NHSNumber,NHSNumber,,false,,93aa3c20,Value copied from `NHSNumber`,read
+MD-6c48adeb86c3,SusOPSourceOfReferralForOutpatients,observation,RecordConnectionIdentifier,copy,,GeneratedRecordIdentifier,GeneratedRecordIdentifier,,false,,93aa3c20,Value copied from `GeneratedRecordIdentifier`,read
+MD-5a908b43a1a3,SusOPSourceOfReferralForOutpatients,observation,observation_concept_id,constant,4258129,,,,false,,,Constant value set to `4258129`. Referral by,read
+MD-7dcd03b587c6,SusOPSourceOfReferralForOutpatients,observation,observation_date,date_or_time,,,AppointmentDate,,false,,93aa3c20,Converts text to dates.,read
+MD-440c37de288c,SusOPSourceOfReferralForOutpatients,observation,observation_datetime,date_or_time,,,AppointmentDate|AppointmentTime,,false,,93aa3c20,Combines a date with a time of day.,read
+MD-85d7096a08ca,SusOPSourceOfReferralForOutpatients,observation,observation_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. EHR administration record,read
+MD-64205e23334a,SusOPSourceOfReferralForOutpatients,observation,value_as_string,copy,,ReferrerCode,ReferrerCode,,false,,93aa3c20,Value copied from `ReferrerCode`,read
+MD-a9d169b5e653,SusOPVisitDetail,visit_detail,nhs_number,copy,,NHSNumber,NHSNumber,,false,,600af987,Value copied from `NHSNumber`,read
+MD-481030215c4c,SusOPVisitDetail,visit_detail,HospitalProviderSpellNumber,copy,,SUSgeneratedspellID,SUSgeneratedspellID,,false,,600af987,Value copied from `SUSgeneratedspellID`,read
+MD-3c88cc7fd6de,SusOPVisitDetail,visit_detail,visit_detail_start_date,date_or_time,,,VisitStartDate,,false,,600af987,Converts text to dates.,read
+MD-c4305fe111df,SusOPVisitDetail,visit_detail,visit_detail_start_datetime,date_or_time,,,VisitStartDate|VisitStartTime,,false,,600af987,Combines a date with a time of day.,read
+MD-61dd76791b80,SusOPVisitDetail,visit_detail,visit_detail_end_date,date_or_time,,,VisitEndDate,,false,,600af987,Converts text to dates.,read
+MD-89505fcddd30,SusOPVisitDetail,visit_detail,visit_detail_end_datetime,date_or_time,,,VisitEndDate|VisitEndTime,,false,,600af987,Combines a date with a time of day.,read
+MD-c1e42b0d14b3,SusOPVisitDetail,visit_detail,visit_detail_concept_id,constant,9202,,,,false,,,Constant value set to `9202`. `Outpatient Visit`,read
+MD-d9d6b771186d,SusOPVisitDetail,visit_detail,visit_detail_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. `EHR administration record`,read
+MD-de55a55bd336,SusOPVisitOccurrenceWithSpell,visit_occurrence,NhsNumber,copy,,NHSNumber,NHSNumber,,false,,600af987,Value copied from `NHSNumber`,read
+MD-1207198cc494,SusOPVisitOccurrenceWithSpell,visit_occurrence,HospitalProviderSpellNumber,copy,,SUSgeneratedspellID,SUSgeneratedspellID,,false,,600af987,Value copied from `SUSgeneratedspellID`,read
+MD-45e2dd98516c,SusOPVisitOccurrenceWithSpell,visit_occurrence,visit_start_date,date_or_time,,,VisitStartDate,,false,,600af987,Converts text to dates.,read
+MD-16a8b1d0f205,SusOPVisitOccurrenceWithSpell,visit_occurrence,visit_start_datetime,date_or_time,,,VisitStartDate|VisitStartTime,,false,,600af987,Combines a date with a time of day.,read
+MD-1c77e1297656,SusOPVisitOccurrenceWithSpell,visit_occurrence,visit_end_date,date_or_time,,,VisitEndDate,,false,,600af987,Converts text to dates.,read
+MD-5be640aee647,SusOPVisitOccurrenceWithSpell,visit_occurrence,visit_end_datetime,date_or_time,,,VisitEndDate|VisitEndTime,,false,,600af987,Combines a date with a time of day.,read
+MD-126c95e05e97,SusOPVisitOccurrenceWithSpell,visit_occurrence,visit_concept_id,constant,9202,,,,false,,,Constant value set to `9202`. `Outpatient Visit`,read
+MD-e20f235fd7fb,SusOPVisitOccurrenceWithSpell,visit_occurrence,visit_type_concept_id,constant,32818,,,,false,,,Constant value set to `32818`. `EHR administration record`,read

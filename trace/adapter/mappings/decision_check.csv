@@ -1,0 +1,448 @@
+﻿decision_id,run_id,result,scope,scope_constants,rows_in_scope,rows_filled,rows_matched,detail,evidence
+MD-c9ff238bcfee,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-a66642ae67b1,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-00dd5086cec9,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-845675abb05c,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-f328e33769a5,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-b1705ed28247,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-0b86a35873b3,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-328d0bc9f6b7,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-5e69c0526460,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-e48be268307d,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-47ddee49a727,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-f6c4c0759eae,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-cd3d50d19f0f,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-400b807911b0,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-176e2477bcb9,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-1cd6ff486c34,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-731c7191e524,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-6e32d93eb80c,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-c0c67c64afc8,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-94790f512a6c,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-305f796b13b0,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-b30a71186bb6,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-e2a7260ea85a,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-da896279a193,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-7919510ce265,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-28c2655c54b5,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-25841685fdfb,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-0db458a47bc8,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-ac0d7bd93f50,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-a203618b4d26,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-2c805d85e67b,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-6b5f3c90c0bc,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-802987972538,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-48d7a083e1dc,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-744eed9fc8e1,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-8b7e7730bbbb,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-f053c9a34831,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-f569e7425ca5,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-f7f6647b39af,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-f01651b1a818,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-d2b3e3ddd6ea,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-aa0096c8be39,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-6b7d1a3b3b07,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-0c487c3ba687,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-d47e84de00e6,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-3de89877f33d,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-196bd6adcbe0,run1_post_finalise,confirmed,data_source,0,7,7,7,7 of 7 filled values in 7 rows match the documented rule,tested
+MD-a9955e311faf,run1_post_finalise,confirmed,data_source,0,7,7,7,7 of 7 filled values in 7 rows match the documented rule,tested
+MD-383c5512c70d,run1_post_finalise,confirmed,data_source,0,7,7,7,7 of 7 filled values in 7 rows match the documented rule,tested
+MD-c18ee6edd75c,run1_post_finalise,no_output_rows,data_source,0,7,0,0,0 of 0 filled values in 7 rows match the documented rule,tested
+MD-cf156e19d737,run1_post_finalise,confirmed,data_source,0,7,7,7,7 of 7 filled values in 7 rows match the documented rule,tested
+MD-dd38e7443fca,run1_post_finalise,confirmed,data_source,0,7,7,7,7 of 7 filled values in 7 rows match the documented rule,tested
+MD-4e5c8bc2b8e4,run1_post_finalise,confirmed,data_source,0,7,7,7,7 of 7 filled values in 7 rows match the documented rule,tested
+MD-3e081993de2d,run1_post_finalise,confirmed,data_source,0,7,7,7,7 of 7 filled values in 7 rows match the documented rule,tested
+MD-0bc2d53f0195,run1_post_finalise,no_output_rows,data_source,0,7,0,0,0 of 0 filled values in 7 rows match the documented rule,tested
+MD-3043a8bcfa8d,run1_post_finalise,confirmed,data_source,0,7,7,7,7 of 7 filled values in 7 rows match the documented rule,tested
+MD-0b62b497efdc,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-6951982f1db4,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-28f07cc48ab3,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-8d056cb8f30b,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-7be514739a2a,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-c053bf3a0854,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-686174d42ebd,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-605db4c469d8,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-8d5fcc295fef,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-0cc9806d473b,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-dd0d563e0516,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-ca093158e1f8,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-b93f1ed972a2,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-35d4e467f43c,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-ffdab0730854,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-72c57f6dcf30,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-9b7f84e0596e,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-5500ccc3f4b7,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-934b4b9ed502,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-1b22048c879c,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-509a08343515,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-e20d05051829,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-0e8e7aada8f1,run1_post_finalise,confirmed,data_source,0,25,25,25,25 of 25 filled values in 25 rows match the documented rule,tested
+MD-7893618fd6c8,run1_post_finalise,confirmed,data_source,0,25,25,25,25 of 25 filled values in 25 rows match the documented rule,tested
+MD-cd9320de76c4,run1_post_finalise,confirmed,data_source,0,25,25,25,25 of 25 filled values in 25 rows match the documented rule,tested
+MD-b12606215cad,run1_post_finalise,confirmed,data_source,0,25,25,25,25 of 25 filled values in 25 rows match the documented rule,tested
+MD-4aba615fa107,run1_post_finalise,confirmed,data_source,0,25,25,25,25 of 25 filled values in 25 rows match the documented rule,tested
+MD-156c38cf1977,run1_post_finalise,confirmed,data_source,0,25,25,25,25 of 25 filled values in 25 rows match the documented rule,tested
+MD-b4d7a3234003,run1_post_finalise,confirmed,data_source,0,25,25,25,25 of 25 filled values in 25 rows match the documented rule,tested
+MD-793a3ca89568,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-b123a08fc35d,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-30a17fe1fc19,run1_post_finalise,confirmed,data_source,0,2,2,2,2 of 2 filled values in 2 rows match the documented rule,tested
+MD-6b2c6715ab77,run1_post_finalise,confirmed,data_source,0,2,2,2,2 of 2 filled values in 2 rows match the documented rule,tested
+MD-4f07bee3f357,run1_post_finalise,confirmed,data_source,0,2,2,2,2 of 2 filled values in 2 rows match the documented rule,tested
+MD-7435807a8b16,run1_post_finalise,confirmed,data_source,0,2,2,2,2 of 2 filled values in 2 rows match the documented rule,tested
+MD-e012e552272e,run1_post_finalise,confirmed,data_source,0,2,2,2,2 of 2 filled values in 2 rows match the documented rule,tested
+MD-5bab55d30763,run1_post_finalise,confirmed,data_source,0,2,2,2,2 of 2 filled values in 2 rows match the documented rule,tested
+MD-168cfdf5d0ef,run1_post_finalise,confirmed,data_source,0,2,2,2,2 of 2 filled values in 2 rows match the documented rule,tested
+MD-0c4a27caac3c,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-47af1bf8db4e,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-e53956600cd4,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-4336339509cb,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-922f4b59796d,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-8dcc061df909,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-1bc4afae0e16,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-d98dd3742e86,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-834ab10ea0c9,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-bca1632f0897,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-6be3db14b873,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-b5ac375abbe8,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-6aec3cb13392,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-517f3a9571e5,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-10361804f501,run1_post_finalise,confirmed,data_source,0,19,19,19,19 of 19 filled values in 19 rows match the documented rule,tested
+MD-95187072cb28,run1_post_finalise,confirmed,data_source,0,19,19,19,19 of 19 filled values in 19 rows match the documented rule,tested
+MD-7b6f1260d736,run1_post_finalise,confirmed,data_source,0,19,19,19,19 of 19 filled values in 19 rows match the documented rule,tested
+MD-9177d3c9da6f,run1_post_finalise,confirmed,data_source,0,19,19,19,19 of 19 filled values in 19 rows match the documented rule,tested
+MD-127717c5b9ae,run1_post_finalise,confirmed,data_source,0,19,19,19,19 of 19 filled values in 19 rows match the documented rule,tested
+MD-2db24d8f7d96,run1_post_finalise,confirmed,data_source,0,19,19,19,19 of 19 filled values in 19 rows match the documented rule,tested
+MD-b5f3b05a04da,run1_post_finalise,confirmed,data_source,0,19,19,19,19 of 19 filled values in 19 rows match the documented rule,tested
+MD-cc21a074d65b,run1_post_finalise,confirmed,data_source,0,19,19,19,19 of 19 filled values in 19 rows match the documented rule,tested
+MD-0422d875df55,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-f338fea14855,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-12f19f37f421,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-7273f2101f7c,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-ea50e6c97825,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-b13bc5c64489,run1_post_finalise,confirmed,data_source,0,14,14,14,14 of 14 filled values in 14 rows match the documented rule,tested
+MD-5c7944d150a6,run1_post_finalise,confirmed,data_source,0,14,14,14,14 of 14 filled values in 14 rows match the documented rule,tested
+MD-fc2273347348,run1_post_finalise,confirmed,data_source,0,14,14,14,14 of 14 filled values in 14 rows match the documented rule,tested
+MD-15327f132708,run1_post_finalise,confirmed,data_source,0,14,14,14,14 of 14 filled values in 14 rows match the documented rule,tested
+MD-aafb61fa13ff,run1_post_finalise,confirmed,data_source,0,14,14,14,14 of 14 filled values in 14 rows match the documented rule,tested
+MD-21479862e40c,run1_post_finalise,confirmed,data_source,0,14,14,14,14 of 14 filled values in 14 rows match the documented rule,tested
+MD-2e977586b852,run1_post_finalise,confirmed,data_source,0,14,14,14,14 of 14 filled values in 14 rows match the documented rule,tested
+MD-e21e4f05de90,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-33f2eba27e6b,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-bdf45262ebc2,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-3c624a5cfebd,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-1bf8e28c33f8,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-6dcbe03149f1,run1_post_finalise,confirmed,data_source,0,20,20,20,20 of 20 filled values in 20 rows match the documented rule,tested
+MD-3665e7451bfc,run1_post_finalise,confirmed,data_source,0,20,20,20,20 of 20 filled values in 20 rows match the documented rule,tested
+MD-7365ea92da7b,run1_post_finalise,confirmed,data_source,0,20,20,20,20 of 20 filled values in 20 rows match the documented rule,tested
+MD-8e4dd5f63947,run1_post_finalise,confirmed,data_source,0,20,20,20,20 of 20 filled values in 20 rows match the documented rule,tested
+MD-8831ce05f405,run1_post_finalise,no_output_rows,data_source,0,20,0,0,0 of 0 filled values in 20 rows match the documented rule,tested
+MD-5666b5bd7a27,run1_post_finalise,confirmed,data_source,0,2,2,2,2 of 2 filled values in 2 rows match the documented rule,tested
+MD-f578509ce117,run1_post_finalise,confirmed,data_source,0,2,2,2,2 of 2 filled values in 2 rows match the documented rule,tested
+MD-1484705c8d31,run1_post_finalise,confirmed,data_source,0,2,2,2,2 of 2 filled values in 2 rows match the documented rule,tested
+MD-4b68af31a30f,run1_post_finalise,confirmed,data_source,0,2,2,2,2 of 2 filled values in 2 rows match the documented rule,tested
+MD-028335e71221,run1_post_finalise,confirmed,data_source,0,2,2,2,2 of 2 filled values in 2 rows match the documented rule,tested
+MD-21881b2fda56,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-15ca41aec775,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-47b521b1f9c3,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-44ce88871374,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-895de175c272,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-fd36a2e9b66a,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-0ee4857bf4ea,run1_post_finalise,confirmed,data_source,0,20,20,20,20 of 20 filled values in 20 rows match the documented rule,tested
+MD-57759c19e6e0,run1_post_finalise,confirmed,data_source,0,20,20,20,20 of 20 filled values in 20 rows match the documented rule,tested
+MD-d08816f5fb94,run1_post_finalise,confirmed,data_source,0,20,20,20,20 of 20 filled values in 20 rows match the documented rule,tested
+MD-c64972d5ec86,run1_post_finalise,no_output_rows,data_source,0,20,0,0,0 of 0 filled values in 20 rows match the documented rule,tested
+MD-69262702b2f4,run1_post_finalise,no_output_rows,data_source,0,20,0,0,0 of 0 filled values in 20 rows match the documented rule,tested
+MD-4442b52367b8,run1_post_finalise,confirmed,data_source,0,20,20,20,20 of 20 filled values in 20 rows match the documented rule,tested
+MD-15327aafa5da,run1_post_finalise,confirmed,data_source,0,20,20,20,20 of 20 filled values in 20 rows match the documented rule,tested
+MD-8d734c663035,run1_post_finalise,confirmed,data_source,0,20,20,20,20 of 20 filled values in 20 rows match the documented rule,tested
+MD-b8300f54e31d,run1_post_finalise,no_output_rows,data_source,0,20,0,0,0 of 0 filled values in 20 rows match the documented rule,tested
+MD-65f597e235bb,run1_post_finalise,no_output_rows,data_source,0,20,0,0,0 of 0 filled values in 20 rows match the documented rule,tested
+MD-413ef74ec44b,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-98c1747e1879,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-846e69777e31,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-4d5778005eff,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-6968e24fc8aa,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-4e5e2193308d,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-869b147f2a85,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-4f7c68cecd1b,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-44ac43f67215,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-d87c016dbd1b,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-64c1ea86f408,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-e32b4edfd0ff,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-aea574888fc7,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-c58006b56f72,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-e72fcdef9dd9,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-6e07fbeae68b,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-966e166f3188,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-395e513ab85a,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-68c8bafe8a3b,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-b13952f0bf16,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-18fdc641e8eb,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-99d66525806f,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-52b54f6ccf86,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-7b2560d791f2,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-bc2d3dd52ed6,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-6a13cde20256,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-d448c17fb348,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-f8cffcf04ef1,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-5c1b88d3ead5,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-ef23a0c6e006,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-836c83358d36,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-8abc03076822,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-0dbf6a546853,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-4ba333da559c,run1_post_finalise,confirmed,data_source,0,14,14,14,14 of 14 filled values in 14 rows match the documented rule,tested
+MD-167791e5093e,run1_post_finalise,confirmed,data_source,0,14,14,14,14 of 14 filled values in 14 rows match the documented rule,tested
+MD-057a61473c3e,run1_post_finalise,confirmed,data_source,0,14,14,14,14 of 14 filled values in 14 rows match the documented rule,tested
+MD-2ef6ede5a1a4,run1_post_finalise,confirmed,data_source,0,14,14,14,14 of 14 filled values in 14 rows match the documented rule,tested
+MD-edb39f00024d,run1_post_finalise,confirmed,data_source,0,14,14,14,14 of 14 filled values in 14 rows match the documented rule,tested
+MD-c629c85b00a3,run1_post_finalise,confirmed,data_source,0,14,14,14,14 of 14 filled values in 14 rows match the documented rule,tested
+MD-2ef57cfc3734,run1_post_finalise,confirmed,data_source,0,14,14,14,14 of 14 filled values in 14 rows match the documented rule,tested
+MD-24f20e648076,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-7c096230842b,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-9a7a8d92d356,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-2f6c2421a5b0,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-d55a7796693e,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-d331208e49ff,run1_post_finalise,confirmed,data_source,0,3,3,3,3 of 3 filled values in 3 rows match the documented rule,tested
+MD-7ba2f767aec1,run1_post_finalise,confirmed,data_source,0,3,3,3,3 of 3 filled values in 3 rows match the documented rule,tested
+MD-e0afccb1554b,run1_post_finalise,confirmed,data_source,0,3,3,3,3 of 3 filled values in 3 rows match the documented rule,tested
+MD-e8aca979d694,run1_post_finalise,confirmed,data_source,0,3,3,3,3 of 3 filled values in 3 rows match the documented rule,tested
+MD-ae4b40a7a89f,run1_post_finalise,confirmed,data_source,0,3,3,3,3 of 3 filled values in 3 rows match the documented rule,tested
+MD-8e90a2dd33ea,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-7dc96e310d04,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-5d249086b1fa,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-cc38ea620c31,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-76042bd135ca,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-39b9cd47251a,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-9a71cedd11e7,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-b44152c9e446,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-1f0ebd94f032,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-44009a637d74,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-65e8e5b0145f,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-fc75eb55109b,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-ffd7150b0bbe,run1_post_finalise,confirmed,data_source,0,1,1,1,1 of 1 filled values in 1 rows match the documented rule,tested
+MD-67cdba44be23,run1_post_finalise,confirmed,data_source,0,1,1,1,1 of 1 filled values in 1 rows match the documented rule,tested
+MD-f4d0984dd194,run1_post_finalise,confirmed,data_source,0,1,1,1,1 of 1 filled values in 1 rows match the documented rule,tested
+MD-1cfbf8861990,run1_post_finalise,confirmed,data_source,0,1,1,1,1 of 1 filled values in 1 rows match the documented rule,tested
+MD-bfeaf2b36362,run1_post_finalise,confirmed,data_source,0,1,1,1,1 of 1 filled values in 1 rows match the documented rule,tested
+MD-838568a2ce35,run1_post_finalise,confirmed,data_source,0,8,8,8,8 of 8 filled values in 8 rows match the documented rule,tested
+MD-ce9c5dc940e7,run1_post_finalise,confirmed,data_source,0,8,8,8,8 of 8 filled values in 8 rows match the documented rule,tested
+MD-607e8af2e6c1,run1_post_finalise,confirmed,data_source,0,8,8,8,8 of 8 filled values in 8 rows match the documented rule,tested
+MD-201b847092b3,run1_post_finalise,confirmed,data_source,0,8,8,8,8 of 8 filled values in 8 rows match the documented rule,tested
+MD-d1a5f85f9f1b,run1_post_finalise,confirmed,data_source,0,8,8,8,8 of 8 filled values in 8 rows match the documented rule,tested
+MD-26f29883f53f,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-78f973edec8a,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-f81bbceb670c,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-c618fa9b7294,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-d3a3aff98d50,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-6c48adeb86c3,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-5a908b43a1a3,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-7dcd03b587c6,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-85d7096a08ca,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-64205e23334a,run1_post_finalise,no_output_rows,data_source,0,0,0,0,0 of 0 filled values in 0 rows match the documented rule,tested
+MD-481030215c4c,run1_post_finalise,confirmed,data_source,0,16,16,16,16 of 16 filled values in 16 rows match the documented rule,tested
+MD-c1e42b0d14b3,run1_post_finalise,confirmed,data_source,0,16,16,16,16 of 16 filled values in 16 rows match the documented rule,tested
+MD-d9d6b771186d,run1_post_finalise,confirmed,data_source,0,16,16,16,16 of 16 filled values in 16 rows match the documented rule,tested
+MD-1207198cc494,run1_post_finalise,confirmed,data_source,0,16,16,16,16 of 16 filled values in 16 rows match the documented rule,tested
+MD-126c95e05e97,run1_post_finalise,confirmed,data_source,0,16,16,16,16 of 16 filled values in 16 rows match the documented rule,tested
+MD-e20f235fd7fb,run1_post_finalise,confirmed,data_source,0,16,16,16,16 of 16 filled values in 16 rows match the documented rule,tested
+MD-974ecc57aa52,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-9dcfa4929827,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-18ed7ed97244,run1_post_finalise,not_checkable,,,,,,columns of cdm.care_site were not exported by the snapshot check,read
+MD-238d25cc5b6c,run1_post_finalise,not_checkable,,,,,,columns of cdm.care_site were not exported by the snapshot check,read
+MD-acce4853a17a,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.condition_occurrence; the mapper keeps it in its working rows only,read
+MD-4d595d2efcc9,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-90b09bd8e6aa,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-a6460bc9c877,run1_post_finalise,not_checkable,,,,,,NhsNumber is not a column of cdm.death; the mapper keeps it in its working rows only,read
+MD-d7e8d79c0134,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-a8164c994731,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-5f6710168d7a,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-7e89de48ce9f,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.device_exposure; the mapper keeps it in its working rows only,read
+MD-8f474eedc0c1,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-7e65fdae2395,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-9dd6f5854b99,run1_post_finalise,not_checkable,,,,,,3 staging columns behind this decision; one is needed for a value check,read
+MD-1c0685b98f55,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-44ce49d188c6,run1_post_finalise,not_checkable,,,,,,4 staging columns behind this decision; one is needed for a value check,read
+MD-14a483767d8d,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-af2d4563b33f,run1_post_finalise,not_checkable,,,,,,columns of cdm.location were not exported by the snapshot check,read
+MD-4697b903f25c,run1_post_finalise,not_checkable,,,,,,operation other is not checked against the output in this version,read
+MD-db7bb48b7438,run1_post_finalise,not_checkable,,,,,,columns of cdm.location were not exported by the snapshot check,read
+MD-7da58da6bc71,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-02c47ee163a2,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-6e8bc7cfac38,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-6d8e5b9ff907,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.device_exposure; the mapper keeps it in its working rows only,read
+MD-effc89100cfe,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-3c67e7bd0add,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-9090b224ed95,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.procedure_occurrence; the mapper keeps it in its working rows only,read
+MD-0485e19e6ec0,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-57eae73e929b,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-e8b8d9cb13f5,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-4816edb2ad04,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-33bf538792ff,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.visit_detail; the mapper keeps it in its working rows only,read
+MD-3f4f3d28dc96,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-2549e4e73bf8,run1_post_finalise,not_checkable,,,,,,3 staging columns behind this decision; one is needed for a value check,read
+MD-48f8cfdbd1fc,run1_post_finalise,not_checkable,,,,,,4 staging columns behind this decision; one is needed for a value check,read
+MD-76a7bb0eba82,run1_post_finalise,not_checkable,,,,,,6 staging columns behind this decision; one is needed for a value check,read
+MD-a1af223216bc,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-b27e320e1a77,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-3ef456fba91b,run1_post_finalise,not_checkable,,,,,,NhsNumber is not a column of cdm.visit_occurrence; the mapper keeps it in its working rows only,read
+MD-8251c9495635,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-9f2417e34386,run1_post_finalise,not_checkable,,,,,,3 staging columns behind this decision; one is needed for a value check,read
+MD-8752db1e8b1e,run1_post_finalise,not_checkable,,,,,,4 staging columns behind this decision; one is needed for a value check,read
+MD-dc88bfd6528c,run1_post_finalise,not_checkable,,,,,,6 staging columns behind this decision; one is needed for a value check,read
+MD-4f3b5cef71f8,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-ab56e64d3257,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-47025adf66d6,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-a50c16593e5e,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-3c8524248f46,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-4ecc8c30c5ac,run1_post_finalise,not_checkable,,,,,,0 staging columns behind this decision; one is needed for a value check,read
+MD-805410c73c9e,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-fb964bd39d2b,run1_post_finalise,not_checkable,,,,,,0 staging columns behind this decision; one is needed for a value check,read
+MD-ad0ff38638ed,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-09329d824f10,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-b5db2f53055f,run1_post_finalise,not_checkable,,,,,,0 staging columns behind this decision; one is needed for a value check,read
+MD-cfadeb03921d,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-8a16ca83d801,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-acb5eb1b5b9a,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-759b8651bdb9,run1_post_finalise,not_checkable,,,,,,columns of cdm.care_site were not exported by the snapshot check,read
+MD-45a2bbe18bd9,run1_post_finalise,not_checkable,,,,,,columns of cdm.care_site were not exported by the snapshot check,read
+MD-1d0e16f0b6f1,run1_post_finalise,not_checkable,,,,,,columns of cdm.care_site were not exported by the snapshot check,read
+MD-de24661f1ccd,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-c09ca0ed274b,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.condition_occurrence; the mapper keeps it in its working rows only,read
+MD-b90e75e88d48,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-6cda8f7b6504,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-a4f67cba1406,run1_post_finalise,not_checkable,,,,,,NhsNumber is not a column of cdm.death; the mapper keeps it in its working rows only,read
+MD-1eb64852e63d,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-6962d18d805c,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-d9dca80039e7,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.device_exposure; the mapper keeps it in its working rows only,read
+MD-e604742d3d35,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-ec447f446e97,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-8f651feeb314,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-1331431dd313,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-f97245e69119,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-cfd552db6aad,run1_post_finalise,not_checkable,,,,,,operation other is not checked against the output in this version,read
+MD-fc434885b100,run1_post_finalise,not_checkable,,,,,,columns of cdm.location were not exported by the snapshot check,read
+MD-0334c96ba401,run1_post_finalise,not_checkable,,,,,,operation other is not checked against the output in this version,read
+MD-56650399c28e,run1_post_finalise,not_checkable,,,,,,columns of cdm.location were not exported by the snapshot check,read
+MD-960d581cdeb2,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.measurement; the mapper keeps it in its working rows only,read
+MD-981bac821877,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-4ca5c8ceda90,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-d3b77f251092,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-1030a9a28b2a,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-3f99f6f16bd9,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-4ebeb3796a75,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-bac22bf8d4db,run1_post_finalise,not_checkable,,,,,,operation other is not checked against the output in this version,read
+MD-cf452b6ae8a5,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-d7e37f71d75b,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-e5f8c28c04d4,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-91feef569c50,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-374d55dd6306,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-b04ce19f3fa7,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-137e97680c71,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.procedure_occurrence; the mapper keeps it in its working rows only,read
+MD-cb922562513b,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-bec82e093d8a,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-a031a429a757,run1_post_finalise,not_checkable,,,,,,columns of cdm.provider were not exported by the snapshot check,read
+MD-d41189e20a6d,run1_post_finalise,not_checkable,,,,,,columns of cdm.provider were not exported by the snapshot check,read
+MD-76ea2de7e938,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-8d4a7f5b517c,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-e73e361ea850,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-3395e096ee33,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-7edd09c2256a,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-107b6e35c1a8,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-124bee38e8a4,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-ec542bcd6ccb,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-14eb44d7009b,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-b4476f1cb796,run1_post_finalise,not_checkable,,,,,,0 staging columns behind this decision; one is needed for a value check,read
+MD-64ec5f633c96,run1_post_finalise,not_checkable,,,,,,operation other is not checked against the output in this version,read
+MD-74e397f7a533,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.visit_detail; the mapper keeps it in its working rows only,read
+MD-31e6ae08a479,run1_post_finalise,not_checkable,,,,,,3 staging columns behind this decision; one is needed for a value check,read
+MD-49584595166b,run1_post_finalise,not_checkable,,,,,,5 staging columns behind this decision; one is needed for a value check,read
+MD-0b468512b3a8,run1_post_finalise,not_checkable,,,,,,3 staging columns behind this decision; one is needed for a value check,read
+MD-bf67797bbb19,run1_post_finalise,not_checkable,,,,,,5 staging columns behind this decision; one is needed for a value check,read
+MD-046b5a5e948b,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-5858faab741c,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-994a27ea0d65,run1_post_finalise,not_checkable,,,,,,NhsNumber is not a column of cdm.visit_occurrence; the mapper keeps it in its working rows only,read
+MD-0ef3d540d3e8,run1_post_finalise,not_checkable,,,,,,3 staging columns behind this decision; one is needed for a value check,read
+MD-838a0a3d00e8,run1_post_finalise,not_checkable,,,,,,5 staging columns behind this decision; one is needed for a value check,read
+MD-39b4ea7350a0,run1_post_finalise,not_checkable,,,,,,3 staging columns behind this decision; one is needed for a value check,read
+MD-8cf5fb30f449,run1_post_finalise,not_checkable,,,,,,5 staging columns behind this decision; one is needed for a value check,read
+MD-c6ee898cd96f,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-c061c1ba860d,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-c8ad367df43d,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.device_exposure; the mapper keeps it in its working rows only,read
+MD-0e14a4b532e5,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-2941dd30a6a7,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-87b977979f98,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-9657de8e08bd,run1_post_finalise,not_checkable,,,,,,3 staging columns behind this decision; one is needed for a value check,read
+MD-47d63365d7c9,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-30a11ac91bcc,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-69e7f5bfe0f3,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-b1ae1cb7b53c,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-19e6509f9863,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-06a9c36b2263,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.measurement; the mapper keeps it in its working rows only,read
+MD-855b56ae20fd,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-882b207bed8c,run1_post_finalise,not_checkable,,,,,,operation other is not checked against the output in this version,read
+MD-87f3478befe3,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.measurement; the mapper keeps it in its working rows only,read
+MD-12d1d8af3204,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-216d75c1e33a,run1_post_finalise,not_checkable,,,,,,operation other is not checked against the output in this version,read
+MD-e20307b621dd,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.procedure_occurrence; the mapper keeps it in its working rows only,read
+MD-f2a819ef352d,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-7a01613fe4c2,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-6098871b218d,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-6808b594df94,run1_post_finalise,not_checkable,,,,,,3 staging columns behind this decision; one is needed for a value check,read
+MD-63440c31939d,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-dc101565ea94,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.visit_detail; the mapper keeps it in its working rows only,read
+MD-68dc717a39a4,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-ebbca4b1b21e,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-d4153dd2e44d,run1_post_finalise,not_checkable,,,,,,3 staging columns behind this decision; one is needed for a value check,read
+MD-dabd4f22abb4,run1_post_finalise,not_checkable,,,,,,columns of cdm.care_site were not exported by the snapshot check,read
+MD-3ecb1496d572,run1_post_finalise,not_checkable,,,,,,columns of cdm.care_site were not exported by the snapshot check,read
+MD-81920e62194f,run1_post_finalise,not_checkable,,,,,,columns of cdm.care_site were not exported by the snapshot check,read
+MD-483f597cc118,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-2156c25f9e64,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.condition_occurrence; the mapper keeps it in its working rows only,read
+MD-8cb95e5f1270,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-b875eddccd5e,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-39582c068317,run1_post_finalise,not_checkable,,,,,,NhsNumber is not a column of cdm.death; the mapper keeps it in its working rows only,read
+MD-e40a9b6b07f1,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-4051618c83d5,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.device_exposure; the mapper keeps it in its working rows only,read
+MD-76218284a6c2,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-02469585b97b,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-9273400ef234,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-cc6bbb1c5cbd,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-2d19795b63bf,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-58abaae2fbfb,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-b9eea582799e,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-a58fae2fbcf0,run1_post_finalise,not_checkable,,,,,,columns of cdm.location were not exported by the snapshot check,read
+MD-e7d8dd3c3d41,run1_post_finalise,not_checkable,,,,,,operation other is not checked against the output in this version,read
+MD-a415fd59b93f,run1_post_finalise,not_checkable,,,,,,columns of cdm.location were not exported by the snapshot check,read
+MD-b5c52e5c3aca,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.measurement; the mapper keeps it in its working rows only,read
+MD-96a9c9d3f93d,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-1c52d8f98471,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-fa4a24c9317a,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-4217b224af98,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-b085395e4c44,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-361e2fab53e0,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-17a0b662710b,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-395f83aa289b,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-ca8c166e5c0d,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-50e38747bcf4,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.procedure_occurrence; the mapper keeps it in its working rows only,read
+MD-2a45c1737029,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-cbbcb9d9913a,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-bdaa50c17f0d,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-cbc9fe09c9a8,run1_post_finalise,not_checkable,,,,,,operation concept_resolution is not checked against the output in this version,read
+MD-28179242c34f,run1_post_finalise,not_checkable,,,,,,columns of cdm.provider were not exported by the snapshot check,read
+MD-5177dd071ed5,run1_post_finalise,not_checkable,,,,,,columns of cdm.provider were not exported by the snapshot check,read
+MD-013aac4e4ca2,run1_post_finalise,not_checkable,,,,,,operation lookup is not checked against the output in this version,read
+MD-66230b509ea6,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-3af5edc2017c,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-fd8ad22df52d,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.observation; the mapper keeps it in its working rows only,read
+MD-440c37de288c,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-a9d169b5e653,run1_post_finalise,not_checkable,,,,,,nhs_number is not a column of cdm.visit_detail; the mapper keeps it in its working rows only,read
+MD-3c88cc7fd6de,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-c4305fe111df,run1_post_finalise,not_checkable,,,,,,3 staging columns behind this decision; one is needed for a value check,read
+MD-61dd76791b80,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-89505fcddd30,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-de55a55bd336,run1_post_finalise,not_checkable,,,,,,NhsNumber is not a column of cdm.visit_occurrence; the mapper keeps it in its working rows only,read
+MD-45e2dd98516c,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-16a8b1d0f205,run1_post_finalise,not_checkable,,,,,,3 staging columns behind this decision; one is needed for a value check,read
+MD-1c77e1297656,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read
+MD-5be640aee647,run1_post_finalise,not_checkable,,,,,,2 staging columns behind this decision; one is needed for a value check,read

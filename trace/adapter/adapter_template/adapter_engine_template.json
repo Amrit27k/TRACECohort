@@ -1,0 +1,108 @@
+{
+  "_comment": "Blank adapter engine template. Fill every key; keys starting with _ are ignored. See adapter_engine_reference.html.",
+  "template": "adapter_engine",
+  "template_version": "1.0.0",
+  "site": {
+    "site_id": "",
+    "organisation": "",
+    "stage": "stage1",
+    "maintainer": null,
+    "updated_on": ""
+  },
+  "etl_binding": {
+    "binding_id": "",
+    "etl_name": "",
+    "etl_reference": "",
+    "metadata_connector": "",
+    "metadata_location": "",
+    "bundle": "",
+    "mapper": {
+      "name": "",
+      "build": "",
+      "origin_keep": "",
+      "feed_regex": ""
+    },
+    "output": {
+      "kind": "DUCKDB",
+      "location": "",
+      "pre_finalise_location": "",
+      "cdm_version": "",
+      "schema": "",
+      "staging_schema": ""
+    },
+    "person_key_column": "",
+    "record_key_columns": [],
+    "visit_key_columns": [],
+    "data_source_aliases": {
+      "_example": {
+        "<data_source value written by the mapper>": "<transform id>"
+      }
+    },
+    "run_evidence": {
+      "transform_logs": [],
+      "pre_finalise_person_count": null,
+      "post_finalise_person_count": null,
+      "staging_observable": null
+    }
+  },
+  "source": {
+    "system": "",
+    "dictionary_table_names": {
+      "_example": {
+        "<table name as in the data dictionary>": "<table name in the DDL>"
+      }
+    },
+    "housekeeping_columns": [],
+    "replacement_prefixes": [],
+    "pseudo_prefix": "",
+    "feed_source_tables": {
+      "_example": {
+        "<feed, e.g. APC>": [
+          "<source table>"
+        ]
+      }
+    },
+    "staging_tables": {
+      "_example": {
+        "<staging table, e.g. sus_ICDDiagnosis>": {
+          "source_tables": [
+            "<source table>"
+          ],
+          "series": {
+            "<child column>": "<regex on source column names>"
+          }
+        }
+      }
+    },
+    "sde_replacements": {
+      "_example": {
+        "<staging column, lower case>": "<regex on the substitute source column>"
+      }
+    },
+    "item_view": {
+      "record_key": "",
+      "person_key": "",
+      "date_columns": [],
+      "scheme_columns": {},
+      "datasets": {},
+      "main_staging": {},
+      "provider_key_column": "",
+      "coded_elements": [],
+      "coded_id_rule": ""
+    }
+  },
+  "run_config": {
+    "run_id": "",
+    "etl_run_id": "",
+    "cdm_build_id": "",
+    "build_type": "as_is",
+    "vocabulary_bundle": "",
+    "etl_input": [],
+    "selection": {
+      "mode": "ALL_CODED",
+      "cis_set": [],
+      "explicit_list": ""
+    },
+    "etl_error_register": ""
+  }
+}

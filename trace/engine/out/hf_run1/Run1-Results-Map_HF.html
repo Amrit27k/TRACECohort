@@ -1,0 +1,230 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Run 1 Results Map: Heart Failure</title>
+<meta name="demo:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout concept: one scroll, four views of the same run: totals, one code's journey, per-person grid, next runs. */
+:root{
+  --bg:#f6f8fa; --panel:#ffffff; --fg:#14202b; --muted:#5a6a78; --line:#d8e0e7;
+  --cond:#2f6fdb; --proc:#14917a; --obs:#c98a12; --drop:#c8382f;
+  --cond-bg:#e6eefb; --proc-bg:#dff3ee; --obs-bg:#faf0d9; --drop-bg:#fbe5e3;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1720; --panel:#17212c; --fg:#e6edf3; --muted:#9aabba; --line:#2a3846;
+  --cond:#6ea1ff; --proc:#3fc1a8; --obs:#e8b04a; --drop:#ff7b72;
+  --cond-bg:#1b2a44; --proc-bg:#14332e; --obs-bg:#3a2e14; --drop-bg:#40201f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1720; --panel:#17212c; --fg:#e6edf3; --muted:#9aabba; --line:#2a3846;
+  --cond:#6ea1ff; --proc:#3fc1a8; --obs:#e8b04a; --drop:#ff7b72;
+  --cond-bg:#1b2a44; --proc-bg:#14332e; --obs-bg:#3a2e14; --drop-bg:#40201f; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55;
+  padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px;text-wrap:balance;font-weight:600}
+h2{font-size:18px;margin:0 0 4px;font-weight:600;text-wrap:balance}
+p{margin:0}
+.lede{color:var(--muted);max-width:68ch}
+.sub{color:var(--muted);font-size:13.5px;max-width:70ch}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.mono{font-family:var(--mono);font-size:13px}
+.k{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+.k.cond{background:var(--cond)} .k.proc{background:var(--proc)} .k.obs{background:var(--obs)} .k.drop{background:var(--drop)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+
+/* flow bars */
+.bar-row{display:flex;flex-direction:column;gap:6px}
+.bar-label{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:500}
+.bar-label span:last-child{color:var(--muted);font-weight:400;font-size:13.5px}
+.bar{display:flex;height:44px;border-radius:6px;overflow:hidden;gap:2px}
+.seg{display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--mono);font-size:13px;font-weight:500;min-width:30px}
+.seg.cond{background:var(--cond)} .seg.proc{background:var(--proc)} .seg.obs{background:var(--obs)} .seg.drop{background:var(--drop)}
+:root[data-theme="dark"] .seg{color:#0b1218}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg{color:#0b1218}}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.note{border-radius:8px;padding:10px 12px;font-size:13.5px;border:1px solid var(--line)}
+.note b{display:block;margin-bottom:2px}
+.note.cond{background:var(--cond-bg)} .note.proc{background:var(--proc-bg)} .note.obs{background:var(--obs-bg)} .note.drop{background:var(--drop-bg)}
+
+/* journeys */
+.scroll{overflow-x:auto}
+.journey{display:grid;grid-template-columns:minmax(120px,1.1fr) 18px minmax(190px,1.5fr) 18px minmax(120px,0.9fr) 18px minmax(150px,1fr);align-items:center;gap:6px 6px;min-width:760px}
+.head{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.cell{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;min-width:0}
+.cell small{display:block;color:var(--muted);font-size:12px}
+.arrow{color:var(--muted);text-align:center}
+.end.cond{background:var(--cond-bg);border-color:var(--cond)} .end.proc{background:var(--proc-bg);border-color:var(--proc)}
+.end.obs{background:var(--obs-bg);border-color:var(--obs)} .end.drop{background:var(--drop-bg);border-color:var(--drop)}
+
+/* grid */
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:5px 8px;text-align:center;border-bottom:1px solid var(--line)}
+th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+td:first-child,th:first-child{text-align:left}
+td.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.tot td{font-weight:600;border-bottom:0}
+
+/* layers + runs */
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.layer{border:1px solid var(--line);border-radius:8px;padding:12px}
+.layer b{display:block;margin-bottom:2px}
+.pill{display:inline-block;font-size:12px;border-radius:99px;padding:1px 9px;font-weight:500}
+.pill.done{background:var(--proc-bg);color:var(--proc)} .pill.ready{background:var(--cond-bg);color:var(--cond)}
+.pill.blocked{background:var(--drop-bg);color:var(--drop)} .pill.opt{background:var(--obs-bg);color:var(--obs)}
+ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.foot{color:var(--muted);font-size:12.5px}
+</style>
+
+<main>
+  <header>
+    <h1>Run 1 results map: heart failure cases</h1>
+    <p class="lede">Synthetic SUS data through the Oxford OMOP Data Mapper, then finalise, showing only the 11 heart failure cases (HF-01 to HF-11, 24 episodes). Every number below was counted per person from the adapter's per-record export of <span class="mono">omop.db</span>, the same run. Nothing here is inferred except where marked.</p>
+  </header>
+
+  <section>
+    <div>
+      <h2>Where the 34 coded items went</h2>
+      <p class="sub">Each source diagnosis or procedure code ends in one OMOP table, or in none. Bar widths are to scale.</p>
+    </div>
+    <div class="legend">
+      <span><i class="k cond"></i>condition_occurrence</span><span><i class="k proc"></i>procedure_occurrence</span>
+      <span><i class="k obs"></i>observation</span><span><i class="k drop"></i>no table (silent drop)</span>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span>Diagnoses (ICD-10)</span><span>26 in source: 18 APC + 8 OP</span></div>
+      <div class="bar" id="bar-dx" role="img" aria-label="26 diagnoses: 22 conditions, 4 observations, none dropped"></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label"><span>Procedures (OPCS-4)</span><span>8 in source: 7 APC + 1 OP</span></div>
+      <div class="bar" id="bar-px" role="img" aria-label="8 procedures: 8 procedure occurrences"></div>
+    </div>
+    <div class="notes">
+      <div class="note cond"><b>22 conditions</b>Every non-Z diagnosis arrived. Nothing had concept id 0.</div>
+      <div class="note proc"><b>8 procedures</b>All OPCS codes arrived. K54.1 and Y73.1 also wrote one device_exposure row each.</div>
+      <div class="note obs"><b>4 observations from codes</b>Z94.1 (2), Z95.0 and Z99.4. A further 11 observation rows are "Referral by" with a blank source code.</div>
+      <div class="note drop"><b>0 dropped from APC and OP</b>No APC or OP code was lost. The loss is in A&amp;E: 4 A&amp;E diagnoses never reach staging (see below).</div>
+    </div>
+    <p class="foot">Check: 22 + 8 + 4 + 0 = 34. As in the full map, A&amp;E diagnoses are outside these counts, because Run 1 stages none of them.</p>
+  </section>
+
+  <section>
+    <div>
+      <h2>How one code travels to a table</h2>
+      <p class="sub">Read left to right. The mapper looks up the code in the Athena vocabulary, follows the "Maps to" link to a standard concept, and the concept's domain decides the table. Domain, not the source feed, is what routes the row.</p>
+    </div>
+    <div class="scroll">
+      <div class="journey" id="journey"></div>
+    </div>
+    <p class="foot">Why I50.1 at A&amp;E vanishes: Run 1 stages no A&amp;E diagnosis at all, so the code is never looked up. For these cases that is 4 diagnoses: 202 (A&amp;E code scheme) for HF-01, HF-04 and HF-06, and I50.1 (ICD-10) for HF-02. The synthetic workbook attributes it to the parser reading the A&amp;E diagnosis column one position off; Run 2 isolates it.</p>
+  </section>
+
+  <section>
+    <div>
+      <h2>Each person, in OMOP rows</h2>
+      <p class="sub">The 11 heart failure cases. Cell shading scales with the count in that column. Totals for these cases: 23 visits, 22 conditions, 8 procedures, 15 observations.</p>
+    </div>
+    <div class="scroll">
+      <table id="people">
+        <thead><tr><th>Person</th><th>Born</th><th>Visits</th><th>Conditions</th><th>Procedures</th><th>Observations</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="foot">HF-08 has one visit by design: its code-4 outpatient row is excluded by the attendance gate. HF-10 is present on purpose, as the true-negative control.</p>
+  </section>
+
+  <section>
+    <div>
+      <h2>What is inside the database file</h2>
+      <p class="sub">One DuckDB file, three layers. A row in the middle layer should always trace back to a row in the first.</p>
+    </div>
+    <div class="layers">
+      <div class="layer"><b class="mono">omop_staging</b>The CSV rows as parsed: one table per feed and per repeating group. This is the input as the mapper saw it. For these cases: 11 APC, 9 OP and 4 A&amp;E episodes.</div>
+      <div class="layer"><b class="mono">cdm</b>The OMOP output tables plus the vocabulary (<span class="mono">concept</span>, <span class="mono">concept_relationship</span>). Join to <span class="mono">concept</span> to turn ids into names.</div>
+      <div class="layer"><b class="mono">transform logs</b>Not in the file. Rejected rows exist only here, as "Invalid rows: N". The database shows what arrived, the logs show what was refused.</div>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <h2>What the four runs are</h2>
+      <p class="sub">The fixture defines four runs. Each changes one thing, so a difference in output has one explanation.</p>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Run</th><th>Files</th><th>What it tests</th><th>State</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>APC, OP, A&amp;E, <span class="mono">-yob</span></td><td style="text-align:left">End-to-end rehearsal, the baseline</td><td><span class="pill done">done</span></td></tr>
+          <tr><td>2</td><td>Same, with the shifted A&amp;E file</td><td style="text-align:left">Isolates the A&amp;E parser off-by-one. Run 1 stages 0 A&amp;E diagnoses; for these cases, 4 should then stage, including HF-02's I50.1.</td><td><span class="pill blocked">file missing</span></td></tr>
+          <tr><td>3</td><td>APC, OP, A&amp;E, <span class="mono">-pseudo</span></td><td style="text-align:left">Date of birth blank. Expect 0 persons; for these cases, 11, 9 and 4 invalid Person rows (APC, OP, A&amp;E): proof that year of birth must arrive.</td><td><span class="pill ready">ready</span></td></tr>
+          <tr><td>4</td><td>No suffix: real dates and NHS numbers</td><td style="text-align:left">Month and day precision, locations from postcode</td><td><span class="pill opt">optional, files missing</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>What this run says, in order of importance</h2>
+    <ul>
+      <li><b>A silent loss exists.</b> Four A&amp;E diagnoses, including HF-02's I50.1, vanish without an error. A heart failure case seen only in A&amp;E would be missing from the cohort. This is the failure TRACE is meant to catch.</li>
+      <li><b>Concept domain routes rows,</b> so the same kind of event can land in condition, observation or procedure depending on the vocabulary: Z94.1, Z95.0 and Z99.4 land in observation, and K54.1 and Y73.1 write both a procedure and a device row.</li>
+      <li><b>Concept-level queries lose precision.</b> I50.9 and I50.X share one concept, Heart failure. The source code survives in <span class="mono">condition_source_value</span>.</li>
+      <li><b>Eleven observation rows carry no source code,</b> which leaves a lineage gap for any provenance record.</li>
+      <li><b>The vocabulary set changes the output.</b> Adding ICD10CM crashed the mapper earlier. Record the Athena release with every run.</li>
+    </ul>
+    <p class="foot">Synthetic data, 11 people. This shows the pipeline mechanics, not how the mapper behaves on real NENC data.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  function seg(el, items){
+    el.innerHTML = items.map(function(i){
+      return '<div class="seg '+i.c+'" style="flex:'+i.n+' 1 0" title="'+i.t+'">'+i.n+'</div>';
+    }).join('');
+  }
+  seg(document.getElementById('bar-dx'), [
+    {c:'cond',n:22,t:'condition_occurrence'},{c:'obs',n:4,t:'observation'}]);
+  seg(document.getElementById('bar-px'), [
+    {c:'proc',n:8,t:'procedure_occurrence'}]);
+
+  var J = [
+    {src:'I50.0',sd:'ICD10, heart failure',tgt:'Congestive heart failure',td:'SNOMED, via Maps to',dom:'Condition',tab:'condition_occurrence',c:'cond'},
+    {src:'I48.9',sd:'ICD10, atrial fibrillation',tgt:'Atrial arrhythmia',td:'SNOMED, broader than the source',dom:'Condition',tab:'condition_occurrence',c:'cond'},
+    {src:'Z94.1',sd:'ICD10, heart transplant status',tgt:'Transplanted heart present',td:'SNOMED, via Maps to',dom:'Observation',tab:'observation',c:'obs'},
+    {src:'K54.1',sd:'OPCS-4, ventricular assist device',tgt:'Open implantation of cardiac ventricular assist device',td:'SNOMED, via Maps to; also a device row',dom:'Procedure',tab:'procedure_occurrence',c:'proc'},
+    {src:'I50.1',sd:'ICD10, at A&amp;E (HF-02)',tgt:'Never looked up',td:'not staged in Run 1',dom:'None',tab:'No table: A&amp;E diagnosis not staged',c:'drop'}
+  ];
+  var h = ['Source code','','Target concept','','Domain','','Lands in'];
+  var out = h.map(function(x){return '<div class="head">'+x+'</div>';}).join('');
+  J.forEach(function(r){
+    out += '<div class="cell"><span class="mono">'+r.src+'</span><small>'+r.sd+'</small></div><div class="arrow">&rarr;</div>'
+      + '<div class="cell">'+r.tgt+'<small>'+r.td+'</small></div><div class="arrow">&rarr;</div>'
+      + '<div class="cell">'+r.dom+'</div><div class="arrow">&rarr;</div>'
+      + '<div class="cell end '+r.c+'"><span class="mono">'+r.tab+'</span></div>';
+  });
+  document.getElementById('journey').innerHTML = out;
+
+  // ref, born, visits, conditions, procedures, observations
+  var P = [
+    ['HF-01',1947,3,3,1,1],['HF-02',1952,3,2,0,1],['HF-03',1938,2,3,0,1],['HF-04',1955,3,3,0,1],
+    ['HF-05',1961,2,2,1,1],['HF-06',1944,2,2,0,1],['HF-07',1950,2,1,2,3],['HF-08',1948,1,1,0,1],
+    ['HF-09',1957,2,3,1,1],['HF-10',2023,1,1,1,1],['HF-11',1962,2,1,2,3]
+  ];
+  var colour = ['var(--cond)','var(--cond)','var(--proc)','var(--obs)'];
+  var max = [3,3,2,3], tot=[0,0,0,0], rows='';
+  P.forEach(function(p){
+    var cells = '';
+    for (var i=0;i<4;i++){
+      var v = p[2+i]; tot[i]+=v;
+      var a = v===0 ? 0 : 0.18 + 0.5*(v/max[i]);
+      cells += '<td class="num" style="background:color-mix(in srgb,'+colour[i]+' '+Math.round(a*100)+'%,transparent)">'+v+'</td>';
+    }
+    rows += '<tr><td class="mono">'+p[0]+'</td><td class="num">'+p[1]+'</td>'+cells+'</tr>';
+  });
+  rows += '<tr class="tot"><td>Total</td><td></td>'+tot.map(function(t){return '<td class="num">'+t+'</td>';}).join('')+'</tr>';
+  document.querySelector('#people tbody').innerHTML = rows;
+})();
+</script>
+
+</body></html>

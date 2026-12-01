@@ -1,0 +1,150 @@
+<title>Mapper Metadata Guide</title>
+<meta name="demo:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: one page that answers what the mapper metadata is, what in it matters for TRACE, and what is missing. */
+:root{--bg:#eaf0ef;--surface:#f7faf9;--ink:#12201f;--muted:#52696a;--line:#cbd8d7;--accent:#0d6e66;--accent-ink:#fff;
+--keep:#0d6e66;--aside:#98a8a9;--warn:#c97d00;--bad:#bf2a68;--info:#1c66c4;
+--display:'Archivo','Arial Narrow',Arial,sans-serif;--body:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,'Courier New',monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1616;--surface:#162120;--ink:#e4efee;--muted:#9bb2b0;--line:#2a3a39;--accent:#4fd1c0;--accent-ink:#06211e;--keep:#4fd1c0;--aside:#5d7473;--warn:#f0b13a;--bad:#ff6fa3;--info:#72b2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1616;--surface:#162120;--ink:#e4efee;--muted:#9bb2b0;--line:#2a3a39;--accent:#4fd1c0;--accent-ink:#06211e;--keep:#4fd1c0;--aside:#5d7473;--warn:#f0b13a;--bad:#ff6fa3;--info:#72b2ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+h1{font-family:var(--display);font-weight:800;font-stretch:112%;font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:20px;margin:0 0 4px;text-wrap:balance}
+h3{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em}
+p{margin:0}.lead{max-width:66ch;color:var(--muted);font-size:16px}.meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:10px}
+.note{max-width:70ch;color:var(--muted);font-size:14px}
+section{display:flex;flex-direction:column;gap:12px;min-width:0}
+code{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.big{font-family:var(--display);font-weight:700;font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1}
+.row{display:grid;grid-template-columns:minmax(110px,190px) 1fr 70px;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.bar{height:14px;background:var(--line);border-radius:3px;overflow:hidden;display:flex}.bar i{display:block;height:100%}
+.row output{font-family:var(--mono);font-size:13px;text-align:right}
+.stack{display:flex;height:34px;border-radius:6px;overflow:hidden;gap:2px}.stack div{display:flex;align-items:center;padding:0 8px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;min-width:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;align-self:flex-start;flex-wrap:wrap}
+.seg button,.chip{font:inherit;font-weight:600;font-size:14px;padding:7px 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block;flex:none;margin-right:7px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th{text-align:left;font-weight:600;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}td.m{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.tag{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:2px 6px;border-radius:3px;border:1px solid currentColor;white-space:nowrap}
+.t-tested{color:var(--keep)}.t-read{color:var(--info)}.t-inf{color:var(--warn)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.flow div{flex:1 1 130px;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:10px 12px;font-size:13px;min-width:0}
+.flow b{display:block;font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:3px}
+.flow .gap{border-color:var(--bad);border-style:dashed}.flow .gap b{color:var(--bad)}
+.out{border-left:3px solid var(--warn);padding:6px 12px;font-size:14px}
+footer{font-size:13px;color:var(--muted);max-width:78ch}
+@media (max-width:560px){.row{grid-template-columns:1fr 1fr 56px}}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+<main>
+<header>
+<h1>Mapper metadata guide</h1>
+<p class="lead">What the Oxford OMOP Data Mapper's own files tell us, which of them TRACE Stage 1 needs, and what they do not say.</p>
+<p class="meta">Build 1.0.0+72e611a2 · mapper_app and mapper_docs · 4 Nov 2026 · TRACE-NHS</p>
+</header>
+
+<section aria-labelledby="a">
+<h2 id="a">Two folders, one source of truth</h2>
+<div class="grid">
+<div class="card"><h3>mapper_docs</h3><p class="big">1,689 files</p><p class="note">18.37 MB. The mapper's generated documentation for OMOP v5.5: one JSON and one SVG per transform, one page per OMOP column, and index pages. Describes the build, not our data. Regenerate with the <code>docs</code> command.</p></div>
+<div class="card"><h3>mapper_app</h3><p class="big">767 XML</p><p class="note">The transform query definitions, plus 41 compiled DLLs, 3 JSON, 2 .so, 1 .dylib and 1 .pdb. We analysed the SQL, not the DLLs. The docs hold 769 JSON, so 2 transforms are not matched one to one here (not checked why).</p></div>
+</div>
+</section>
+
+<section aria-labelledby="b">
+<h2 id="b">Only 57 of 769 transforms are ours</h2>
+<p class="note">We read SUS only. Everything else is another feed.</p>
+<div class="card">
+<div class="stack" role="img" aria-label="769 transforms: COSD 673, SUS 57, other 39"><div style="flex:673;background:var(--aside)">COSD 673</div><div style="flex:57;background:var(--keep)" title="SUS 57"></div><div style="flex:39;background:var(--info)" title="Other 39"></div></div>
+<div class="grid" style="margin-top:12px">
+<div><span class="sw" style="background:var(--aside)"></span>COSD cancer feed, 673. Out of scope.</div>
+<div><span class="sw" style="background:var(--keep)"></span>SUS, 57: APC 22, OP 16, A&amp;E 13, CCMDS 6.</div>
+<div><span class="sw" style="background:var(--info)"></span>Other, 39: Oxford GP, Lab, Prescribing, Spine, Rtds, Sact.</div>
+</div></div>
+</section>
+
+<section aria-labelledby="c">
+<h2 id="c">How a row travels, and where we lose sight of it</h2>
+<div class="flow" role="list">
+<div role="listitem"><b>1 stage load</b>CSV into <code>omop_staging.sus_apc, sus_op, sus_ae</code></div>
+<div role="listitem"><b>2 transform</b>57 SQL queries. This is what the XML and JSON describe.</div>
+<div class="gap" role="listitem"><b>3 recorders, finalise</b>41 compiled DLLs. Person upsert, visit linking, row removal. Not documented.</div>
+<div role="listitem"><b>4 cdm</b>OMOP tables in DuckDB</div>
+</div>
+<p class="note">Step 3 is the blind spot. We inferred one rule there from a crash (the spell key link), and nothing else is written down.</p>
+</section>
+
+<section aria-labelledby="d">
+<h2 id="d">What the transform SQL does</h2>
+<div class="tw"><table><thead><tr><th>Fact</th><th>Detail</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>Joins</td><td>Mostly <code>MessageId = MessageId</code>. CCMDS joins to APC on <code>GeneratedRecordID = GeneratedRecordIdentifier</code>.</td><td><span class="tag t-read">Read</span></td></tr>
+<tr><td>OP visits</td><td>From <code>SUSgeneratedspellID</code>, <code>UpdateType = 9</code> and attendance in ('5','6'). A blank spell ID crashed our run.</td><td><span class="tag t-read">Read</span> <span class="tag t-tested">Tested</span></td></tr>
+<tr><td>APC visits</td><td>One per <code>HospitalProviderSpellNumber</code>, with <code>max(NHSNumber)</code>.</td><td><span class="tag t-read">Read</span></td></tr>
+<tr><td>A&amp;E visits</td><td>Keyed by <code>AEAttendanceNumber</code>.</td><td><span class="tag t-read">Read</span></td></tr>
+<tr><td>Death</td><td>APC discharge method 4 only. Cause is the highest primary diagnosis code.</td><td><span class="tag t-read">Read</span></td></tr>
+<tr><td>Domain routing</td><td>Each transform keeps standard concepts of its own domain. Nothing routes an ICD diagnosis to Procedure, so Z51.0 and Z51.1 are silently dropped. X67.1 and Z94.1 land in Observation.</td><td><span class="tag t-read">Read</span> <span class="tag t-tested">Tested</span></td></tr>
+<tr><td>Parent-code fallback</td><td>"If code cannot be mapped, map using the parent code". Specificity is lost. Not tested per code.</td><td><span class="tag t-read">Read</span></td></tr>
+<tr><td>Provider and care site</td><td>Specialty reaches OMOP only here. No clinical or visit row links to either (0 of 147 and 0 of 86).</td><td><span class="tag t-tested">Tested</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section aria-labelledby="e">
+<h2 id="e">What never reaches OMOP</h2>
+<p class="note">These decide what TRACE can say. Each one is a "cannot be evaluated" verdict, checkable only at source.</p>
+<div class="grid">
+<div class="card"><h3>Specialty</h3><p>Main specialty sits in provider and care site rows that nothing points to.</p></div>
+<div class="card"><h3>Treatment function</h3><p>No transform reads <code>TreatmentFunction</code>.</p></div>
+<div class="card"><h3>Diagnosis position</h3><p><code>IsPrimaryDiagnosis</code> is read by the Death transform only.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="f">
+<h2 id="f">Keep or move aside</h2>
+<p class="note">Move, never delete: everything regenerates from one command. Pick a group to see its size.</p>
+<div class="seg" id="seg" role="group" aria-label="File group"></div>
+<div class="card"><div class="bar" style="height:22px" aria-hidden="true"><i id="bk" style="background:var(--keep)"></i><i id="ba" style="background:var(--aside)"></i></div>
+<p id="gtxt" style="margin-top:10px"></p><p class="note" id="gsub" style="margin-top:4px"></p></div>
+<div class="out">Dry run before moving: the PowerShell script in <code>mapper_docs_README.md</code> expects 712 JSON and 712 SVG files outside the <code>Sus*</code> prefix. Any other count means the prefix rule is wrong (most likely CCMDS), so stop.</div>
+</section>
+
+<section aria-labelledby="g">
+<h2 id="g">Size by OMOP table (column pages)</h2>
+<p class="note">COSD makes the big ones big. Measurement and DrugExposure had 0 rows in our run, which does not prove no SUS transform targets them.</p>
+<div class="card" id="sizes"></div>
+</section>
+
+<section aria-labelledby="h">
+<h2 id="h">Issues found in the documentation</h2>
+<div class="tw"><table><thead><tr><th>Item</th><th>Detail</th><th>Status</th></tr></thead><tbody>
+<tr><td>APC "Referral by"</td><td>Emits a row per episode even when <code>ReferrerCode</code> is blank (20 empty rows in Run 1). OP and A&amp;E require a value. The code lands in <code>value_as_string</code>, a governance question.</td><td><span class="tag t-tested">Tested</span></td></tr>
+<tr><td>Ethnicity source</td><td>APC reads <code>EthnicGroup</code>, OP and A&amp;E read <code>EthnicCategory</code>. Real tables name them that way, so likely correct. Code sets unconfirmed.</td><td><span class="tag t-inf">Check</span></td></tr>
+<tr><td>Copy-paste description</td><td><code>StartTimeHospitalProviderSpell</code> has the wrong description.</td><td><span class="tag t-read">Read</span></td></tr>
+<tr><td>Column label</td><td>ICD column origin says PRIMARY DIAGNOSIS but carries every position.</td><td><span class="tag t-read">Read</span></td></tr>
+</tbody></table></div>
+</section>
+
+<footer>Sources: <code>mapper_docs_README.md</code> (the mapper_docs analysis), the 57 SUS transform JSON files and the SQL in <code>mapper_app</code>, and our Run 1 checks on the synthetic fixtures. Nothing here is patient data. The compiled DLLs were not inspected. Nothing in the input folders was changed.</footer>
+</main>
+<script>
+const G={
+ keep:{n:'Keep',mb:4.4,k:4.4,t:'About 4.4 MB, 235 files.',s:'57 SUS JSON, 57 SUS SVG, 14 index pages, and 107 column pages for Person, VisitOccurrence, VisitDetail, ConditionOccurrence, ProcedureOccurrence, Observation, DeviceExposure, Provider, CareSite, Location and Death.'},
+ aside:{n:'Move aside',mb:14,k:0,t:'About 14 MB, 76 percent of the folder.',s:'673 COSD and 39 other JSON and SVG (10.34 MB), 15 Measurement pages (3.49 MB) and 15 DrugExposure pages (0.12 MB).'},
+ all:{n:'Whole folder',mb:18.37,k:4.4,t:'18.37 MB, 1,689 files.',s:'Counts as read by the README. The 235 kept files and the moved ones are computed from those figures, not recounted on disk.'}};
+const $=id=>document.getElementById(id);let cur='keep';
+function seg(){$('seg').innerHTML=Object.keys(G).map(k=>`<button aria-pressed="${k===cur}" data-k="${k}">${G[k].n}</button>`).join('');
+ $('seg').querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;seg();grp()});}
+function grp(){const g=G[cur],tot=18.37;let k=0,a=0;
+ if(cur==='keep')k=4.4;else if(cur==='aside')a=14;else{k=4.4;a=tot-4.4}
+ $('bk').style.width=(k/tot*100)+'%';$('ba').style.width=(a/tot*100)+'%';$('gtxt').textContent=g.t;$('gsub').textContent=g.s}
+const S=[['Measurement',3.49],['Observation',1.62],['ConditionOccurrence',0.73],['ProcedureOccurrence',0.57],['DrugExposure',0.12],['Person',0.07],['DeviceExposure',0.06],['VisitOccurrence',0.06],['VisitDetail',0.06],['Death',0.03],['Location',0.03],['Provider',0.02],['CareSite',0.01]];
+$('sizes').innerHTML=S.map(r=>`<div class="row"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]/3.49*100}%;background:${r[0]==='Measurement'||r[0]==='DrugExposure'?'var(--aside)':'var(--keep)'}"></i></div><output>${r[1].toFixed(2)} MB</output></div>`).join('')+'<p class="note" style="margin-top:8px"><span class="sw" style="background:var(--keep)"></span>kept <span class="sw" style="background:var(--aside);margin-left:12px"></span>moved aside</p>';
+seg();grp();
+</script>
