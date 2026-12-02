@@ -28,25 +28,26 @@ to reviewers at the stage gate and released openly in WP5.
 | `Deliverable1-cis/CIS_generic_template.yaml` | Main CIS template (deliverable) |
 | `Deliverable1-cis/CIS-HF example sign-off template.docx.yaml` | Sign-off decision template for the CIS |
 | `Deliverable1-cis/CIS-HF-GEN-001_v1.2-draft.yaml` | Heart failure CIS example (draft, open decisions marked `<<DECIDE>>`) |
-| `Deliverable1-cis/CIS_generic_template.yaml` | cHL CIS example |
+| `Deliverable1-cis/CIS-LYMPH-cHL-001_v1.11-draft.yaml` | cHL CIS example |
 | `Deliverable2-adapter-engine/adapter/contract/trace_adapter_contract.json` | The adapter contract: the tables a trust bundle must hold, and the run-level `mapping_decision` table, with types, keys and allowed values |
-| `Deliverable2-adapter-engine/adapter/template/adapter_engine.schema.json`, `.schema.yaml` | Schema of the site file: what a trust declares about its source extract and ETL |
-| `Deliverable2-adapter-engine/adapter/template/adapter_engine_template.yaml` | Blank site file, every key commented |
-| `Deliverable2-adapter-engine/adapter/template/adapter_engine_reference.html` | Every site-file key explained, with R0B as the example |
+| `Deliverable2-adapter-engine/adapter/adapter_template/adapter_engine.schema.json`, `.schema.yaml` | Schema of the site file: what a trust declares about its source extract and ETL |
+| `Deliverable2-adapter-engine/adapter/adapter_template/adapter_engine_template.yaml` | Blank site file, every key commented |
+| [`Deliverable2-adapter-engine/adapter/adapter_template/adapter_engine_reference.html`](https://amrit27k.github.io/TRACECohort/Deliverable2-adapter-engine/adapter/adapter_template/adapter_engine_reference.html) | Every site-file key explained, with R0B as the example |
 | `Deliverable2-adapter-engine/engine/out/hf_run1/verdicts.md` | The heart failure assessment for people: requirements, capabilities, value set, findings |
 | `Deliverable2-adapter-engine/engine/out/hf_run1/requirements.csv`, `capabilities.csv` | REQ-* and CAP-* results with reasons and evidence ids |
 | `Deliverable2-adapter-engine/engine/out/hf_run1/canonical_rows.csv`, `valueset.csv`, `findings.csv` | One row per code the run wrote that is in scope for the CIS: its mapping decisions, relation to intent, value-set status, findings |
 | `Deliverable2-adapter-engine/engine/out/hf_run1/cis_codes.csv` | Every code the CIS lists, through the relation function |
 | `Deliverable2-adapter-engine/engine/out/hf_run1/provenance.json`, `provenance_prov.json` | The record in JSON and PROV-JSON (the same record as the example) |
+| [`Deliverable2-adapter-engine/engine/out/patient_view_run1_hf/patient_view.html`](https://amrit27k.github.io/TRACECohort/Deliverable2-adapter-engine/engine/out/patient_view_run1_hf/patient_view.html) | Patient view of Run 1: one section per person, where each source value went and whether the cohort includes them |
 | `Deliverable3-concepts-mappings/column_lineage.csv` | Every mapping rule the ETL documents: the output column it fills, how (copy, constant, lookup, concept resolution), from which source columns, with the rule text and an evidence label. The rules the checks refer to |
 | `Deliverable3-concepts-mappings/decision_check.csv` | Each mapping rule checked against what Run 1 wrote: confirmed (80), no output rows (167), not checkable in this version (200: concept resolution and lookups, which the engine's concept checks cover); none failed |
-| `Deliverable3-concepts-mappings/mapper_guide.html` | Guide to the ETL's metadata: which documentation and transforms were read, how a row travels from staging to OMOP, and what never reaches OMOP (specialty, treatment function, diagnosis position) |
+| [`Deliverable3-concepts-mappings/mapper_guide.html`](https://amrit27k.github.io/TRACECohort/Deliverable3-concepts-mappings/mapper_guide.html) | Guide to the ETL's metadata: which documentation and transforms were read, how a row travels from staging to OMOP, and what never reaches OMOP (specialty, treatment function, diagnosis position) |
 | `Deliverable4-provenance/README.md` | The provenance model: structure, sections, ids |
 | `Deliverable4-provenance/provenance_record.schema.json`, `.schema.yaml` | The provenance record template, W3C PROV based |
 | `Deliverable4-provenance/provenance_record_template.yaml` | Blank record template of provenance |
 | `Deliverable4-provenance/examples/hf_run1_provenance.json`, `.yaml` | The heart failure record for R0B Run 1 |
 
-The JSON schemas are the source; the YAML files are generated from them. Paths inside the provenance record name where the inputs were on the machine that ran the assessment.
+The JSON schemas are the source; the YAML files are generated from them.
 
 ## How the pieces connect
 
@@ -66,7 +67,7 @@ Run: mapping decisions (MDC-) ──────────┘
 
 ## Heart failure example, R0B Run 1 (synthetic)
 
-Record ``, CIS-HF-GEN-001 v1.2, accepted vocabulary release
+CIS-HF-GEN-001 v1.2, accepted vocabulary release
 v5.0 29-AUG-26: 15 mapping decisions (made by 2 rules), 13 mapping rules cited in all, 15 code assessments for codes the
 run wrote, 24 for codes the CIS lists. Requirements: REQ-01, REQ-04, REQ-06 and REQ-07 pass; REQ-02 and REQ-03 need
 review (REQ-02: P29.0, Neonatal cardiac failure, is not in the CIS but its concept enters a concept-based cohort);
@@ -76,7 +77,7 @@ OMOP in this run.
 In the patient view, the STRICT and PERMISSIVE cohorts each take in 5 cases, one of them against intent (HF-10, through
 P29.0). The SOURCE_VALUE cohort takes in 3, none against intent.
 
-## Patient view
+## Patient view [URL](https://amrit27k.github.io/TRACECohort/Deliverable2-adapter-engine/engine/out/patient_view_run1_hf/patient_view.html)
 
 The patient view joins the adapter's per-item accounting with the engine's assessment, one section per person. For each
 coded source value it shows where it went (mapped, merged, not staged, rejected and so on), the mapping decisions that
