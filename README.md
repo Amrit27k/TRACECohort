@@ -77,7 +77,8 @@ OMOP in this run.
 In the patient view, the STRICT and PERMISSIVE cohorts each take in 5 cases, one of them against intent (HF-10, through
 P29.0). The SOURCE_VALUE cohort takes in 3, none against intent.
 
-## Patient view [URL](https://amrit27k.github.io/TRACECohort/Deliverable2-adapter-engine/engine/out/patient_view_run1_hf/patient_view.html)
+## Patient view 
+[Open Patient View](https://amrit27k.github.io/TRACECohort/Deliverable2-adapter-engine/engine/out/patient_view_run1_hf/patient_view.html)
 
 The patient view joins the adapter's per-item accounting with the engine's assessment, one section per person. For each
 coded source value it shows where it went (mapped, merged, not staged, rejected and so on), the mapping decisions that

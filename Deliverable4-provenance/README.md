@@ -1,6 +1,6 @@
-# TRACE provenance record template (D2.2)
+# TRACE provenance record template
 
-Template version 0.2.1, 1 December 2026. Written by the TRACE engine (0.3.0 and later) on every run.
+Written by the TRACE engine on every run.
 
 ## What a record is
 
