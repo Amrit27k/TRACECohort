@@ -57,7 +57,7 @@ Evidence labels are those of the adapter: tested, read, inferred.
 
 | File | What |
 |---|---|
-| `provenance_record.schema.json` | The template (JSON Schema). Uses only type, required, properties, items, minItems, minLength, enum, pattern, so the engine checks it without extra packages (`trace_engine_lib/schema_check.py`) |
+| `provenance_record.schema.json` | The template (JSON Schema). Uses only type, required, properties, items, minItems, minLength, enum, pattern, so the engine checks it without extra packages |
 | `examples/hf_run1_provenance.json` | Record PR-9e5190471c9b850a for CIS-HF-GEN-001 v1.2-draft on R0B Run 1 (synthetic): 15 mapping decisions, 9 mapping rules, 15 run code assessments (26 out-of-scope rows counted) |
 | `provenance_record_template.yaml` | Blank record in YAML, every field commented (what it holds, required, allowed values). Same form as the CIS template |
 | `provenance_record.schema.yaml` | The schema in YAML |
