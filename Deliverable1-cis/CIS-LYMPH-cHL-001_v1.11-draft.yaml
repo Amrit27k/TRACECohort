@@ -1,0 +1,228 @@
+# =============================================================================
+# CIS-LYMPH-cHL-001  --  Cohort Intent Specification
+# TRACE / NENC SDE.  
+# Placeholders <<DECIDE:D-cHL-nn>> are resolved from the working template.
+# Placeholders included here for categories/sections, ignore the placeholders.
+# -----------------------------------------------------------------------------
+# TEMPLATE -- NOT LOADABLE AS IT STANDS.
+# Every <<DECIDE:...>> placeholder must be replaced with the agreed decision from the
+# matching decision block in the working template. A CIS with unresolved placeholders must not be used for an extract.
+# -----------------------------------------------------------------------------
+# =============================================================================
+
+cis_id:       CIS-LYMPH-cHL-001
+cis_version:  "1.11"
+label:        "Code-defined classical Hodgkin lymphoma"
+status:       DRAFT -- awaiting TRACE haematopathology sign-off  
+required_category: Condition
+alternative_category_for_reference_evidence: <<DECIDE:D-cHL-01>>
+
+clinical_scope:
+  domains:               ['Haematological oncology']
+  cancer_areas:          ['Haematological']
+  accept_generic_routes: <<DECIDE:D-cHL-27>>
+
+intensional_definition: >
+  <<DECIDE:D-cHL-02 -- default text below>>
+  A lymphoid neoplasm of the classical Hodgkin type, characterised by Hodgkin and
+  Reed-Sternberg cells in an inflammatory background. Nodular lymphocyte-predominant
+  Hodgkin lymphoma (NLPHL) is a biologically distinct entity with a different
+  treatment pathway and is NOT in scope. Hodgkin lymphoma recorded without a subtype
+  is INDETERMINATE: neither classical nor excluded, and not classifiable without
+  sufficiently specific confirmed evidence.
+
+clinical_review:                                             # <<DECIDE:D-cHL-05>>
+  reviewed_by: "TRACE haematopathology lead"
+  role:           "Consultant haematopathologist"
+  date:           <<DECIDE>>
+  review_due:     <<DECIDE>>
+  deputy:         <<DECIDE>>
+  scope: [codes, exclusions, indeterminate_set, reference_evidence, control_selection]
+
+# ---------- concept-set semantics -------------------------------------------
+anchors:                                                           # <<DECIDE:D-cHL-06>>
+  - {vocabulary: SNOMED, code: "762690000", label: "Classical Hodgkin lymphoma (disorder)",
+     resolved_concept_id: <<DECIDE -- resolve against the frozen release>>}
+  # 762691001 is the associated MORPHOLOGIC ABNORMALITY and is not an anchor
+
+source_include:
+  - {vocabulary: ICD10, codes: [C81.1, C81.2, C81.3, C81.4, C81.7], role: INCLUDE}  
+  - {vocabulary: ICDO3, signed_list: <<DECIDE:D-cHL-07>>, behaviours: <<DECIDE:D-cHL-08>>,
+     role: INCLUDE, sign_off: REQUIRED}                                            
+  - {vocabulary: SNOMED, concept: "762690000",
+     descendants: APPROVED_SUBTYPES_ONLY, approved_list: <<DECIDE:D-cHL-09>>}      
+  - {vocabulary: LOCAL, signed_additions: <<DECIDE:D-cHL-12>>}                      
+
+exclusions:                              
+  - {vocabulary: ICD10, code: C81.0,   label: "NLPHL",            strength: ABSOLUTE}
+  - {vocabulary: ICDO3, code: "9659/3", label: "NLPHL morphology", strength: ABSOLUTE}
+exclusion_controls_retained_in_corpus: true                        # <<DECIDE:D-cHL-10>>
+
+indeterminate:                          
+  - {vocabulary: ICD10, codes: [C81.9, C81, C81X],
+     note: "category-only or nonstandard coding does not by itself prove truncation --
+            investigate origin and normalisation"}
+  - {vocabulary: LOCAL, codes: [unresolved_local_codes], note: "retain value + reason"}
+  - {vocabulary: OMOP,  note: "any broad Hodgkin concept that also subsumes NLPHL"}
+indeterminate_may_be_promoted_by_reference_evidence: <<DECIDE:D-cHL-11>>
+
+boundary_controls:                      
+  option_A: {vocabulary: ICD10, codes: [C82, C83, C84, C85]}
+  option_B: {vocabulary: ICD10, codes: [C82, C83, C84, C85, C86, C88, C96]}
+  selected: <<DECIDE:D-cHL-13 -- PENDING_FEASIBILITY_COUNTS_AND_REFERENCE_COVERAGE>>
+  descendants: <<DECIDE:D-cHL-36 -- recommended ALL_4TH_CHARACTER_SUBCODES>>
+  icdo3_control_range: <<DECIDE:D-cHL-14>>                                          
+
+permitted_relations:    <<DECIDE:D-cHL-15 -- default [exactMatch, narrowMatch]>>
+granularity_tolerance:  <<DECIDE:D-cHL-15 -- default 0>>
+tolerance_rationale: >
+  Zero, because the immediate parent (Hodgkin lymphoma, NOS) subsumes the excluded
+  entity. Any broader mapping is contamination, not coarseness.
+
+# ---------- data realisation ------------------------------------------------
+normalisation:                                                     # <<DECIDE:D-cHL-16>>
+  declared_variants: ["C811 -> C81.1", "C817 -> C81.7", "C81X -> C81 (category-only)"]
+  rule_id:      SUS_UNDOTTED_v1
+  preserve_raw: true                     
+
+# ---------- phenotype logic -------------------------------------------------
+index_event:                                                       # <<DECIDE:D-cHL-21>>
+  definition:  "earliest qualifying lymphoma diagnosis occurrence in the agreed period"
+  date_field:  condition_start_date
+  date_caveat: "CDS Activity Date -- meaning differs by CDS type; confirm for APC and
+                OP at BOTH Trusts"
+  specialist_date_may_set_index: <<DECIDE:D-cHL-21>>                            
+  date_disagreement_rule:        <<DECIDE:D-cHL-22>>
+
+observation_requirements:
+  age_range:              ALL_AGES       
+  prior_observation_days: NONE           
+  note: "acute-care events do not by themselves establish continuous observation"
+  observation_period_derivation: <<DECIDE -- Q08, NENC ETL lead>>
+
+exclusion_timing:                                                  # <<DECIDE:D-cHL-23>>
+  rule:                     "an NLPHL record at any point in the agreed period excludes"
+  alternative_under_review: "exclude only where NLPHL is the current diagnosis after revision"
+  definition_of_current:    <<DECIDE if alternative chosen>>
+  fallback_when_supersession_absent: <<DECIDE>>
+  status: PENDING_SIGN_OFF                                                        
+
+repeated_conflicting_results:                                      # <<DECIDE:D-cHL-24>>
+  revised_records: "use the current, non-superseded COSD or pathology record;
+                    retain revisions (S35)"
+  conflict:        "specific cHL and specific NLPHL evidence for one person ->
+                    UNASSESSABLE, route to independent expert review"
+  review_route:    <<DECIDE>>
+  unresolved_after_review: UNASSESSABLE  # must not default to include or exclude
+
+candidate_routes: [SOURCE_CODE, OMOP_CONCEPT, SPECIALIST_FEED, CONTROL,
+                   SERVICE_CONTEXT, PROCEDURE_CONTEXT]                     
+specialist_selection_bound: <<DECIDE:D-cHL-25 -- must be an executable rule>>
+control_sampling_rule:      <<DECIDE:D-cHL-26>>
+
+diagnosis_position:                                                # <<DECIDE:D-cHL-35>>
+  rule:       <<DECIDE:D-cHL-35 -- recommended primary AND secondary qualify, with a
+              primary-only sensitivity analysis>>
+  constraint: "positions remain DISTINGUISHABLE (REQ-05, S17)"
+
+# ---------- case-finding context ---
+case_finding_context:
+  role:           REVIEW_ONLY     # never qualifying evidence; never excludes
+  layer:          SOURCE          # SUS as received; not reproducible from OMOP (CAP-SERVICECTX)
+  episode_match:  SAME_EPISODE    # cross-episode matches are a separate, looser flag
+  route_A_labels: [diagnosis_position, main_specialty, treatment_function, opcs_procedures]
+  route_B_trigger_codes: [C81.9, C81, C81X]
+  service_context:                                                 # <<DECIDE:D-cHL-33>>
+    fields:     [care_professional_main_specialty_code, activity_treatment_function_code]
+    match_rule: EITHER_FIELD_OWN_LIST    
+    record:     MATCHED_FIELD
+    main_specialty_codes:     <<DECIDE:D-cHL-33 -- proposed [303, 823, 370, 800, 120, 100]>>
+    treatment_function_codes: <<DECIDE:D-cHL-33 -- proposed [303, 370, 800, 308, 253, 260,
+                              120, 215, 100, 173]>>
+  procedure_context:                                               # <<DECIDE:D-cHL-34>>
+    field:   opcs4_procedures_all_positions                     
+    release: OPCS-4.11
+    codes:   <<DECIDE:D-cHL-34 -- proposed [T87, X70, X71, X72, X65, X67, X33.4, W34]>>
+  route_C: NOT_USED               # no procedure is specific enough for cHL
+  review_outcome: "a review candidate is not a cohort member; unresolved after review ->
+                   UNASSESSABLE"
+
+# ---------- reference evidence ----------------------------------------
+reference_evidence:
+  qualifying:   <<DECIDE:D-cHL-17>>
+  must_record:  [coding_release, provenance, diagnostic_status, diagnosing_organisation,
+                 timing]
+  basis_of_diagnosis: <<DECIDE:D-cHL-18>>                                         
+  missing_or_inconclusive: UNASSESSABLE  # never 'disease absent' 
+  reviewer_independence:   REQUIRED
+  review_process:          <<DECIDE:D-cHL-19>>
+  coverage_reporting:      "by Trust and period"                   # <<DECIDE:D-cHL-20>>
+  accuracy_bound:          "estimates apply only to the assessed population"
+
+# ---------- capabilities (Layer 1 contract) ---------------------------------
+capabilities:                                                      # <<DECIDE:D-cHL-27>>
+  - {id: CAP-MORPH,      if_absent: ROUTE_COVERAGE_DIVERGENCE, within_clinical_scope: true}
+  - {id: CAP-NOFALLBACK, if_present: BROAD_MATCH_WITH_LEAKAGE}
+  - {id: CAP-SRCVALUE,   if_unmet: MAPPED_NOT_KEPT}
+  - {id: CAP-GRAN-4,     if_unmet: CODE_GRANULARITY_DIVERGENCE}
+  - {id: CAP-RELEASE,    if_unmet: NOT_CHECKABLE}
+  - {id: CAP-ROUTEPROV,  if_unmet: NOT_CHECKABLE}
+  - {id: CAP-CATEGORY,   if_unmet: CATEGORY_ERROR}
+  - {id: CAP-SERVICECTX, if_unmet: ROUTE_COVERAGE_DIVERGENCE, affects: case_finding_context}
+  - {id: CAP-PROCCTX,    if_unmet: MAPPED_NOT_KEPT,           affects: case_finding_context}
+cap_morph_gates_enhanced_clinical_layer_only: <<DECIDE:D-cHL-28 -- default true>>
+
+# ---------- requirements the toolkit evaluates ------------------------------
+requirements:                                                      # <<DECIDE:D-cHL-29>>
+  - {id: REQ-01, layer: 1, part: clinical_construct,
+     test: "intensional definition and dated clinical adjudication are present"}
+  - {id: REQ-02, layer: 1, part: concept_semantics,
+     test: "every admitted concept relates to intent within the declared tolerance"}
+  - {id: REQ-03, layer: 1, part: concept_semantics,
+     test: "no admitted concept's descendant closure reaches the exclusion set"}
+  - {id: REQ-04, layer: 1, part: concept_semantics,
+     test: "admitted concepts satisfy required_category"}
+  - {id: REQ-05, layer: 1, part: data_realisation,
+     test: "condition_source_value, condition_source_concept_id and diagnosis position
+            are produced AND retained (E05, S17)"}
+  - {id: REQ-06, layer: 2, part: phenotype_logic,
+     test: "cohort membership is reproducible from frozen inputs"}
+  - {id: REQ-07, layer: 2, part: phenotype_logic,
+     test: "membership change is attributable to a mapping_decision_id, or is reported
+            ATTRIBUTION_UNAVAILABLE"}
+
+# ---------- value set binding -----------------------------------------------
+valueset:                                                    # <<DECIDE:D-cHL-30, D-cHL-31>>
+  list_id:            VS-LYMPH-cHL
+  version:            "1.0.0"
+  descendant_policy:  INCLUDE_DESCENDANTS_EXCEPT_CIS_EXCLUSIONS
+  resolved_against:   ATHENA_2025Q3_UK   
+  reviewer:           "TRACE haematopathology lead"
+  release_change_rule: <<DECIDE:D-cHL-30>>
+
+# ---------- evaluation layers -------------------------------
+evaluation_layers:                                                 # <<DECIDE:D-cHL-32>>
+  - {layer: CONTROLLED,        data: synthetic_or_quasi_real, requires: [],       runs: ALWAYS,
+     claims: [fault_detection, precision, recall, checkability_against_known_truth]}
+  - {layer: REAL_WORLD,        data: NENC_SUS_and_OMOP,       requires: [D1, D2], runs: IF_AVAILABLE,
+     claims: [source_meaning_preserved, coding_variation, mapping_failures, cohort_change],
+     cohort: "code-defined likely cHL"}
+  - {layer: ENHANCED_CLINICAL, data: qualifying_morphology,   requires: [D3],     runs: IF_AVAILABLE,
+     claims: [confirmed_cHL_performance_in_the_evidence_complete_subset],
+     if_unavailable: "report UNASSESSABLE for the affected Trust and period; keep
+                      unspecified Hodgkin lymphoma as an indeterminate group"}
+
+synthetic_boundary:                      # DARF restriction -- applies to every layer
+  definition_of_quasi_real: >
+    Fully synthetic persons and events represented in the ACTUAL NENC source schemas,
+    coding systems, field formats and Oxford mapping routes, without copying,
+    perturbing or completing any real record.
+  hard_rule: "synthetic data stay in a separate dataset. They are never inserted into,
+              joined to, or used to fill gaps in real records."
+  cannot_establish: [NENC_prevalence_of_mapping_problems, real_world_sensitivity,
+                     how_often_morphology_is_missing,
+                     whether_an_individual_real_patient_has_confirmed_cHL]
+
+conservative_verdict_rule: >
+  Where evidence is insufficient to determine a relation, the toolkit returns
+  NOT_CHECKABLE and never a pass.

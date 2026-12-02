@@ -1,0 +1,156 @@
+# =============================================================================
+# CIS-HF-GEN-001  --  Cohort Intent Specification
+# TRACE / NENC SDE  
+# v1.2 (25 Nov 2026)
+# =============================================================================
+# -----------------------------------------------------------------------------
+# TEMPLATE -- NOT LOADABLE AS IT STANDS.
+# Every <<DECIDE:...>> placeholder must be replaced with the agreed outcome from the
+# matching decision block in the working template before this CIS is loaded into the toolkit. 
+# A CIS with unresolved placeholders must not be used to order an extract.
+# -----------------------------------------------------------------------------
+
+cis_id:       
+cis_version:  
+label:        
+status:                           
+required_category:                                               # <<DECIDE:...>>
+
+intensional_definition: >                                        # <<DECIDE:...>>
+  
+
+clinical_review:                                                 # <<DECIDE:...>>
+  adjudicated_by:
+  role:           
+  date:          
+  review_due:     
+  deputy:         
+
+# ---------- concept-set semantics -------------------------------------------
+anchors:
+  - {vocabulary: , code: , label: ,
+     resolved_concept_id: <<DECIDE -- resolve against the frozen release>>}
+
+source_include:                  
+  - {vocabulary: ,  code: , label: }
+  - {vocabulary: , concept: , descendants: }                
+source_include_additions: << >>                                   # <<DECIDE:...>>
+
+exclusions: []                                                    # <<DECIDE:...>>
+exclusions_rationale: >
+  
+indeterminate:                   
+  - {vocabulary: , codes: ,}
+indeterminate_satisfies_definition: << >>                         # <<DECIDE:...>>
+
+boundary_controls:                                                # <<DECIDE:...>>
+  - {vocabulary: , code: , label: }
+  - {vocabulary: , group: <<DECIDE -- >>, role: }                                                            
+  - {group: , role: }
+boundary_controls_descendants:                                    # <<DECIDE:...>>
+  proposed: {}
+  signed:   << >>
+
+permitted_relations:   <<DECIDE -- default [exactMatch, narrowMatch, broadMatch]>>     # <<DECIDE:...>>
+granularity_tolerance: <<DECIDE -- default >>                      # <<DECIDE:...>>
+tolerance_rationale: >
+ancestors_explicitly_not_admitted: << >>                           # <<DECIDE:...>>
+
+# ---------- data realisation ------------------------------------------------
+normalisation:                                                     # <<DECIDE:...>>
+  declared_variants: []
+  rule_id:      
+  preserve_raw:                                                    # true/false                                                             
+
+# ---------- phenotype logic -------------------------------------------------
+index_event:
+  definition:  
+  date_field:  
+  date_caveat: 
+
+diagnosis_position:                                                # <<DECIDE:...>>
+  rule:       
+  constraint: 
+  baseline_caveat: 
+  enrichment_build: <<DECIDE -- >>
+
+observation_requirements:
+  age_range: 
+    min:
+    max:
+    unit:               # years/months/days                 
+  prior_observation_days:            
+  observation_period_derivation: 
+
+exclusion_timing:        
+
+repeated_conflicting_results:
+  rule:    
+  conflict: 
+
+candidate_routes: []   
+specialist_selection_bound: 
+
+# ---------- case-finding context ---
+case_finding_context:
+  role:          
+  episode_match:  SAME_EPISODE    # cross-episode matches are a separate, looser flag
+  service_context:                                                # <<DECIDE:...>>
+    layer:      SOURCE            # not reproducible from OMOP (CAP-SERVICECTX)
+    fields:     
+    match_rule:  
+    record:     
+    main_specialty_codes:     
+    treatment_function_codes: 
+  procedure_context:                                               # <<DECIDE:...>>
+    field:                       
+    release: 
+  procedure_without_code:                                          # <<DECIDE:...>>
+    layer:     
+    codes:     <<DECIDE -- proposed []>>
+    condition: 
+  review_outcome: 
+
+# ---------- reference evidence ----------------------------------------
+reference_evidence:                                                # <<DECIDE:...>>
+  qualifying: 
+  framing:    
+  does_not_establish: []
+  clinical_reconfirmation: 
+  reconfirmation_note: 
+  missing_or_inconclusive: 
+
+# ---------- capabilities ----------------------------------------------------
+capabilities:                                                      # <<DECIDE:...>>
+  - {id: CAP-DXROUTE,  if_absent: ROUTE_COVERAGE_DIVERGENCE}
+  - {id: CAP-SRCVALUE, if_unmet:  MAPPED_NOT_KEPT}
+  - {id: CAP-POSITION, if_unmet:  POSITION_NOT_REPRESENTED}
+  - {id: CAP-RELEASE,  if_unmet:  NOT_CHECKABLE}
+  - {id: CAP-SERVICECTX, if_unmet: ROUTE_COVERAGE_DIVERGENCE, affects: case_finding_context}
+  - {id: CAP-PROCCTX,    if_unmet: MAPPED_NOT_KEPT,           affects: case_finding_context}
+
+# ---------- requirements ----------------------------------------------------
+requirements:                                                      # <<DECIDE:...>>
+  - {id: , layer: , part: ,
+     test:}
+
+valueset:                                                          # <<DECIDE:...>>
+  list_id:           
+  version:           
+  descendant_policy: 
+  resolved_against:  
+  reviewer:          
+  release_change_rule: <<DECIDE -->>
+
+evaluation_layers:                                                 # <<DECIDE:...>>
+  - {layer: CONTROLLED,        data: synthetic_or_quasi_real, requires: [],       runs: ALWAYS,
+     claims: []}
+  - {layer: REAL_WORLD,        data: ,       requires: [], runs: ,
+     claims: []}
+  - {layer: , data: , requires: [],
+     runs: 
+     }
+
+conservative_verdict_rule: >
+  Where evidence is insufficient to determine a relation, the toolkit returns
+  NOT_CHECKABLE explicitly, does not bypass or pass.

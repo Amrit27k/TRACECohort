@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRACE: Stage 1 specifications</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.55 system-ui, sans-serif; max-width: 46rem; margin: 3rem auto; padding: 0 1rem; }
+  h1 { margin-bottom: .25rem; }
+  .note { opacity: .75; font-size: .9rem; }
+  h2 { margin-top: 2rem; font-size: 1.1rem; }
+  ul { padding-left: 1.2rem; }
+  li { margin: .5rem 0; }
+  li small { display: block; opacity: .7; }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<h1>TRACE: Stage 1 specifications</h1>
+<p class="note">Synthetic data only. Every figure demonstrates the mechanism, not prevalence. No patient data is published here.
+Source and full documentation: <a href="https://github.com/Amrit27k/TRACECohort">GitHub repository</a>.</p>
+
+<h2>Deliverable 2: Adapter and engine</h2>
+<ul>
+  <li><a href="Deliverable2-adapter-engine/adapter/contract/trace_adapter_contract_reference.html">Adapter contract reference</a>
+    <small>Tables a trust bundle must hold, with types, keys and allowed values.</small></li>
+  <li><a href="Deliverable2-adapter-engine/adapter/adapter_template/adapter_engine_reference.html">Adapter engine template</a>
+    <small>What a trust declares about its source extract and ETL.</small></li>
+  <li><a href="Deliverable2-adapter-engine/engine/out/hf_run1/Run1-Results-Map_HF.html">Run 1 results map: heart failure</a>
+    <small>Engine output for the worked exemplar.</small></li>
+  <li><a href="Deliverable2-adapter-engine/engine/out/patient_view_run1_hf/patient_view.html">Patient view</a>
+    <small>Per-patient view of the exemplar run.</small></li>
+</ul>
+
+<h2>Deliverable 3: Concepts and mappings</h2>
+<ul>
+  <li><a href="Deliverable3-concepts-mappings/mapper_guide.html">Mapper metadata guide</a>
+    <small>Mapping rules and their checks against the run.</small></li>
+</ul>
+</body>
+</html>

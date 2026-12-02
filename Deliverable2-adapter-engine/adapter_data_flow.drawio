@@ -1,4 +1,4 @@
-<mxfile host="app.diagrams.net" agent="Claude" pages="2">
+<mxfile host="app.diagrams.net" pages="2">
   <diagram name="1 High level" id="hl">
     <mxGraphModel dx="2054" dy="777" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="680" math="0" shadow="0">
       <root>
@@ -127,7 +127,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="HU2WESVHsZPExLYBAnHm" name="2 Low-level">
-    <mxGraphModel dx="2475" dy="936" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="2977" dy="1126" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -173,7 +173,7 @@
         <mxCell id="xpxoNEHCnNvYctRjbA1J-14" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=none;dashed=1;strokeColor=#888888;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;fontSize=12;fontColor=#333333;" value="&lt;b&gt;USE (no rebuild)&lt;/b&gt;" vertex="1">
           <mxGeometry height="890" width="850" x="830" y="150" as="geometry" />
         </mxCell>
-        <mxCell id="xpxoNEHCnNvYctRjbA1J-15" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;verticalAlign=middle;fontColor=#222222;" value="&lt;b style=&quot;font-size:14px&quot;&gt;Mapper documentation&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11.5px&quot;&gt;generated route docs: transforms, SQL,&lt;br&gt;rules (Oxford commit 536d5d2c)&lt;/span&gt;" vertex="1">
+        <mxCell id="xpxoNEHCnNvYctRjbA1J-15" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=center;verticalAlign=middle;fontColor=#222222;" value="&lt;b style=&quot;font-size:14px&quot;&gt;Mapper documentation&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11.5px&quot;&gt;generated route docs: transforms, SQL,&lt;br&gt;rules&lt;/span&gt;" vertex="1">
           <mxGeometry height="72" width="240" x="40" y="185" as="geometry" />
         </mxCell>
         <mxCell id="xpxoNEHCnNvYctRjbA1J-16" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=center;verticalAlign=middle;fontColor=#222222;" value="&lt;b style=&quot;font-size:14px&quot;&gt;Source definitions&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11.5px&quot;&gt;DDL, select scripts, SUS data&lt;br&gt;dictionary&lt;/span&gt;" vertex="1">
@@ -224,10 +224,10 @@
         <mxCell id="xpxoNEHCnNvYctRjbA1J-31" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9c27b0;align=left;spacingLeft=8;verticalAlign=middle;fontColor=#222222;" value="&lt;b&gt;OMOP row&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;omop_source_crosswalk.csv  ·  condition_occurrence row 3&lt;/span&gt;" vertex="1">
           <mxGeometry height="38" width="470" x="870" y="617" as="geometry" />
         </mxCell>
-        <mxCell id="xpxoNEHCnNvYctRjbA1J-32" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9c27b0;align=left;spacingLeft=8;verticalAlign=middle;fontColor=#222222;" value="&lt;b&gt;Mapping decision&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;mapping_decision.csv  ·  fa97fb90d6e844dd: P29.0, position 1, DIRECT_MAP&lt;/span&gt;" vertex="1">
+        <mxCell id="xpxoNEHCnNvYctRjbA1J-32" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9c27b0;align=left;spacingLeft=8;verticalAlign=middle;fontColor=#222222;" value="&lt;b&gt;Mapping decision&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;mapping_decision.csv  · P29.0, position 1, DIRECT_MAP&lt;/span&gt;" vertex="1">
           <mxGeometry height="38" width="470" x="870" y="669" as="geometry" />
         </mxCell>
-        <mxCell id="xpxoNEHCnNvYctRjbA1J-33" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9c27b0;align=left;spacingLeft=8;verticalAlign=middle;fontColor=#222222;" value="&lt;b&gt;Source item&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;record_lineage.csv  ·  046bd5748a191f68: Diagnosis Primary, 2 Aug 2023&lt;/span&gt;" vertex="1">
+        <mxCell id="xpxoNEHCnNvYctRjbA1J-33" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9c27b0;align=left;spacingLeft=8;verticalAlign=middle;fontColor=#222222;" value="&lt;b&gt;Source item&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;record_lineage.csv&amp;nbsp;&lt;/span&gt;" vertex="1">
           <mxGeometry height="38" width="470" x="870" y="721" as="geometry" />
         </mxCell>
         <mxCell id="xpxoNEHCnNvYctRjbA1J-34" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9c27b0;align=left;spacingLeft=8;verticalAlign=middle;fontColor=#222222;" value="&lt;b&gt;CIS gap status&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;cis_person_assessment.csv  ·  I50.1 lost on one record; kept on another&lt;/span&gt;" vertex="1">
@@ -236,10 +236,10 @@
         <mxCell id="xpxoNEHCnNvYctRjbA1J-35" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9c27b0;align=left;spacingLeft=8;verticalAlign=middle;fontColor=#222222;" value="&lt;b&gt;Gap&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;gap_register.csv  ·  LOST: NOT_STAGED, for the SDE to verify&lt;/span&gt;" vertex="1">
           <mxGeometry height="38" width="470" x="870" y="851" as="geometry" />
         </mxCell>
-        <mxCell id="xpxoNEHCnNvYctRjbA1J-36" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9c27b0;align=left;spacingLeft=8;verticalAlign=middle;fontColor=#222222;" value="&lt;b&gt;Mapper error&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;etl_error_register.csv  ·  ETL-ERR-10: A&amp;amp;E parser reads one position off&lt;/span&gt;" vertex="1">
+        <mxCell id="xpxoNEHCnNvYctRjbA1J-36" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9c27b0;align=left;spacingLeft=8;verticalAlign=middle;fontColor=#222222;" value="&lt;b&gt;Mapper error&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;etl_error_register.csv  · A&amp;amp;E parser reads one position off&lt;/span&gt;" vertex="1">
           <mxGeometry height="38" width="470" x="870" y="903" as="geometry" />
         </mxCell>
-        <mxCell id="xpxoNEHCnNvYctRjbA1J-37" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9c27b0;align=left;spacingLeft=8;verticalAlign=middle;fontColor=#222222;" value="&lt;b&gt;Source item&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;source_disposition.csv  · A&amp;amp;E diagnosis 1, I50.1&lt;/span&gt;" vertex="1">
+        <mxCell id="xpxoNEHCnNvYctRjbA1J-37" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9c27b0;align=left;spacingLeft=8;verticalAlign=middle;fontColor=#222222;" value="&lt;b&gt;Source item&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;source_disposition.csv&amp;nbsp;&lt;/span&gt;" vertex="1">
           <mxGeometry height="38" width="470" x="870" y="955" as="geometry" />
         </mxCell>
         <mxCell id="xpxoNEHCnNvYctRjbA1J-38" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontColor=#444444;" value="&lt;b&gt;&lt;span style=&quot;font-size:11.5px&quot;&gt;In the cohort: HF-10, wrongly included, traced back&lt;/span&gt;&lt;/b&gt;" vertex="1">
@@ -252,7 +252,7 @@
           <mxGeometry height="26" width="470" x="870" y="996" as="geometry" />
         </mxCell>
         <mxCell id="xpxoNEHCnNvYctRjbA1J-41" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontColor=#444444;" value="&lt;span style=&quot;font-size:11.5px&quot;&gt;build_bundle.py = the Oxford connector (rule register, route inventory) with the site files.   trace.py = trace_adapter_engine_v0.4, then trace_cis_assessment_v0.2 and the patient view.   Stage 1 = trace_stage1_capabilities_v0.1.&lt;/span&gt;" vertex="1">
-          <mxGeometry height="40" width="1660" x="20" y="1052" as="geometry" />
+          <mxGeometry height="40" width="1660" x="20" y="1100" as="geometry" />
         </mxCell>
         <mxCell id="xpxoNEHCnNvYctRjbA1J-42" edge="1" parent="1" source="xpxoNEHCnNvYctRjbA1J-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#444444;strokeWidth=1.4;exitX=1.000;exitY=0.500;exitDx=0;exitDy=0;entryX=0.000;entryY=0.389;entryDx=0;entryDy=0;fontSize=11.5;fontColor=#444444;labelBackgroundColor=#ffffff;" target="xpxoNEHCnNvYctRjbA1J-18" value="">
           <mxGeometry relative="1" as="geometry">

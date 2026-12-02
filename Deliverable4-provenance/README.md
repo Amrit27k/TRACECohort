@@ -1,6 +1,6 @@
 # TRACE provenance record template (D2.2)
 
-Template version 0.2.1, 1 December 2026 (0.2.0 and 0.1.0: 1 December and 30 November 2026). Written by the TRACE engine (0.3.0 and later) on every run.
+Template version 0.2.1, 1 December 2026. Written by the TRACE engine (0.3.0 and later) on every run.
 
 ## What a record is
 
@@ -27,7 +27,7 @@ them, **agents** are responsible. TRACE adds the assessment layer on top.
                 CAP-*   --refs-->  EG-*
                 value set entry  -->  CA-R*
  evidence       CA-*  code assessment: 13 relation steps, closure basis, findings  --refs-->  MD-*, CC-*
-                MDC-* v0.4 mapping decision: one rule applied to one code in one context (dataset, coded_id, position)  --refs-->  MD-*
+                MDC-* mapping decision: one rule applied to one code in one context (dataset, coded_id, position)  --refs-->  MD-*
                 MD-*  mapping rule: transform x OMOP column -> staging column -> source columns (each tested/read/inferred), run check  --refs-->  EG-*, PS-*
                 EG-*  evidence gap      PS-*  preparation step
 ```
@@ -45,7 +45,7 @@ schema or has a reference that does not resolve.
 | `agents` | Software with versions; people or roles named in declarations |
 | `declarations` | Human decisions the verdicts depend on. A declaration without who and when is PROPOSED and has no effect on closure |
 | `assessment` | Requirements (PASS, FAIL, NEEDS_REVIEW, NOT_CHECKABLE), capabilities, value set; each cites its evidence. The value set gives `out_of_scope_rows`: codes the run wrote that the CIS neither lists nor links to its anchor, counted but not recorded |
-| `mapping_decisions` | Each cited v0.4 mapping decision (toolkit STG-02): rule, route, dataset, coded_id, position, raw code, target concept, decision rule, release. Id `MDC-` + hash(etl_rule_id, etl_rule_version, dataset_id, coded_id, ordinal, source_code_raw) |
+| `mapping_decisions` | rule, route, dataset, coded_id, position, raw code, target concept, decision rule, release. Id `MDC-` + hash(etl_rule_id, etl_rule_version, dataset_id, coded_id, ordinal, source_code_raw) |
 | `mapping_rules` | Each cited mapping rule (`MD-`, transform x OMOP column) with its staging and source chain and the check against the run. A rule is not a decision |
 | `code_assessments` | Each code through the relation function: `CA-R*` codes the run wrote that are in scope (citing their decisions and rule), `CA-C*` codes the CIS lists |
 | `evidence_items` | Cited evidence gaps and preparation steps |
